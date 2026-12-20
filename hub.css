@@ -25,9 +25,9 @@ svg { flex-shrink:0; width:1.2em; height:1.2em; stroke:currentColor; stroke-widt
 .wrap { margin:auto; width:min(1224px,90%) }
 header { position:relative; z-index:2; background:var(--surface); border-bottom:1px solid var(--rule) }
 .topbar,.brand,nav,nav a,.actions,.action,.icon-btn,.time,.label,.go,footer,.as-of h2 { display:flex; align-items:center }
-.topbar { min-height:calc(var(--bar) - 1px); gap:clamp(32px,6vw,110px) }
+.topbar { min-height:calc(var(--bar) - 1px); gap:clamp(22px,3vw,50px) }
 .brand { gap:11px; font:700 23px/1 var(--digits); letter-spacing:-1.1px }
-nav { align-self:stretch; align-items:stretch; gap:clamp(24px,3vw,52px) }
+nav { align-self:stretch; align-items:stretch; gap:clamp(16px,2.1vw,35px) }
 nav a { position:relative; font-size:15px; font-weight:550; color:var(--text); justify-content:center; gap:7px; min-height:44px; white-space:nowrap; transition:color .16s }
 nav a[aria-current],nav a:hover,.action:hover,.icon-btn:hover { color:var(--red) }
 nav a[aria-current] { font-weight:700 }
@@ -36,7 +36,7 @@ nav a[aria-current]::after { content:""; height:3px; position:absolute; bottom:-
 .action { font-size:14px; font-weight:600; gap:8px; min-height:44px; white-space:nowrap; transition:color .16s }
 .icon-btn { height:44px; width:44px; justify-content:center; color:var(--text); border-radius:50%; transition:background .16s,color .16s }
 .icon-btn:hover { background:var(--muted) }
-#theme { margin-right:-9px; font-size:18px }
+#theme { font-size:18px }
 #home { overflow:hidden }
 .pending .closing[hidden] { display:flex!important }
 .pending .closing dd::before { content:"–"; color:var(--secondary) }
@@ -64,24 +64,26 @@ dd { font:600 clamp(26px,2.1vw,33px)/1.35 var(--digits); letter-spacing:-.02em }
 #down { color:var(--green) }
 #replay { color:var(--text) }
 #replay:hover { color:var(--red) }
-.desk { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px }
+.desk { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px }
 .card { background:var(--surface); border-radius:16px; border:1px solid var(--rule); position:relative; transition:transform .2s,box-shadow .2s,border-color .2s; box-shadow:0 2px 5px #25301e03 }
 .radar { --tint:#167263 }
+.resonance { --tint:#76508e }
 .etf { --tint:#b24e2a }
 .moon { --tint:#4a638c }
 .review { --tint:#8f6223 }
 [data-theme=dark] .radar { --tint:var(--green) }
+[data-theme=dark] .resonance { --tint:#d7aeed }
 [data-theme=dark] .etf { --tint:var(--red) }
 [data-theme=dark] .moon { --tint:#9dbcf0 }
 [data-theme=dark] .review { --tint:var(--gold) }
-.entry { display:flex; flex-direction:column; padding:23px clamp(20px,2vw,30px) 21px; border-radius:inherit; height:100% }
+.entry { display:flex; flex-direction:column; padding:21px clamp(16px,1.55vw,23px) 20px; border-radius:inherit; height:100% }
 .entry:focus-visible { border-radius:inherit }
 .label { gap:10px; font-size:13px; color:var(--tint); line-height:22px; font-weight:600; letter-spacing:.055em }
 .label i { width:18px; height:1px; background:currentColor; opacity:.53 }
-.entry img { height:clamp(113px,9.8vw,144px); width:100%; object-fit:contain; margin:10px auto 13px; display:block; transition:transform .25s ease }
+.entry img { height:clamp(100px,8.7vw,126px); width:100%; object-fit:contain; margin:11px auto 14px; display:block; transition:transform .25s ease }
 [data-theme=dark] .entry img { filter:invert(1) hue-rotate(180deg) saturate(.82) brightness(1.25); mix-blend-mode:screen }
-.card h2 { font:720 28px/1.4 var(--serif); letter-spacing:.03em }
-.entry p { font-size:15px; color:var(--text); margin:10px 0 21px; line-height:1.75; text-wrap:pretty }
+.card h2 { font:720 clamp(20px,1.87vw,26px)/1.4 var(--serif); letter-spacing:.02em }
+.entry p { font-size:14px; color:var(--text); margin:10px 0 19px; line-height:1.75; text-wrap:pretty }
 .go { margin-top:auto; padding-top:17px; border-top:1px solid var(--muted); justify-content:space-between; color:var(--tint); font-size:14px; font-weight:650 }
 .go svg { width:23px; height:23px; transition:transform .2s }
 .pop { position:absolute; top:12px; right:12px; font-size:14px; color:var(--secondary) }
@@ -95,7 +97,7 @@ dd { font:600 clamp(26px,2.1vw,33px)/1.35 var(--digits); letter-spacing:-.02em }
 footer { margin-top:32px; padding:18px 0 24px; border-top:1px solid var(--rule); font-size:12px; letter-spacing:.025em; color:var(--secondary); justify-content:space-between }
 footer b { padding:0 4px }
 body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; --bar:56px }
-.inside .topbar { width:96%; max-width:1600px; gap:4vw }
+.inside .topbar { width:96%; max-width:1600px; gap:2.5vw }
 .inside .brand { font-size:20px; gap:9px }
 .inside .brand img { height:30px; width:30px }
 #workspace { flex:auto; min-height:0; position:relative }
@@ -123,15 +125,22 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
   .desk { gap:14px }
   .entry { padding:19px }
   .entry p { font-size:14px }
-  .topbar { gap:5vw }
+  .topbar { gap:2vw }
   .closing { gap:22px; padding:18px 22px; margin-bottom:18px }
   #skyline { right:-12%; width:82%; height:auto; top:auto; bottom:0 }
-  .card h2 { font-size:25px }
+  .card h2 { font-size:20px }
+  .entry { padding-inline:14px }
+  nav { gap:1.6vw }
+  nav a { font-size:14px }
+  .inside #direct { font-size:0; gap:0; width:44px; justify-content:center }
+  #direct svg { width:18px; height:18px }
   .hero { height:23vw }
   .pop { right:7px; top:8px }
 }
 @media (max-width:960px) {
-  .desk { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+  .desk { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px }
+  .card { grid-column:span 2 }
+  .card:nth-last-child(-n+2) { grid-column:span 3 }
   .entry { padding:22px 26px }
   .entry img { height:122px }
   .entry p { font-size:15px }
@@ -141,9 +150,10 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
   h1 { font-size:41px; margin:10px 0 20px }
   .brand,.inside .brand { font-size:20px; gap:7px }
   .brand img { width:32px; height:32px }
-  nav { gap:2.6vw }
+  nav { gap:1.8vw }
   nav a { font-size:14px }
-  .topbar,.inside .topbar { gap:3vw }
+  .topbar,.inside .topbar { gap:2vw }
+  .card h2 { font-size:23px }
   .closing { gap:16px; padding:14px 20px }
   dl div { flex-direction:column; gap:0 }
   dd { font-size:25px }
@@ -165,10 +175,7 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
   .topbar,.inside .topbar { flex-wrap:wrap; gap:0; padding-top:5px }
   .inside .topbar { flex-wrap:nowrap; width:96%; padding:0; min-height:48px }
   .inside .brand,.inside #theme { display:none }
-  .inside nav { order:0; gap:0; width:auto; flex:1 }
-  .inside .actions { margin:0 }
-  .inside #direct { font-size:0; gap:0; width:40px; justify-content:center }
-  #direct svg { width:18px; height:18px }
+  .inside nav { order:0; gap:0; width:auto }
   nav { order:3; width:100%; justify-content:space-between; gap:0 }
   nav a { font-size:clamp(12px,3.5vw,15px); min-width:44px; gap:3px }
   nav a svg { display:none }
@@ -189,7 +196,13 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
   dl div + div { border-left:1px solid var(--muted) }
   dd { line-height:1.2; font-size:24px; margin-top:2px }
   dt { font-size:12px }
-  .desk { gap:12px }
+  .desk { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .desk .card { grid-column:span 1 }
+  .desk .card:last-child { grid-column:1/-1 }
+  .desk .card:last-child .entry { display:grid; grid-template-columns:1fr 35%; gap:5px 12px; align-items:center }
+  .desk .card:last-child img { grid-column:2; grid-row:1/4; margin:0; height:104px }
+  .desk .card:last-child p { margin:0 0 7px }
+  .desk .card:last-child .go { grid-column:1/-1 }
   .entry { padding:16px 15px 14px }
   .pop { right:1px; top:4px }
   .entry img { height:101px; margin:9px 0 }
@@ -226,6 +239,88 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
   .as-of { gap:5px }
   .go { font-size:12px }
   .card h2 { font-size:19px }
+}
+/* The full app directory doubles as the switcher inside each branch. */
+#browse { padding-inline:13px; background:var(--paper); border:1px solid var(--rule); border-radius:9px }
+#browse:hover { border-color:var(--red) }
+#current { display:none; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.in-directory #current { display:block; color:var(--red) }
+.in-directory nav a:not([data-view=home]) { display:none }
+#apps { margin-top:40px; scroll-margin-top:24px; outline:none }
+.catalog-head,.catalog-end,.collection h3,.item,.search { display:flex; align-items:center }
+.catalog-head { gap:16px; margin-bottom:19px }
+.catalog-head h2 { font:720 26px/1.5 var(--serif); letter-spacing:.02em }
+.search { margin-left:auto; padding:0 13px; gap:9px; background:var(--surface); color:var(--secondary); border:1px solid var(--rule); border-radius:10px; width:min(100%,300px) }
+.search:focus-within { border-color:var(--red); box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 14%,transparent) }
+.search input { width:100%; min-width:0; background:none; color:var(--ink); font:14px var(--sans); height:43px; padding:0; border:0; outline:none }
+.search input::placeholder { color:var(--secondary) }
+.groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.collection { border:1px solid var(--rule); background:var(--surface); border-radius:14px; padding:0 19px 5px; min-width:0 }
+.collection h3 { margin:0; font-size:16px; gap:9px; padding:16px 0 13px; border-bottom:1px solid var(--rule) }
+.collection h3 svg { color:var(--red) }
+.item { gap:6px }
+.item+.item { border-top:1px solid var(--muted) }
+.item-link { flex:1; min-width:0; padding:12px 0 }
+.item-link strong { display:block; font-size:15px; font-weight:600 }
+.item-link span { display:block; color:var(--secondary); margin-top:2px; font-size:13px; line-height:1.6 }
+.item-link:hover strong,.item-link[aria-current=page] strong,.catalog-end a:hover { color:var(--red) }
+.item-link[aria-current=page] strong::after { content:'当前'; font-size:11px; margin-left:8px; font-weight:500 }
+.code { color:var(--secondary); flex-shrink:0 }
+.catalog-end { justify-content:space-between; margin-top:11px; color:var(--text) }
+.catalog-end .action { font-size:13px; font-weight:500 }
+.catalog-end a:last-child svg { transform:rotate(-90deg) }
+#empty { text-align:center; padding:35px 0; color:var(--text) }
+#reset { color:var(--red); min-height:44px; margin-left:9px }
+#dismiss { display:none }
+#switcher { padding:0; border:1px solid var(--rule); width:min(1140px,96vw); max-height:92dvh; max-width:96vw; border-radius:16px; background:var(--paper); color:var(--ink); overscroll-behavior:contain }
+#switcher::backdrop { background:#0d1316a3 }
+#switcher #apps { margin:0; padding:0 24px 8px }
+#switcher .catalog-head { position:sticky; top:0; z-index:1; background:var(--paper); padding:18px 0; margin-bottom:0 }
+#switcher .item-link { padding-block:9px }
+#switcher #dismiss { display:flex; flex:none; margin-right:-8px }
+#switcher .catalog-end a:last-child { display:none }
+footer { margin-top:12px }
+@media(max-width:1040px) {
+  .inside nav a:not([data-view=home]) { display:none }
+  .inside #current { display:block; color:var(--red); padding-left:16px; border-left:1px solid var(--rule) }
+}
+@media(max-width:960px) {
+  body:not(.inside) .topbar { flex-wrap:wrap; gap:0; padding-top:6px }
+  body:not(.inside) nav { order:3; width:100%; justify-content:space-between }
+  body:not(.inside) nav a[data-view=home] { display:none }
+  .card .entry { padding-inline:18px }
+}
+@media(max-width:720px) {
+  #apps { margin-top:28px }
+  .groups { gap:12px }
+  #browse { font-size:13px; gap:5px; padding-inline:9px }
+  .inside #current { font-size:14px; padding-left:9px }
+  .inside .actions { gap:4px; flex-shrink:0 }
+  .inside #direct { width:38px }
+  .catalog-head h2 { font-size:22px }
+  .collection { padding-inline:15px }
+  .card .entry { padding-inline:15px }
+  .search input { font-size:16px }
+  #switcher #apps { padding-inline:14px }
+}
+@media(max-width:630px) {
+  .groups { grid-template-columns:1fr }
+  .catalog-head { flex-wrap:wrap; margin-bottom:14px; gap:10px }
+  .search { order:3; width:100%; margin:0 }
+  .item-link { padding-block:10px }
+  #switcher #dismiss { margin-left:auto }
+  #switcher .catalog-head { padding:6px 0 12px; gap:3px }
+  .inside #current { max-width:43vw }
+  #switcher .catalog-head { padding-inline:1px }
+  .item-link span { font-size:12.5px }
+}
+@media(max-width:370px) {
+  .card .entry { padding-inline:10px }
+  .card h2 { font-size:18px }
+  .brand { font-size:18px }
+  .brand img { width:28px; height:28px }
+  .inside #browse svg { display:none }
+  .catalog-end .action { font-size:12px; gap:5px }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none!important; animation:none!important; transform:none!important }

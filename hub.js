@@ -1,8 +1,12 @@
 (() => {
   'use strict';
   const $ = sel => document.querySelector(sel);
-  const nav = [...document.querySelectorAll('nav a')];
-  const views = new Map(nav.map(a => [a.dataset.view, a]));
+  const nav = [...document.querySelectorAll('nav a[data-view]')];
+  const entries = [...document.querySelectorAll('.item-link[data-view]')];
+  const views = new Map(entries.map(a => [a.dataset.view, {
+    href:a.href, title:a.querySelector('strong').textContent.trim()
+  }]));
+  views.set('home', {href:'./', title:'总览'});
   const root = new URL('./', location.href);
   const siteTitle = document.title;
   const home = $('#home');
@@ -11,6 +15,45 @@
   const loading = $('#loading');
   const problem = $('#problem');
   const snapshot = $('.closing');
+  const catalog = $('#apps');
+  const switcher = $('#switcher');
+  const browse = $('#browse');
+  const query = $('#query');
+  const groups = [...catalog.querySelectorAll('.collection')];
+  const normalize = value => value.toLowerCase().replace(/[\s./_-]+/g,'');
+  const items = [...catalog.querySelectorAll('.item')].map(row => ({
+    row, keywords:normalize([row.parentElement.querySelector('h3').textContent,
+      row.textContent, row.querySelector('.code').title, row.querySelector('.item-link').dataset.view].join(' '))
+  }));
+
+  function filter() {
+    const needle = normalize(query.value);
+    for (const {row,keywords} of items) row.hidden = !keywords.includes(needle);
+    for (const group of groups) group.hidden = !group.querySelector('.item:not([hidden])');
+    $('#empty').hidden = groups.some(g => !g.hidden);
+  }
+  query.closest('label').hidden = false;
+  query.addEventListener('input',filter);
+  $('#reset').onclick = () => { query.value = ''; filter(); query.focus(); };
+  // Reuse the same directory in the launcher so the home page and every
+  // branch always agree, including when an application is added later.
+  browse.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!home.hidden) {
+      if (location.hash === '#apps') catalog.scrollIntoView();
+      return;
+    }
+    event.preventDefault();
+    query.value = '';
+    filter();
+    switcher.showModal();
+    switcher.scrollTop = 0;
+    $('#dismiss').focus({preventScroll:true});
+  };
+  $('#dismiss').onclick = () => switcher.close();
+  switcher.addEventListener('click',e => {
+    if(e.target === switcher) switcher.close();
+  });
   const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
   const isDay = day => typeof day === 'string' && dayPattern.test(day) &&
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10) === day;
@@ -73,7 +116,7 @@
       snapshot.hidden = false;
       refreshAfter = Date.now() + 300000;
     } catch {
-      // All four links remain available even with no snapshot.
+      // All applications remain available even with no snapshot.
       snapshot.hidden = !$('#asof').dateTime;
     } finally {
       clearTimeout(timer);
@@ -94,6 +137,7 @@
     const standalone = key === 'home';
     const archiveDay = key === 'radar' && isDay(day) ? day : '';
     const next = key + archiveDay;
+    if (switcher.open) switcher.close();
     if (next === active && !force) return;
     const initial = active === null;
     if (!initial && active==='home') yBefore = window.scrollY;
@@ -102,18 +146,28 @@
     frame?.remove();
     frame = null;
     const selected = views.get(key);
-    for(const link of nav) {
-      if (link === selected) link.setAttribute('aria-current','page');
+    const shortcut = nav.find(a => a.dataset.view === key);
+    for(const link of [...nav,...entries]) {
+      if (link.dataset.view === key) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    document.title = standalone ? siteTitle : selected.textContent.trim() + ' · ' + siteTitle;
+    document.title = standalone ? siteTitle : selected.title + ' · ' + siteTitle;
+    $('#current').textContent = standalone ? '' : selected.title;
+    document.body.classList.toggle('in-directory',!shortcut);
+    const host = standalone ? $('#directory') : switcher;
+    if (catalog.parentNode !== host) host.append(catalog);
+    if (standalone) browse.removeAttribute('aria-haspopup');
+    else browse.setAttribute('aria-haspopup','dialog');
     home.hidden = !standalone;
     workspace.hidden = direct.hidden = standalone;
     document.body.classList.toggle('inside',!standalone);
     if (standalone) {
+      if (query.value) { query.value = ''; filter(); }
       if (!initial) {
-        window.scrollTo(0,yBefore);
-        (previousLink || selected).focus({preventScroll:true});
+        if (location.hash === '#apps') catalog.scrollIntoView();
+        else window.scrollTo(0,yBefore);
+        const back = previousLink?.getClientRects().length ? previousLink : $('#brand');
+        back.focus({preventScroll:true});
       }
       clock(); refreshClose();
       return;
@@ -121,11 +175,11 @@
     const url = new URL(selected.href);
     if (archiveDay) url.searchParams.set('date',archiveDay);
     direct.href = $('#backup').href = url.href;
-    direct.title = '在新标签页打开' + selected.textContent.trim();
+    direct.title = '在新标签页打开' + selected.title;
     problem.hidden = true;
     loading.hidden = false;
     const app = frame = document.createElement('iframe');
-    app.title = selected.textContent.trim();
+    app.title = selected.title;
     app.allow = 'fullscreen';
     app.src = url.href;
     // Keep the header and the standalone link usable on slow or failed loads.
@@ -149,7 +203,7 @@
     app.addEventListener('load',ready);
     app.addEventListener('error',failed);
     workspace.prepend(app);
-    if (!initial) selected.focus({preventScroll:true});
+    if (!initial) (shortcut?.getClientRects().length ? shortcut : browse).focus({preventScroll:true});
   }
 
   document.addEventListener('click',e => {
@@ -158,11 +212,16 @@
     const key = link.dataset.view;
     if (location.protocol === 'file:' && key !== 'home') return;
     e.preventDefault();
-    if(!home.hidden) previousLink = link;
+    if(!home.hidden && key !== 'home') previousLink = link;
     const dest = new URL(root);
     if(key !== 'home') dest.hash = key + (link.dataset.day ? '/' + link.dataset.day : '');
     if(dest.href !== location.href) history.pushState(null,'',dest.href);
     render();
+    if (key === 'home') {
+      if (query.value) { query.value = ''; filter(); }
+      window.scrollTo(0,0);
+      $('#brand').focus({preventScroll:true});
+    }
   });
   $('#retry').onclick = () => render(true);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

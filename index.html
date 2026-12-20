@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f7f3">
   <title>A 股交易工作台 · TravelStocks</title>
-  <meta name="description" content="从盘面雷达、宽基 ETF 异动到乌江望月和交易日课，集中看盘、研究与每日复盘。">
+  <meta name="description" content="全市场盘面雷达、题材共振雷达、ETF 异动、策略研究、交易复盘与交易体系学习。">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="hub.css?v=2">
   <script>try { if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
-  <script defer src="hub.js"></script>
+  <script defer src="hub.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
@@ -22,6 +22,11 @@
     <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m4.8-.8A8.3 8.3 0 1 0 20 14"/></symbol>
     <symbol id="market" viewBox="0 0 24 24"><path d="M5 4v4m0 9v3m7-17v2m0 10v3m7-10v2m0 8v3"/><rect x="3" y="8" width="4" height="9" rx=".7"/><rect x="10" y="5" width="4" height="10" rx=".7"/><rect x="17" y="10" width="4" height="8" rx=".7"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-9 2 2h3"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="source" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+    <symbol id="dismiss-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
   </svg>
   <header>
     <div class="wrap topbar">
@@ -29,11 +34,14 @@
       <nav aria-label="主导航">
         <a href="./" data-view="home" aria-current="page"><svg><use href="#tiles"/></svg>总览</a>
         <a href="https://travelstocks.github.io/A-Share-Market-Radar/" data-view="radar">盘面雷达</a>
+        <a href="https://travelstocks.github.io/A-Share-Market-Radar/resonance/" data-view="resonance">题材共振雷达</a>
         <a href="https://travelstocks.github.io/ETF-Flow-Monitor/" data-view="etf">ETF 异动</a>
         <a href="https://travelstocks.github.io/Wujiang-Moon/" data-view="moon">乌江望月</a>
         <a href="https://travelstocks.github.io/daily-trading-workbench/" data-view="review">交易日课</a>
       </nav>
+      <span id="current"></span>
       <div class="actions">
+        <a class="action" id="browse" href="#apps"><svg><use href="#tiles"/></svg>全部应用</a>
         <a id="direct" class="action" target="_blank" rel="noopener" hidden><svg><use href="#out"/></svg>打开原站</a>
         <button id="theme" class="icon-btn" type="button" aria-label="切换深色模式" title="切换深色模式" hidden><svg><use href="#moon"/></svg></button>
       </div>
@@ -65,17 +73,27 @@
       <section class="desk" aria-label="交易工具">
         <article class="card radar">
           <a class="entry" data-view="radar" href="https://travelstocks.github.io/A-Share-Market-Radar/">
-            <span class="label">01 <i></i> 市场监测</span>
+            <span class="label">01 <i></i> 全市场</span>
             <img alt="" src="radar.svg" width="222" height="140">
             <h2>盘面雷达</h2>
-            <p>跟踪涨跌停和炸板回封，查看板块强度与资金流向。</p>
+            <p>跟踪全市场涨跌停、炸板回封、板块强度与资金流向。</p>
             <span class="go">进入看板<svg><use href="#next"/></svg></span>
           </a>
           <a class="icon-btn pop" href="https://travelstocks.github.io/A-Share-Market-Radar/" target="_blank" rel="noopener" aria-label="在新标签页打开盘面雷达原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
         </article>
+        <article class="card resonance">
+          <a class="entry" data-view="resonance" href="https://travelstocks.github.io/A-Share-Market-Radar/resonance/">
+            <span class="label">02 <i></i> 题材联动</span>
+            <img alt="" src="resonance.svg" width="222" height="140">
+            <h2>题材共振雷达</h2>
+            <p>叠加同一题材内的个股分时，回看同涨同跌与盘中异动。</p>
+            <span class="go">查看共振<svg><use href="#next"/></svg></span>
+          </a>
+          <a class="icon-btn pop" href="https://travelstocks.github.io/A-Share-Market-Radar/resonance/" target="_blank" rel="noopener" aria-label="在新标签页打开题材共振雷达原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+        </article>
         <article class="card etf">
           <a class="entry" data-view="etf" href="https://travelstocks.github.io/ETF-Flow-Monitor/">
-            <span class="label">02 <i></i> 资金观察</span>
+            <span class="label">03 <i></i> 资金观察</span>
             <img alt="" src="etf.svg" width="222" height="140">
             <h2>ETF 异动</h2>
             <p>追踪宽基 ETF 分钟放量，查看各指数的贡献与买卖线索。</p>
@@ -85,7 +103,7 @@
         </article>
         <article class="card moon">
           <a class="entry" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
-            <span class="label">03 <i></i> 策略研究</span>
+            <span class="label">04 <i></i> 策略研究</span>
             <img alt="" src="moon.svg" width="222" height="140">
             <h2>乌江望月</h2>
             <p>结合分时走势和模拟仓位制定交易计划，查阅研究资料。</p>
@@ -95,7 +113,7 @@
         </article>
         <article class="card review">
           <a class="entry" data-view="review" href="https://travelstocks.github.io/daily-trading-workbench/">
-            <span class="label">04 <i></i> 每日复盘</span>
+            <span class="label">05 <i></i> 每日复盘</span>
             <img alt="" src="review.svg" width="222" height="140">
             <h2>交易日课</h2>
             <p>回顾市场周期与题材变化，完成决策考卷并导出复盘报告。</p>
@@ -104,6 +122,121 @@
           <a class="icon-btn pop" href="https://travelstocks.github.io/daily-trading-workbench/" target="_blank" rel="noopener" aria-label="在新标签页打开交易日课原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
         </article>
       </section>
+      <div id="directory">
+        <section id="apps" tabindex="-1" aria-labelledby="directory-title">
+          <div class="catalog-head">
+            <h2 id="directory-title">全部应用</h2>
+            <label class="search" hidden>
+              <svg><use href="#search"/></svg>
+              <input type="search" id="query" placeholder="搜索应用、功能或仓库名" aria-label="搜索应用、功能或仓库名" autocomplete="off">
+            </label>
+            <button class="icon-btn" id="dismiss" type="button" aria-label="关闭全部应用"><svg><use href="#dismiss-icon"/></svg></button>
+          </div>
+          <div class="groups">
+            <section class="collection">
+              <h3><svg><use href="#market"/></svg>盘中监测</h3>
+              <div class="item">
+                <a class="item-link" data-view="radar" href="https://travelstocks.github.io/A-Share-Market-Radar/">
+                  <strong>盘面雷达</strong>
+                  <span>全市场涨跌停、炸板回封与板块强度</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/A-Share-Market-Radar" target="_blank" rel="noopener" aria-label="查看盘面雷达的 GitHub 仓库" title="A-Share-Market-Radar"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="resonance" href="https://travelstocks.github.io/A-Share-Market-Radar/resonance/">
+                  <strong>题材共振雷达</strong>
+                  <span>同题材分时叠加、同涨同跌与异动回放</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/A-Share-Market-Radar" target="_blank" rel="noopener" aria-label="查看题材共振雷达的 GitHub 仓库" title="A-Share-Market-Radar"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="etf" href="https://travelstocks.github.io/ETF-Flow-Monitor/">
+                  <strong>ETF 异动</strong>
+                  <span>宽基 ETF 放量、指数贡献与买卖线索</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/ETF-Flow-Monitor" target="_blank" rel="noopener" aria-label="查看ETF 异动的 GitHub 仓库" title="ETF-Flow-Monitor"><svg><use href="#source"/></svg></a>
+              </div>
+            </section>
+            <section class="collection">
+              <h3><svg><use href="#pulse"/></svg>策略研究</h3>
+              <div class="item">
+                <a class="item-link" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
+                  <strong>乌江望月</strong>
+                  <span>分时监测、模拟仓位与交易计划</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/Wujiang-Moon" target="_blank" rel="noopener" aria-label="查看乌江望月的 GitHub 仓库" title="Wujiang-Moon"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="model" href="https://travelstocks.github.io/Dragon-Performance-model-dashboard/">
+                  <strong>连板模型验证</strong>
+                  <span>开盘约束、振幅阈值与止盈模型</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/Dragon-Performance-model-dashboard" target="_blank" rel="noopener" aria-label="查看连板模型验证的 GitHub 仓库" title="Dragon-Performance-model-dashboard"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="value" href="https://travelstocks.github.io/Daily-Top-Stocks-Value-Analysis/">
+                  <strong>热门股价值分析</strong>
+                  <span>热门股、涨停股和连板候选的历史报告</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/Daily-Top-Stocks-Value-Analysis" target="_blank" rel="noopener" aria-label="查看热门股价值分析的 GitHub 仓库" title="Daily-Top-Stocks-Value-Analysis"><svg><use href="#source"/></svg></a>
+              </div>
+            </section>
+            <section class="collection">
+              <h3><svg><use href="#calendar"/></svg>交易复盘</h3>
+              <div class="item">
+                <a class="item-link" data-view="review" href="https://travelstocks.github.io/daily-trading-workbench/">
+                  <strong>交易日课</strong>
+                  <span>复盘摘要、周期图表与决策考卷</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/daily-trading-workbench" target="_blank" rel="noopener" aria-label="查看交易日课的 GitHub 仓库" title="daily-trading-workbench"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="daily" href="https://travelstocks.github.io/daily-trading-review/">
+                  <strong>每日复盘档案</strong>
+                  <span>按交易日查阅原文、反思与次日预案</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/daily-trading-review" target="_blank" rel="noopener" aria-label="查看每日复盘档案的 GitHub 仓库" title="daily-trading-review"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="period" href="https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/">
+                  <strong>周月季年复盘</strong>
+                  <span>按周、月、季度和年度回顾交易记录</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/weekly-monthly-quarterly-yearly-trading-review" target="_blank" rel="noopener" aria-label="查看周月季年复盘的 GitHub 仓库" title="weekly-monthly-quarterly-yearly-trading-review"><svg><use href="#source"/></svg></a>
+              </div>
+            </section>
+            <section class="collection">
+              <h3><svg><use href="#book"/></svg>体系与学习</h3>
+              <div class="item">
+                <a class="item-link" data-view="manual" href="https://travelstocks.github.io/MESSI-10-Trading-System/">
+                  <strong>MESSI-10 交易手册</strong>
+                  <span>龙头执行体系、决策步骤与风控清单</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/MESSI-10-Trading-System" target="_blank" rel="noopener" aria-label="查看MESSI-10 交易手册的 GitHub 仓库" title="MESSI-10-Trading-System"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="library" href="https://travelstocks.github.io/MESSI-10-Trading-Library/">
+                  <strong>MESSI-10 资料库</strong>
+                  <span>战略原文、历史手册与龙头案例</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/MESSI-10-Trading-Library" target="_blank" rel="noopener" aria-label="查看MESSI-10 资料库的 GitHub 仓库" title="MESSI-10-Trading-Library"><svg><use href="#source"/></svg></a>
+              </div>
+              <div class="item">
+                <a class="item-link" data-view="auction" href="https://travelstocks.github.io/jingjia-system/">
+                  <strong>集合竞价</strong>
+                  <span>竞价基础、实战案例与训练清单</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/jingjia-system" target="_blank" rel="noopener" aria-label="查看集合竞价的 GitHub 仓库" title="jingjia-system"><svg><use href="#source"/></svg></a>
+              </div>
+            </section>
+          </div>
+          <div id="empty" role="status" hidden>没有匹配的应用 <button type="button" id="reset">清空搜索</button></div>
+          <div class="catalog-end">
+            <a href="https://github.com/TravelStocks/A-Share-Hub" target="_blank" rel="noopener" class="action"><svg><use href="#source"/></svg>交易台源码<svg><use href="#out"/></svg></a>
+            <a href="./" class="action" data-view="home">返回总览<svg><use href="#next"/></svg></a>
+          </div>
+        </section>
+      </div>
       <footer><span>TravelStocks <b>·</b> A-Share Hub</span><span>仅供研究与复盘使用</span></footer>
     </div>
   </main>
@@ -114,6 +247,7 @@
       <a id="backup" class="action" target="_blank" rel="noopener">打开原站<svg><use href="#out"/></svg></a>
     </div>
   </main>
+  <dialog id="switcher" aria-labelledby="directory-title"></dialog>
   <script src="skyline.js"></script>
 </body>
 </html>
