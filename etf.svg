@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 140" fill="none" stroke="#a54926" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V4" stroke-width=".88" opacity=".6"/></pattern><pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#a54926" stroke="none"/></pattern><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#e29965"/><stop offset="1" stop-color="#fffefb"/></linearGradient></defs>
+<g stroke-width="1.1">
+<path d="M17 91 112 44l94 46-95 44ZM36 98l94-47M76 118l94-47M185 100 92 53M146 120 52 73M111 6v127" opacity=".34" stroke-width=".75" stroke-dasharray="2 3"/>
+<path d="M41 94 110 60l69 34-69 35Z" fill="url(#hatch)" opacity=".38" stroke="none"/>
+<path d="M46 84v8l64 32 65-32v-8" fill="#d9895b"/>
+<path d="M46 84v8l64 32v-8" fill="#f6d5b8"/>
+<path d="M46 84 110 52l65 32-65 32Z" fill="#ffead5"/>
+<path d="M46 84 110 52l65 32-65 32Z" fill="url(#dot)" opacity=".55"/>
+<path d="M46 66v8l64 32 65-32v-8" fill="#de9661"/>
+<path d="M46 66v8l64 32v-8" fill="#ffe2c7"/>
+<path d="M46 66 110 34l65 32-65 32Z" fill="url(#wash)"/>
+<path d="M46 66 110 34l65 32-65 32Z" fill="url(#hatch)" opacity=".6"/>
+<path d="M46 47v8l64 32 65-32v-8" fill="#c9683f"/>
+<path d="M46 47v8l64 32v-8" fill="#f9ccad"/>
+<path d="M46 47 110 15l65 32-65 32Z" fill="#fff6eb"/>
+<g stroke-width=".65" opacity=".55"><path d="M62 39l64 32M78 31l64 32M94 23l64 32M62 55l64-32M78 63l64-32M94 71l64-32"/></g>
+<path d="M73 48l18 2 11-12 15 4 21-14" stroke-width="2"/>
+<path d="M128 28h11l-1 6" stroke-width="2"/>
+<path d="M74 52l17 2 12-12 14 4 16-10 11 6-41 23Z" fill="url(#hatch)" stroke="none"/>
+<g fill="#fffefb" stroke-width="1.4"><circle cx="73" cy="48" r="2.5"/><circle cx="91" cy="50" r="2.5"/><circle cx="102" cy="38" r="2.5"/><circle cx="117" cy="42" r="2.5"/></g>
+<path d="M42 27h8m-4-4v8M172 19h7m-3.5-3.5v7M193 68h5m-2.5-2.5v5M29 65h6m-3-3v6" opacity=".75"/>
+<path d="M39 54v27m143-28v28" stroke-dasharray="2 3"/>
+</g>
+</svg>

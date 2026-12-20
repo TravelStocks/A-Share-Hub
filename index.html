@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>A 股交易工作台 · TravelStocks</title>
+  <meta name="description" content="从盘面雷达、宽基 ETF 异动到乌江望月和交易日课，集中看盘、研究与每日复盘。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hub.css">
+  <script>try { if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
+  <script defer src="hub.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-9H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" height="16" width="18" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14a8.9 8.9 0 1 1-10.7-10.7A7.9 7.9 0 0 0 20.6 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m4.8-.8A8.3 8.3 0 1 0 20 14"/></symbol>
+    <symbol id="market" viewBox="0 0 24 24"><path d="M5 4v4m0 9v3m7-17v2m0 10v3m7-10v2m0 8v3"/><rect x="3" y="8" width="4" height="9" rx=".7"/><rect x="10" y="5" width="4" height="10" rx=".7"/><rect x="17" y="10" width="4" height="8" rx=".7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <a id="brand" class="brand" href="./" data-view="home" aria-label="TravelStocks 总览"><img src="mark.svg" width="36" height="36" alt="">TravelStocks</a>
+      <nav aria-label="主导航">
+        <a href="./" data-view="home" aria-current="page"><svg><use href="#tiles"/></svg>总览</a>
+        <a href="https://travelstocks.github.io/A-Share-Market-Radar/" data-view="radar">盘面雷达</a>
+        <a href="https://travelstocks.github.io/ETF-Flow-Monitor/" data-view="etf">ETF 异动</a>
+        <a href="https://travelstocks.github.io/Wujiang-Moon/" data-view="moon">乌江望月</a>
+        <a href="https://travelstocks.github.io/daily-trading-workbench/" data-view="review">交易日课</a>
+      </nav>
+      <div class="actions">
+        <a id="direct" class="action" target="_blank" rel="noopener" hidden><svg><use href="#out"/></svg>打开原站</a>
+        <button id="theme" class="icon-btn" type="button" aria-label="切换深色模式" title="切换深色模式" hidden><svg><use href="#moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="home">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="headline">
+        <canvas id="skyline" aria-hidden="true"></canvas>
+        <div class="hero-text">
+          <div class="eyebrow" lang="en">A-SHARE HUB</div>
+          <h1 id="headline">A 股交易工作台</h1>
+          <div class="time" hidden>
+            <svg><use href="#calendar"/></svg><time id="date"></time>
+            <span class="sep"></span><svg><use href="#clock"/></svg><span>北京时间</span><time id="time"></time>
+          </div>
+        </div>
+      </section>
+      <section class="closing" aria-labelledby="archive-title" hidden>
+        <div class="as-of"><h2 id="archive-title"><svg><use href="#market"/></svg>收盘快照</h2><time id="asof"></time></div>
+        <dl>
+          <div><dt>涨停</dt><dd id="up"></dd></div>
+          <div><dt>其中回封</dt><dd id="resealed"></dd></div>
+          <div><dt>未回封</dt><dd id="broken"></dd></div>
+          <div><dt>跌停</dt><dd id="down"></dd></div>
+        </dl>
+        <a class="action" id="replay" data-view="radar">回看盘面<svg><use href="#next"/></svg></a>
+      </section>
+      <section class="desk" aria-label="交易工具">
+        <article class="card radar">
+          <a class="entry" data-view="radar" href="https://travelstocks.github.io/A-Share-Market-Radar/">
+            <span class="label">01 <i></i> 市场监测</span>
+            <img alt="" src="radar.svg" width="222" height="140">
+            <h2>盘面雷达</h2>
+            <p>跟踪涨跌停和炸板回封，查看板块强度与资金流向。</p>
+            <span class="go">进入看板<svg><use href="#next"/></svg></span>
+          </a>
+          <a class="icon-btn pop" href="https://travelstocks.github.io/A-Share-Market-Radar/" target="_blank" rel="noopener" aria-label="在新标签页打开盘面雷达原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+        </article>
+        <article class="card etf">
+          <a class="entry" data-view="etf" href="https://travelstocks.github.io/ETF-Flow-Monitor/">
+            <span class="label">02 <i></i> 资金观察</span>
+            <img alt="" src="etf.svg" width="222" height="140">
+            <h2>ETF 异动</h2>
+            <p>追踪宽基 ETF 分钟放量，查看各指数的贡献与买卖线索。</p>
+            <span class="go">查看异动<svg><use href="#next"/></svg></span>
+          </a>
+          <a class="icon-btn pop" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" aria-label="在新标签页打开 ETF 异动原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+        </article>
+        <article class="card moon">
+          <a class="entry" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
+            <span class="label">03 <i></i> 策略研究</span>
+            <img alt="" src="moon.svg" width="222" height="140">
+            <h2>乌江望月</h2>
+            <p>结合分时走势和模拟仓位制定交易计划，查阅研究资料。</p>
+            <span class="go">进入研究台<svg><use href="#next"/></svg></span>
+          </a>
+          <a class="icon-btn pop" href="https://travelstocks.github.io/Wujiang-Moon/" target="_blank" rel="noopener" aria-label="在新标签页打开乌江望月原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+        </article>
+        <article class="card review">
+          <a class="entry" data-view="review" href="https://travelstocks.github.io/daily-trading-workbench/">
+            <span class="label">04 <i></i> 每日复盘</span>
+            <img alt="" src="review.svg" width="222" height="140">
+            <h2>交易日课</h2>
+            <p>回顾市场周期与题材变化，完成决策考卷并导出复盘报告。</p>
+            <span class="go">开始复盘<svg><use href="#next"/></svg></span>
+          </a>
+          <a class="icon-btn pop" href="https://travelstocks.github.io/daily-trading-workbench/" target="_blank" rel="noopener" aria-label="在新标签页打开交易日课原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+        </article>
+      </section>
+      <footer><span>TravelStocks <b>·</b> A-Share Hub</span><span>仅供研究与复盘使用</span></footer>
+    </div>
+  </main>
+  <main id="workspace" hidden aria-label="分支工作区">
+    <div id="loading" role="status" hidden><span></span>正在打开…</div>
+    <div id="problem" hidden><p role="alert">页面暂时未能加载</p>
+      <button type="button" class="action" id="retry"><svg><use href="#refresh"/></svg>重试</button>
+      <a id="backup" class="action" target="_blank" rel="noopener">打开原站<svg><use href="#out"/></svg></a>
+    </div>
+  </main>
+  <script src="skyline.js"></script>
+</body>
+</html>
