@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>选股与递补 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../holding/holding.css">
+  <link rel="stylesheet" href="./quality.css">
+  <script defer src="./quality.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>选股与递补</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 156 周历史模拟</p></div>
+    <nav aria-label="页面导航"><a href="#compare">收益对照</a><a href="#daily">逐日选股</a><a href="#history">季度规则</a><a href="#matrix">方案比较</a></nav>
+  </div>
+  <div id="notice" class="panel loading" role="status">正在读取三套策略与逐日选股记录…</div>
+  <div id="page" hidden>
+    <div class="mode flex"><label>研究方案<select id="method"></select></label><p id="note"></p></div>
+    <div id="systems" role="group" aria-label="选择系统"></div>
+    <div class="flex aim"><span>周均收益目标 1.8% · 周均回撤不低于 −4% · 48 个展示账户均未同时达标</span><a class="link" id="rules" href="../selection/">七项策略规则 →</a></div>
+    <section id="compare" class="panel">
+      <div class="sectionhead flex"><div><h2 id="question">递补改善了收益吗？</h2><p id="compareNote" class="muted"></p></div>
+        <div class="toggles" role="group" aria-label="选择图表"><button data-axis="nav" aria-pressed="true">累计收益</button><button data-axis="dd" aria-pressed="false">周内回撤</button></div>
+      </div>
+      <div class="split">
+        <div class="figure">
+          <div id="legend" class="flex muted"></div><canvas id="graph" role="img" aria-label="156 周账户对照趋势"></canvas>
+          <input id="week" type="range" min="0" max="155" value="155" aria-label="选择周次">
+          <div id="reading" class="muted" aria-live="polite"></div>
+        </div>
+        <div id="effect"></div>
+      </div>
+      <div class="strip" id="stability"></div>
+      <details><summary>成交条件与风险检查</summary><div class="scroll" tabindex="0" id="checks"></div><p id="context" class="caption"></p></details>
+    </section>
+    <section id="daily" class="panel">
+      <div class="sectionhead flex"><div><h2>09:35 为什么选它？</h2><p class="muted">当日判定仅使用首根收完时已知的信息。成交与卖出单独展示。</p></div>
+        <div class="inputs"><select id="scope" aria-label="筛选日期"></select><button id="prev" aria-label="前一日">‹</button><select id="day" aria-label="交易日"></select><button id="next" aria-label="后一日">›</button></div>
+      </div>
+      <div id="funnel" class="strip"></div><div id="snapshot"></div>
+      <div id="step" class="choices"></div><div id="outcome"></div>
+      <details id="steps"><summary>查看成交明细</summary><div id="legs" class="scroll" tabindex="0"></div></details>
+    </section>
+    <section class="panel" id="history">
+      <div class="sectionhead flex"><div><h2>当季规则怎么定？</h2><p id="how" class="muted"></p></div><a class="link" id="exits" href="../exits/">卖出时机 →</a></div>
+      <div id="quarters11" class="scroll" tabindex="0"></div>
+    </section>
+    <section id="matrix" class="panel">
+      <div class="sectionhead flex"><div><h2>16 组方案比较</h2><p id="howMany" class="muted"></p></div><a class="link" href="./method.md">研究方法与局限 ↗</a></div>
+      <div id="accounts" class="scroll" tabindex="0"></div>
+      <p class="caption">点击方案名查看对应的选股和成交。采用相同规则的方案可能重合。周均回撤按每周最大回撤取平均，任何一周都可能跌破 −4%。</p>
+    </section>
+    <section class="panel" id="source">
+      <div class="sectionhead"><h2>复算与下载</h2></div>
+      <div id="downloads"></div>
+      <p class="caption">仅供研究。人物名称代表根据公开线索构造的模拟系统，不能据此确认本人交易。未覆盖北交所，存在退市遗漏、缺失行情和成交排队误差。原始行情及大型训练缓存需另备。</p>
+    </section>
+    <footer class="flex"><a class="back" href="../../">← 高手策略回测</a><a href="#">回到顶部 ↑</a></footer>
+  </div>
+</main>
+</body>
+</html>

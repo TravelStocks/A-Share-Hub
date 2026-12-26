@@ -52,6 +52,8 @@
   document.title=people[id]+' · 卖出时机检验';
   $('.brand').href='../../?who='+id;
   $('.back').href=$('#back').href=$('#rules').href='../selection/?id='+id;
+  const quality=$('#quality');
+  if(quality)quality.href='../quality/?id='+id;
   $('#method').value=mode;$('#note').textContent=hints[mode];
   $('#note').classList.toggle('warn',groups[2][1].includes(mode));
   $('#systems').innerHTML=ids.map(p=>{
