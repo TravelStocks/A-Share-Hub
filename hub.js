@@ -56,6 +56,17 @@
   const home = $('#home');
   const workspace = $('#workspace');
   const direct = $('#direct');
+  const bridge = window.BoardBridge;
+  const links = bridge.toolbar(marketTabs);
+  let detach, context;
+  function updateContext(key, selected, note='') {
+    context=bridge.clean(selected);
+    links(key,context,note);
+    const hash=bridge.route(key,context);
+    active=hash.slice(1);
+    if(location.hash!==hash)history.replaceState(null,'',hash);
+    direct.href=$('#backup').href=bridge.target(views.get(key).href,key,context).href;
+  }
   const loading = $('#loading');
   const problem = $('#problem');
   const snapshot = $('.closing');
@@ -122,9 +133,15 @@
   // Keep the board's selected day bookmarkable in the surrounding workspace.
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
-        !['monitor:date','masters:date'].includes(e.data?.type)) return;
+        !['monitor:visible','monitor:context','monitor:date','masters:date'].includes(e.data?.type)) return;
     const board = e.data.type.split(':')[0];
-    if (location.hash.slice(1).split('/')[0] !== board) return;
+    if (location.hash.slice(1).split(/[/?]/)[0] !== board) return;
+    if(e.data.type==='monitor:visible'){
+      context=bridge.clean(e.data);
+      links(board,context);
+      return;
+    }
+    if (board==='monitor')return updateContext(board,e.data);
     const day = isDay(e.data.day) ? e.data.day : '';
     const strategy = board==='masters' && ['bibabu','laiqu'].includes(e.data.strategy) ? e.data.strategy : '';
     active = board + day + strategy;
@@ -174,7 +191,7 @@
       snapshot.title = last.complete ? '当日收盘数据' : '当日家数可用，部分分时或附加字段缺失';
       for (const key of metrics) $('#'+key).textContent = last[key];
       const replay = $('#replay');
-      replay.href = views.get('radar').href + '?date=' + last.day;
+      replay.href = '#monitor/' + last.day;
       replay.dataset.day = last.day;
       replay.setAttribute('aria-label','回看 '+last.day+' 收盘盘面');
       snapshot.hidden = false;
@@ -196,17 +213,22 @@
   let previousLink = null;
   let yBefore = 0;
   function render(force = false) {
-    const [id, day, choice] = location.hash.slice(1).split('/');
+    const [id, day, choice] = location.hash.slice(1).split('?')[0].split('/');
     const key = views.has(id) ? id : 'home';
     const standalone = key === 'home';
     const archiveDay = ['radar','monitor','masters'].includes(key) && isDay(day) ? day : '';
     const strategy = key==='masters' && ['bibabu','laiqu'].includes(choice||day) ? choice||day : '';
-    const next = key + archiveDay + strategy;
+    const incoming = bridge.parse(location.hash);
+    const next = incoming?bridge.route(key,incoming).slice(1):key + archiveDay + strategy;
     if (switcher.open) switcher.close();
     if (next === active && !force) return;
     const initial = active === null;
     if (!initial && active==='home') yBefore = window.scrollY;
     active = next;
+    context = incoming;
+    detach?.();
+    detach = null;
+    links(key,context);
     clearTimeout(timeout);
     frame?.remove();
     frame = null;
@@ -238,7 +260,7 @@
       clock(); refreshClose();
       return;
     }
-    const url = new URL(selected.href);
+    const url = incoming?bridge.target(selected.href,key,context):new URL(selected.href);
     if (archiveDay) url.searchParams.set('date',archiveDay);
     if (strategy) url.searchParams.set('strategy',strategy);
     direct.href = $('#backup').href = url.href;
@@ -266,6 +288,21 @@
       }
       clearTimeout(timeout);
       problem.hidden = loading.hidden = true;
+      if(incoming&&key!=='monitor'){
+        detach?.();
+        if(url.origin!==location.origin){
+          links(key,context,'跨站预览仅支持原站链接');
+          return;
+        }
+        try {
+          if(app.contentWindow.location.pathname!==url.pathname){
+            links(key,context,'原站已切换页面');return;
+          }
+          detach=bridge.attach(app,key,context,(selection,note)=>{
+            if(app===frame)updateContext(key,selection,note);
+          });
+        } catch { links(key,context,'请在原站手动选择'); }
+      }
     }
     app.addEventListener('load',ready);
     app.addEventListener('error',failed);
@@ -282,7 +319,8 @@
     e.preventDefault();
     if(!home.hidden && key !== 'home') previousLink = link;
     const dest = new URL(root);
-    if(key !== 'home') dest.hash = key + (link.dataset.day ? '/' + link.dataset.day : '');
+    if(context&&bridge.supported(key))dest.hash=bridge.route(key,context);
+    else if(key !== 'home') dest.hash = key + (link.dataset.day ? '/' + link.dataset.day : '');
     if(dest.href !== location.href) history.pushState(null,'',dest.href);
     render();
     if (key === 'home') {

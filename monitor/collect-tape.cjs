@@ -1,0 +1,153 @@
+// One snapshot per observed trading minute. Missing minutes stay missing.
+// A manual run without a session only probes the public data feed.
+'use strict';
+const {setTimeout:wait}=require('node:timers/promises');
+const minute=60_000;
+const sessions={am:[570,690],pm:[780,900]};
+const branch='intraday-data';
+const feed='https://ds.duanxianxia.com/vendor/stockdata/ztlive_all.json';
+const codeOK=c=>typeof c==='string'&&/^\d{6}$/.test(c);
+const number=v=>(typeof v==='number'||typeof v==='string'&&v.trim())&&Number.isFinite(+v)?+v:null;
+function clock(ms){
+  const date=new Date(ms+8*3600000),iso=date.toISOString();
+  return {day:iso.slice(0,10),hm:iso.slice(11,16).replace(':',''),weekday:date.getUTCDay()%6!==0};
+}
+
+// Match HubLive's sealed/unsealed rules. Missing fund data never means an open board.
+function decode(doc){
+  if(doc?.result!=='success'||!/^\d{4}-\d\d-\d\d$/.test(doc.date)||!Array.isArray(doc.list))
+    throw Error('Malformed pool response');
+  const frame={};
+  for(const d of doc.list){
+    const name=typeof d?.name==='string'?d.name.trim():'';
+    if(!name||!codeOK(d.code)||/^\*?ST/i.test(name))continue;
+    const sealed=/^\d\d:[0-5]\d:[0-5]\d$/.test(d.etime)||number(d.lianban);
+    const amount=number(d.fund);
+    frame[d.code]=!sealed?-1:amount!==null&&amount>=0?amount:null;
+  }
+  if(doc.list.length&&!doc.list.some(s=>codeOK(s?.code)))throw Error('Invalid security codes');
+  return {day:doc.date,frame};
+}
+
+async function readFeed(){
+  const r=await fetch(feed+'?t='+Date.now(),{signal:AbortSignal.timeout(10000),cache:'no-store'});
+  if(!r.ok)throw Error('Pool HTTP '+r.status);
+  const modified=Date.parse(r.headers.get('last-modified')||r.headers.get('date'));
+  return {...decode(await r.json()),modified};
+}
+
+const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function validFrames(frames){
+  return object(frames)&&Object.entries(frames).every(([t,row])=>
+    /^(?:09[3-5]\d|10[0-5]\d|11(?:[0-2]\d|30)|1[34][0-5]\d|1500)$/.test(t)&&object(row)&&
+    Object.entries(row).every(([c,v])=>codeOK(c)&&(v===null||v===-1||Number.isFinite(v)&&v>=0)));
+}
+
+// Read the branch immediately before each write. A retry always re-reads its SHA.
+// Existing snapshots win, including any saved by another run during a retry.
+async function save(day,frames,env=process.env,request=fetch){
+  const repo=env.GITHUB_REPOSITORY,token=env.GH_TOKEN;
+  if(!token||!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error('Missing GitHub workflow settings');
+  if(!/^\d{4}-\d\d-\d\d$/.test(day)||!validFrames(frames))throw Error('Invalid tape');
+  const base='https://api.github.com/repos/'+repo;
+  const path='/contents/tape/'+day+'.json';
+  async function github(route,body){
+    const res=await request(base+route,{
+      headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      method:body?'PUT':'GET',body:body?JSON.stringify(body):undefined,
+      signal:AbortSignal.timeout(10000),redirect:'error'
+    });
+    if(res.status===404&&route.startsWith(path+'?'))return null;
+    if(!res.ok)throw Error('GitHub HTTP '+res.status);
+    return res.json();
+  }
+  const file=await github(path+'?ref='+branch);
+  let prior={};
+  if(file){
+    if(!/^[0-9a-f]{40}$/.test(file.sha))throw Error('Missing archive revision');
+    // The contents endpoint omits inline data when a busy session exceeds 1 MiB.
+    const blob=file.encoding==='none'?await github('/git/blobs/'+file.sha):file;
+    if(blob.encoding!=='base64')throw Error('Unknown archive encoding');
+    const old=JSON.parse(Buffer.from(blob.content,'base64').toString('utf8'));
+    if(old.day!==day||!validFrames(old.frames))throw Error('Refusing to overwrite invalid archive');
+    prior=old.frames;
+  }
+  if(Object.keys(frames).every(key=>Object.hasOwn(prior,key)))return;
+  const data=JSON.stringify({day,frames:{...frames,...prior}})+'\n';
+  await github(path,{branch,sha:file?.sha,message:'Archive board snapshots for '+day,
+    content:Buffer.from(data).toString('base64')});
+}
+
+async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log}={}){
+  if(mode==='probe'){
+    const {day,frame}=await read();
+    const values=Object.values(frame);
+    log('Read-only feed check',day,values.length,'non-ST stocks,',values.filter(v=>v===-1).length,'open');
+    return;
+  }
+  if(!Object.hasOwn(sessions,mode))throw Error('Expected probe, am or pm');
+  const initial=now(),{day,weekday}=clock(initial);
+  const midnight=Date.parse(day+'T00:00:00+08:00');
+  const [start,end]=sessions[mode].map(m=>midnight+m*minute);
+  const stop=end+minute;
+  if(!weekday||initial>=stop||initial<start-30*minute){
+    log('Outside scheduled session',day,mode);
+    return;
+  }
+  const floor=t=>t-t%minute;
+  let pending={},count=0,oldDays=0,next=start,checkpoint=start;
+  async function flush(){
+    if(!Object.keys(pending).length)return;
+    await write(day,pending);
+    log('Saved',day,mode,Object.keys(pending).length,'new observations');
+    pending={};
+  }
+  while(now()<stop&&next<stop){
+    const t=now(),target=Math.max(next,floor(t))+20_000;
+    if(target>t)await sleep(target-t);
+    const started=now();
+    if(started>=stop)break;
+    next=floor(started)+minute;
+    try{
+      const {day:date,modified,frame}=await read();
+      const received=now();
+      if(date<day){
+        // Weekday exchange holidays normally return the previous trading day.
+        if(++oldDays>=5&&!count){log('No current trading day',day);return}
+        continue;
+      }
+      oldDays=0;
+      if(date!==day||received>=next||!Number.isFinite(modified)||
+         received-modified>120000||modified-received>30000)throw Error('Stale or mismatched pool');
+      if(!Object.keys(frame).length)continue;
+      pending[clock(received).hm]=frame;
+      count++;
+    }catch(e){
+      log('Skipping',clock(started).hm,e.message);
+    }
+    if(started>=checkpoint&&Object.keys(pending).length){
+      try{
+        await flush();
+        checkpoint=floor(started)+15*minute;
+      }catch(e){
+        log('Snapshot write pending retry',e.message);
+      }
+    }
+  }
+  // Retry transient errors or concurrent updates without replacing previous frames.
+  for(let attempt=0;Object.keys(pending).length;attempt++){
+    try{await flush()}
+    catch(e){
+      if(attempt>=2)throw e;
+      await sleep(3000*(attempt+1));
+    }
+  }
+  log('Finished',day,mode,count,'observed minutes');
+  if(!count&&oldDays===0)throw Error('No usable observations during this session');
+}
+
+module.exports={clock,decode,validFrames,save,run};
+if(require.main===module)run(process.argv[2]||'probe').catch(e=>{
+  console.error(e.message);
+  process.exitCode=1;
+});

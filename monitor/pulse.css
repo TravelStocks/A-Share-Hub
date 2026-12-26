@@ -1,0 +1,120 @@
+#impact{grid-template-columns:1.09fr 1.24fr 1.1fr .91fr .98fr .91fr 1.04fr;gap:clamp(5px,.6vw,13px)}
+#impact .lens{position:relative;flex-direction:column;justify-content:center;align-items:stretch;padding:10px clamp(8px,.9vw,19px);gap:5px}
+#impact .lensTitle{gap:6px;line-height:1.3}
+#impact .lensTitle:after{content:'';width:6px;height:6px;border:solid var(--muted);border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:auto}
+#impact .arrow{display:none}
+#impact .lensValue{display:flex;flex-direction:row;justify-content:space-between;gap:4px;font-size:12px;line-height:1.4}
+#impact .lensValue b{font-size:14px}
+#impact .lensValue span{overflow:hidden;text-overflow:ellipsis}
+.pLens i{color:var(--blue)}.pLens[data-pulse=ladder] i{color:var(--red)}
+.pLens[data-pulse=quality] i{color:var(--gold)}.pLens[data-pulse=events] i{color:var(--violet)}
+#pulse{width:min(885px,96vw);max-height:93dvh;overscroll-behavior:contain;box-shadow:0 16px 72px #06141e38}
+#pulseTabs{gap:6px}
+#pulseTabs button{padding:16px 12px 14px;border-bottom:2px solid transparent;font-size:15px;font-weight:650;color:var(--tone)}
+#pulseTabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+#pulseTime{margin-left:auto;font-size:12px;color:var(--muted)}
+#pulseBody{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;padding:18px 20px;font-size:13px}
+#pulseBody .impactChoices{width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:3px}
+.pTitle,.pSearch{justify-content:space-between;gap:8px}
+.pTitle b{font-size:14px}.pTitle span,.pSearch span,.pNote,.queueFacts{font-size:12px;color:var(--muted);line-height:1.7}
+.pStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border-radius:9px;overflow:hidden;background:var(--line)}
+.pStats>div{padding:10px 14px;display:grid;gap:2px;background:var(--pill);color:var(--tone)}
+.pStats strong{color:var(--ink);font-size:20px}
+.pStats small{color:var(--muted);font-size:12px}
+.pScroll{max-height:36vh;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#pulse table{width:100%;text-align:right;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:13px}
+#pulse th,#pulse td{padding:8px;border-bottom:1px solid var(--hair)}
+#pulse th{font-size:12px;color:var(--tone);font-weight:500;position:sticky;top:0;background:var(--pill);z-index:2}
+#pulse :is(th,td):first-child{text-align:left;position:sticky;left:0}
+#pulse td:first-child{background:var(--paper)}
+#pulse th:first-child{z-index:3}
+#pulse tr:has(button[aria-pressed=true]) td{background:var(--active)}
+#pulse tr:hover td{background:var(--hover)}
+.pLink{font-weight:600;color:var(--blue);text-align:left}
+.pLink:hover{text-decoration:underline}
+.pLink small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.pTier{gap:15px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.pTier>b{min-width:90px}.pTier>div{display:flex;gap:8px 18px;flex-wrap:wrap}
+.pTrend{display:flex;align-items:end;gap:4px;overflow:auto}
+.pTrend button{flex:1;min-width:55px;display:grid;text-align:center;justify-items:center;gap:3px;font-size:12px;border-radius:6px;color:var(--tone);padding:5px 0}
+.pTrend button:hover,.pTrend button[aria-pressed=true]{background:var(--active);color:var(--blue)}
+.pTrend i{height:58px;width:29%;background:var(--pill);align-items:end}
+.pTrend em{width:100%;background:var(--blue);border-radius:3px 3px 0 0;opacity:.72}
+.pTrend small{font-size:11px}
+.pEmpty{color:var(--muted);padding:25px 10px;text-align:center}
+.pFlows{max-height:29dvh}.pQuality{max-height:33dvh}
+.dual svg{width:100%;height:133px;font-size:11px;display:block}
+.pLegend{justify-content:center;gap:18px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+#pSingle{height:113px;min-height:0}
+#pSingle.placeholder{margin:0;padding:9px 12px;height:auto;font-size:12px;background:var(--pill);color:var(--tone);border-radius:6px}
+.pSearch input{padding:7px 12px;border:1px solid var(--line);border-radius:7px;width:min(62%,300px)}
+.eventList{max-height:53dvh;min-height:160px}
+.pEvent{display:grid;grid-template-columns:68px 25px 1.15fr 1fr 1.7fr .85fr;width:100%;gap:10px;min-height:45px;border-bottom:1px solid var(--hair);padding:5px 8px;text-align:left}
+.pEvent:hover{background:var(--hover)}
+.pEvent em{font-style:normal;text-align:center;padding:3px 0;font-size:12px;background:var(--pill);border-radius:5px}
+.pEvent time,.pEvent span{color:var(--tone)}
+.pEvent small{color:var(--muted);font-size:12px;text-align:right}
+.pEvent>*{text-overflow:ellipsis;overflow:hidden}
+@media(max-width:1550px){
+ #impact .lensValue{font-size:11.5px}#impact .lensValue b{font-size:13px}
+ #impact .lens{padding-inline:9px}
+}
+@media(max-height:830px) and (min-width:1081px){#impact .lens{padding-block:7px}main{min-height:650px}}
+@media(max-width:1350px){
+ #impact .lens{padding-inline:7px}
+ #impact .lensValue{font-size:11px;gap:2px}
+ #impact .lensValue b{font-size:12px}
+}
+@media(max-width:1299px){
+ #impact{grid-template-columns:repeat(7,minmax(0,1fr))}#impact .lens{padding:7px 10px}
+ #impact .lensValue{flex-direction:column;align-items:flex-start;font-size:12px;gap:0}
+ #impact .lensValue b{font-size:13px}
+}
+@media(max-width:1050px){
+ header{flex-wrap:wrap;height:auto;min-height:54px;padding-block:9px}
+ #impact .lensTitle{font-size:13px}#impact .lens{padding-inline:6px}
+ #impact .lensTitle:after{display:none}#impact .lensTitle i{display:none}
+}
+@media(max-width:900px){
+ #impact{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #impact .lens{grid-column:span 4;align-items:center;gap:3px}
+ #impact .pLens{grid-column:span 3}
+ #impact .lensValue{flex-direction:row;align-items:center;gap:6px}
+ #impact .lensTitle i{display:flex}
+}
+@media(max-width:710px){
+ #impact{order:-2}#impact .lens{padding:7px 3px}
+ #impact .lensTitle{gap:4px;font-size:12px}
+ #impact .lensValue{flex-direction:column;gap:1px;font-size:11px}
+ #impact .lensValue b{font-size:11.5px}
+ #impact .lensValue span{max-width:100%}
+ #impact .pLens i{display:none}
+ #pulseBody{padding:10px;gap:10px;font-size:12px}
+ #pulseTabs{flex:1;gap:3px;justify-content:space-between}
+ #pulseTabs button{font-size:12px;padding:13px 1px 10px}
+ #pulseTime{order:2;width:100%;padding-bottom:5px;font-size:11px}
+ .pStats{grid-template-columns:1fr 1fr}.pStats>div{padding:7px 10px}
+ .pStats strong{font-size:16px}.pStats small,.pTitle span,.pSearch span,.queueFacts,.pNote{font-size:11px}
+ #pulse table{font-size:12px}
+ .pTitle b{font-size:13px}
+ #pulse td,#pulse th{padding:7px 6px}
+ .pTier{gap:5px}.pTier>b{min-width:71px}
+ .pLegend{font-size:11px;gap:5px}
+ .pEvent{grid-template-columns:52px 20px 1fr auto;gap:3px 6px;padding:8px 3px;font-size:12px}
+ .pEvent time{font-size:11px}.pEvent span{grid-column:2/4;font-size:11px}.pEvent small{font-size:10.5px}
+ .dual svg{height:auto}
+}
+@media(max-width:710px){
+ .pTrend button{min-width:42px;font-size:11px}.pTrend{gap:2px}
+ header .identity{width:39%}header .tools{margin-left:auto}
+ #impact .lensValue{max-width:100%}
+}
+@media(max-width:410px){
+
+ #impact .lensTitle i{display:none}
+ #pulseTabs button{font-size:11.5px}
+ #pulseTabs{gap:2px}
+ #pulse .impactBar{gap:3px}
+}
+
+@media(max-width:710px){#toolLinks{order:-2;margin:0!important;justify-content:space-around}}

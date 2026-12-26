@@ -7,9 +7,10 @@
   <title>A 股交易工作台 · TravelStocks</title>
   <meta name="description" content="盘中监测看板、资金对流、全市场盘面雷达、题材共振雷达、国家队异动、策略研究、交易复盘与交易体系学习。">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hub.css?v=8">
+  <link rel="stylesheet" href="hub.css?v=9">
   <script>try { if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
-  <script defer src="hub.js?v=8"></script>
+  <script defer src="bridge.js?v=1"></script>
+  <script defer src="hub.js?v=9"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
@@ -50,7 +51,7 @@
         <a href="#monitor" data-view="monitor"><svg aria-hidden="true"><use href="#tiles"/></svg>综合看板</a>
         <a href="#radar" data-view="radar"><svg aria-hidden="true"><use href="#market"/></svg>盘面雷达</a>
         <a href="#resonance" data-view="resonance"><svg aria-hidden="true"><use href="#pulse"/></svg>题材共振雷达</a>
-        <a href="#etf" data-view="etf" title="观察宽基 ETF 放量，无法确认交易方身份"><svg aria-hidden="true"><use href="#funds"/></svg>国家队异动</a>
+        <a href="#etf" data-view="etf" title="ETF 异动 · 观察宽基 ETF 放量，无法确认交易方身份"><svg aria-hidden="true"><use href="#funds"/></svg>国家队异动</a>
       </div>
     </div>
   </header>
@@ -76,7 +77,7 @@
           <div><dt>跌停</dt><dd id="down"></dd></div>
         </dl>
         <div class="monitor-links">
-          <a class="action" id="replay" data-view="radar">回看盘面<svg><use href="#next"/></svg></a>
+          <a class="action" id="replay" data-view="monitor">回看盘面<svg><use href="#next"/></svg></a>
           <a class="action watch-link" href="./monitor/" data-view="monitor"><svg><use href="#pulse"/></svg>盘中监测</a>
         </div>
       </section>
@@ -148,7 +149,7 @@
               <div class="item">
                 <a class="item-link" data-view="monitor" href="./monitor/">
                   <strong>盘中监测看板</strong>
-                  <span>赚钱效应、亏钱效应、资金切换与资金对流<span hidden> 板块强弱、题材共振、封板与宽基 ETF</span></span>
+                  <span>赚钱效应、亏钱效应、资金切换与资金对流<span hidden> 连板梯队、资金持续性、回封质量、异动时间轴、板块强弱、题材共振、封板与宽基 ETF</span></span>
                 </a>
                 <a class="icon-btn code" href="https://github.com/TravelStocks/A-Share-Hub/tree/main/monitor" target="_blank" rel="noopener" aria-label="查看盘中监测看板的 GitHub 仓库" title="A-Share-Hub / monitor"><svg><use href="#source"/></svg></a>
               </div>

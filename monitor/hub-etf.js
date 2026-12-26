@@ -94,6 +94,7 @@ window.HubETF = (() => {
     const amount5 = i >= 5 ? diff(s.cents, i, 5) / 100 : null;
     const base5 = history && i >= 5 ? median4(history.map(t => diff(t.cents, i, 5))) / 100 : null;
     const ratio5 = base5 > 0 ? amount5 / base5 : null;
+    const alerts=[];
     let events = history ? 0 : null, lastEvent = null, eventAmount = history ? 0 : null;
     // Same 1-minute rule as ETF-Flow-Monitor, distinct from the 5-minute value ratio.
     if (history) for (let j=0; j<=i; j++) {
@@ -101,13 +102,14 @@ window.HubETF = (() => {
       if (value < 30000000) continue;
       const base = median4(history.map(t => diff(t.volume, j, 1)));
       if (base > 0 && diff(s.volume, j, 1) >= base * 5) {
+        alerts.push({time:ticks[j],amount:value,ratio:diff(s.volume,j,1)/base});
         events++;
         lastEvent = ticks[j];
         eventAmount += value;
       }
     }
     return {...f, pct, price:price || null, amount:s.cents[i]/100, amount5, ratio5, base5,
-      events, lastEvent, eventAmount, change5:i >= 5 && s.prices[i-5] && price ? 100*(price/s.prices[i-5]-1) : null};
+      alerts, events, lastEvent, eventAmount, change5:i >= 5 && s.prices[i-5] && price ? 100*(price/s.prices[i-5]-1) : null};
   }
 
   async function query(day, live) {

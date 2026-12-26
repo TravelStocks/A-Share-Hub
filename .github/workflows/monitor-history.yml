@@ -23,6 +23,8 @@ jobs:
           ref: main
       - name: Collect prior-session stocks
         run: python3 -Bu monitor/build_effects.py
+      - name: Refresh ladder history
+        run: node monitor/build-ladder.cjs
       - name: Collect closing flow windows
         if: ${{ !cancelled() && hashFiles('monitor/build-switches.cjs') != '' }}
         run: node monitor/build-switches.cjs

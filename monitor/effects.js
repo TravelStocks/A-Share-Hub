@@ -183,6 +183,7 @@
      if(seq!==token)return;
      sample=bundle=null;problem=error.message==='等待同日有效报价'?error.message:'上一交易日的可比报价暂不可用';
    }
+   window.PulseUI?.updateSample(d,sample,bundle);
    draw(true);await flow;
  }
  window.HubEffects={update,reset,flows};

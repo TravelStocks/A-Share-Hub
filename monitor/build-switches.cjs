@@ -22,6 +22,7 @@ async function collect() {
  const {data}=await get(day+'.json.gz');
  if(data.day!==day||data.stamp!=='1500'||!data.sectors?.length)throw Error('No verified close');
  await HubCurves.fill(data);
+ await require('./pulse-archive.cjs').writeClose(data,dir);
  const rows={};
  for(const s of data.sectors){
    if (!/^\d+$/.test(s.id) || !Number.isFinite(s.net)) continue;
