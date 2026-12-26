@@ -1,0 +1,47 @@
+name: Monitor closing history
+
+on:
+  schedule:
+    - cron: '52 7,9,13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: monitor-closing-history
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Collect prior-session stocks
+        run: python3 -Bu monitor/build_effects.py
+      - name: Collect closing flow windows
+        if: ${{ !cancelled() && hashFiles('monitor/build-switches.cjs') != '' }}
+        run: node monitor/build-switches.cjs
+      - name: Save verified data
+        id: save
+        if: ${{ !cancelled() && hashFiles('monitor/impact-data/index.json') != '' }}
+        run: |
+          git add -- monitor/impact-data/*.json
+          if git diff --cached --quiet; then
+            echo 'No new close data'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive intraday dashboard closing data'
+          git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Refresh GitHub Pages
+        if: ${{ !cancelled() && (steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

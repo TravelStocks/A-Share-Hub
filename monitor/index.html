@@ -7,6 +7,7 @@
 <title>盘中监测 · TravelStocks</title>
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="board.css?v=1">
+<link rel="stylesheet" href="effects.css?v=1">
 <script>try{if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/plates.js?v=9dbc501363fc"></script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/east.js?v=2411b7cda343"></script>
@@ -14,7 +15,10 @@
 <script defer src="data.js?v=1"></script>
 <script defer src="hub-curves.js?v=1"></script>
 <script defer src="hub-etf.js?v=1"></script>
-<script defer src="board.js?v=1"></script>
+<script defer src="effect-model.js?v=1"></script>
+<script defer src="effect-feed.js?v=1"></script>
+<script defer src="effects.js?v=1"></script>
+<script defer src="board.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -32,6 +36,7 @@
 <div id="notice" role="status" hidden></div>
 <div id="waiting"><span></span>正在读取盘面…</div>
 <section id="stats" hidden aria-label="市场概览"></section>
+<section id="impact" aria-label="赚钱效应、亏钱效应和资金切换" hidden></section>
 <div class="grid" id="panels" hidden>
   <section class="box flows">
     <div class="heading"><h2><i data-i="flow"></i>资金对流</h2><span class="hint">主力净额 · 亿</span>
@@ -66,4 +71,11 @@
 <footer id="foot" hidden><b><i data-i="signal"></i>盘面变化</b><div id="signals"></div><span id="updated"></span></footer>
 </main>
 <dialog id="detail"><div class="dialogHead"><h2 id="detailTitle"></h2><button aria-label="关闭" class="tool" id="close"><i data-i="x"></i></button></div><div id="detailBody"></div></dialog>
+<dialog id="analysis" aria-label="盘中效应与资金切换">
+  <div class="impactBar">
+    <div id="analysisTabs"></div><span id="impactStamp"></span>
+    <button type="button" class="tool" id="impactClose" aria-label="关闭分析"><i data-i="x"></i></button>
+  </div>
+  <div id="analysisBody"></div>
+</dialog>
 </body></html>

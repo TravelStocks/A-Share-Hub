@@ -314,6 +314,8 @@ function fundDetail(code){
 function help(){
  popup('数据来源与口径','<p><strong>同步和回看</strong>　北京时间，交易时段约每 10 秒请求行情，个股分时约 30 秒，ETF 约 1 分钟。受网络及上游时标影响可能延迟。回看读取指定日期的收盘档案，缺失数据用 — 标明。</p>'+
  '<p><strong>全市场</strong>　涨跌停、开板来自短线侠与东方财富明细，不含 ST。封板率为涨停占全部触及涨停股的比例，回封股计入涨停。昨比取上一交易日同期，封板率差值按百分点。涨跌家数、成交额、主力净额采用短线侠市场汇总。</p>'+
+ '<p><strong>赚钱与亏钱效应</strong>　用上一交易日的涨停、炸板未回封名单对照今日表现。涨跌幅按有效样本等权计算，连板和跌停按当日板池核对。盘中峰值取腾讯行情当日最高价，收盘档案取分钟最高价，回落统计可能略有差异。</p>'+
+ '<p><strong>资金切换</strong>　相邻两段主力净额方向相反才算切换。默认每段 15 分钟，两段绝对值均不少于 500 万元。点板块可看题材联动。</p>'+
  '<p><strong>资金对流</strong>　左右为独立的净流入和净流出排名，条长按同一尺度绘制。概念成分有重叠，不能相加或据此推断同一笔资金从哪个板块流向哪里。区间值取累计主力净额之差，跳过午休。板块强度沿用短线侠原值。“涨 / 炸”按涨停股、未回封股的主概念计数。</p>'+
  '<p><strong>题材共振</strong>　点榜单切换板块。按主概念聚合触板股，优先对比高连板或早封股、最近回封股和未封股，最多 3 只，以昨收为基准。板块无触板样本时显示可用的板块强度曲线。5 分钟前已触及涨停且两端价格可比的样本至少 3 只，其中至少三分之二同向，平均涨幅变化达到 0.5 个百分点时标记同步走强或回落。</p>'+
  '<p><strong>宽基 ETF</strong>　选取 8 只代表性产品。同期倍数为近 5 分钟成交额除以前四个交易日同期中位数，盘面变化提示阈值为 1.5 倍。异动次数按单分钟量达同期 5 倍且成交额至少 3000 万元统计。腾讯财经只提供近期分时，历史基准不足时留空。点击每行可查看详情。</p>'+
@@ -385,6 +387,7 @@ async function index(){
  $('dates').value=day;
 }
 function clear(){
+ window.HubEffects?.reset();
  clearTimeout(timer);ctrl?.abort();ctrl=new AbortController();
  epoch++;session=null;d=null;etf=null;lines={};queue=[];chosen='';activeModal=null;
  $('search').value='';$('notice').hidden=true;$('stats').hidden=$('panels').hidden=$('foot').hidden=true;
@@ -447,9 +450,13 @@ async function sync(force=false){
    if($('panels').hidden)pool=d.stocks.some(s=>!s.st&&s.kind==='up'&&s.count)?'back':'up';
    render();
    const current=d;
+   window.HubEffects?.update(current,read,id=>{
+     const item=sectors.find(x=>String(x.id)===id);
+     if(item){$('search').value='';switchTheme(key(item.name))}
+   },()=>{if(d===current)drawFlow()});
    if(window.HubCurves&&(!day||day===latest)){
      HubCurves.fill(current,ctrl.signal).then(()=>{
-       if(d===current&&epoch===gen){buildLists();drawFlow();drawStrength();themeChart();signals()}
+       if(d===current&&epoch===gen){buildLists();drawFlow();drawStrength();themeChart();signals();window.HubEffects?.flows(current)}
      }).catch(()=>{});
    }
    HubETF.load(current.day,current.active).then(result=>{
