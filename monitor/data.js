@@ -151,7 +151,20 @@
   async function refresh(previous) {
     const feed1 = safe(feed('platelive_1')), feed2 = safe(feed('platelive_2'));
     const marketStats = safe(feed('pmlive'));
-    const z = await feed('ztlive_all'), day = z?.date, start = clock();
+    const z = await safe(feed('ztlive_all')), day = z?.date, start = clock();
+    if(start.active&&start.hm<'0930'&&(day!==start.today||z?.result!=='success'||!Array.isArray(z.list))){
+      const pm=await marketStats;
+      if(pm?.date===start.today&&Array.isArray(pm.now?.SZ)){
+        const trend={},end=minutesOf(start.hm)-555;
+        for(const [k,series] of Object.entries(pm.now))if(Array.isArray(series))trend[k]=series.slice(0,end+1).map(num);
+        const [a,b]=await Promise.all([feed1,feed2]);
+        let sectors=[];
+        if(a?.date===start.today)try{sectors=window.RadarPlates.plates(a,b,{})?.sectors||[]}catch{}
+        return {day:start.today,stamp:start.hm,stocks:[],sectors,trend,status:'集合竞价',active:true,
+          updated:start.updated,next:10,downMissing:true,events:[],auctionOnly:true,
+          warnings:['竞价汇总已更新，今日个股池尚未就绪']};
+      }
+    }
     if (z?.result !== 'success' || !Array.isArray(z.list) || !/^\d{4}-\d\d-\d\d$/.test(day)
         || day > start.today || day < previous?.day) throw Error('行情日期或内容异常');
     const old = previous?.day === day && !previous.archive ? previous : {};
@@ -168,7 +181,7 @@
       dtJob,tagsJob,safe(tencent.quotes(need,day),{}),plates,marketStats
     ]);
     const warnings = [];
-    const {sectors=[],stamp='',rankCovered=false,rankAt=''} = sector || old;
+    const {sectors=[],stamp='',rankCovered=false,rankAt=''} = sector || (old.auctionOnly?{}:old);
     if (!sector) warnings.push('板块行情暂缺' + (sectors.length ? '，保留同日上次结果' : ''));
     else if ((await feed2)?.date !== day) warnings.push('板块资金分时暂缺');
     if (!zt || !zb) warnings.push('东方财富部分字段暂缺，市值优先用同日腾讯行情补充');
@@ -178,7 +191,7 @@
     const now = clock(), current = day === now.today, hm = now.hm;
     if (!rows.size && old.stocks?.some(s => s.kind !== 'down') && hm > '0932') throw Error('股票池意外为空');
     const trend = {};
-    for (const k of ['ZT','DT','ZBJS','FB','DPLN','ZHULI','SZ','XD']) {
+    for (const k of ['ZT','DT','ZBJS','FB','DPLN','ZHULI','SZ','XD','JJYZ','JJFD','ZTJE']) {
       if (pm?.date === day && Array.isArray(pm.now?.[k])) trend[k] = pm.now[k].map(num);
     }
     const statsOK = Object.keys(trend).length > 0;
@@ -190,7 +203,9 @@
     let status = active && hm < '1500' ? '交易中' : '已收盘';
     if (current && hm >= '1131' && hm < '1300') status = '午间休市';
     if (current && hm < '0930') status = hm < '0915' ? '盘前' : '集合竞价';
-    const snap = {day,stamp,stocks,sectors,rankAt,rankCovered,status,stale,active,warnings,
+    const auction=current&&now.active&&hm<'0930';
+    if(auction)for(const k of Object.keys(trend))trend[k]=trend[k].slice(0,minutesOf(hm)-554);
+    const snap = {day,stamp:auction?hm:stamp,stocks,sectors,rankAt,rankCovered,status,stale,active,warnings,
       downMissing:!dt && !stocks.some(s => s.kind === 'down'),
       trend:statsOK ? trend : old.trend || {},comparison:statsOK ? pm.last_now || {} : old.comparison || {},
       updated:now.updated, serverTime:now.updated, next:now.next};

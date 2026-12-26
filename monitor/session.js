@@ -126,12 +126,12 @@
      (ready&&m.provisional?'<span class="provisional">试算</span>':'')+'</div><div><b class="'+tint(m.change)+'">近 15 分钟 '+sign(m.change)+' 分</b>'+
      '<p>'+(history?m.reason:'未取得历史基准，保留当日指标')+'。</p></div></section>'+
      (ready?'<div class="curveTitle"><b>日内情绪分</b><span id="phaseRead"></span></div><div id="cyclePlot"></div>':'')+
-     '<div class="cycleTable"><table><thead><tr><th>评分指标</th><th>当前</th><th>15 分变化</th><th>历史分位</th><th>强弱分</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+     '<p class="fine">以下按市场分钟汇总，收盘顶部按非 ST 个股统计，家数可能不同。</p><div class="cycleTable"><table><thead><tr><th>评分指标</th><th>当前</th><th>15 分变化</th><th>历史分位</th><th>强弱分</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
      '<p class="fine">按 '+duration+'的同一分钟比较，'+sample+'。封板率、上涨占比的变化按百分点计算。'+(m.n<3?'前序交易日不足 3 日，暂不判定周期。':m.n<10?'样本不足 10 日，阶段仅供观察。':'')+'</p>'+
      '<div class="curveTitle"><b>个股与梯队</b><span>辅助观察</span></div>'+metrics()+
      '<details><summary>如何计算情绪周期</summary><p>取此前最多 20 个交易日同一分钟，缺项日期剔除。分位为低于当前的样本比例，数值相同时计一半。涨停、封板率和上涨占比取正向分位，跌停取 100 减分位。四项等权。封板率按涨停除以涨停与未回封合计，上涨占比按上涨除以上涨与下跌合计。</p>'+
      '<p>按顺序判断，≤15 为冰点，≥85 为高潮。15 分钟前 ≤40 且上升至少 10 分为修复，15 分钟前 ≥60 且回落至少 10 分为分歧。其余 ≤40 为退潮，≥60 为发酵。中间区间若单项分差达到 50 分为分歧，其余为中性。</p>'+
-     '<p>采用短线侠同期汇总，可能与逐股分钟还原有差异。阶段描述当前样本的相对位置，不预测后续走势。</p></details>'+
+     '<p>采用短线侠同期汇总。收盘顶部采用非 ST 个股池，回放采用分钟汇总，三者的覆盖和采样时刻可能有差异。阶段描述当前样本的相对位置，不预测后续走势。</p></details>'+
      (ready&&archived?'<p class="fine">点击曲线上已出现的时间点，可将整张看板切到该分钟。</p>':'');
  }
  function showCoverage(){
@@ -168,7 +168,7 @@
    el.innerHTML='<svg viewBox="0 0 '+width+' 145" role="img" aria-label="情绪分日内走势"><rect x="30" y="13" width="'+w+'" height="16" fill="var(--red)" opacity=".08"/><rect x="30" y="105" width="'+w+'" height="16" fill="var(--green)" opacity=".08"/>'+grid+'<path d="'+shape+'" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><line y1="12" y2="121" stroke="var(--tone)" stroke-dasharray="3 3"/><circle fill="var(--blue)" r="3.6"/></svg>';
    function hit(e){
      const p=Math.round((e.clientX-el.getBoundingClientRect().left-30)*240/w);
-     return p<0||p>240?-1:p>120?p+1:p;
+     return p<0||p>240?-1:p===120&&valid(points[121])?121:p>120?p+1:p;
    }
    function readout(i){
      const dot=el.querySelector('circle'),cursor=el.querySelector('line');
@@ -224,5 +224,6 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  document.addEventListener('pointerdown',e=>{if(timer&&!bar.contains(e.target))pause()},true);
  document.addEventListener('keydown',e=>{if(timer&&e.key==='Escape')pause()});
- window.SessionDesk={init:a=>{api=a},start,reset,attach,observe,pause};
+ window.SessionDesk={init:a=>{api=a},start,reset,attach,observe,pause,jump,
+   canJump:()=>!!d&&$('replayToggle').dataset.date===d.day};
 })();

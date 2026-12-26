@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {clock,decode,validFrames,run,save}=require('../monitor/collect-tape.cjs');
+const {clock,decode,validFrames,run,save,collectAuction}=require('../monitor/collect-tape.cjs');
 
 const day='2026-12-28',friday='2026-12-25';
 const frame={'600001':1250000,'600002':-1,'000003':null};
@@ -103,6 +103,44 @@ test('末分钟写入暂时失败可重试，保留之前未提交的帧',async(
 });
 
 const settings={GITHUB_REPOSITORY:'owner/repo',GH_TOKEN:'fixture'};
+const indexPair={day,sh000001:{time:'092521',yuan:1234500,wan:123},sz399001:{time:'092522',yuan:6789000,wan:679}};
+test('竞价只在 09:25 至开盘前实测，失败时仍按时采集封单',async()=>{
+  for(const mode of ['valid','stale','late']){
+    const {api,calls}=fixture(mode==='late'?'09:30:01':'09:13:02');
+    let reads=0,writes=0;
+    api.auction=(date,start,opts)=>collectAuction(date,start,{...opts,
+      readIndex:async()=>{
+        assert.ok(opts.now()>=stamp('09:25:00')&&opts.now()<stamp('09:30:00'));
+        reads++;
+        return mode==='valid'?indexPair:{...indexPair,day:friday};
+      },
+      publish:async q=>{
+        assert.equal(q,indexPair);
+        if(++writes===1)throw Error('transient');
+      }});
+    await run('am',api);
+    assert.equal(calls[0],'0930');
+    assert.equal(calls.length,121);
+    assert.equal(writes,mode==='valid'?2:0);
+    if(mode==='late')assert.equal(reads,0);
+    if(mode==='valid')assert.equal(reads,1);
+  }
+});
+test('竞价双指数独立归档，只能新建，不覆盖已有快照',async()=>{
+  const writes=[];
+  const req=async(url,options)=>{
+    assert.ok(url.includes('/contents/auction/'+day+'.json'));
+    if(options.method==='GET')return writes.length?Response.json({}):new Response(null,{status:404});
+    writes.push(JSON.parse(options.body));
+    return Response.json({});
+  };
+  await save(day,{},settings,req,indexPair);
+  await save(day,{},settings,req,indexPair);
+  assert.equal(writes.length,1);
+  assert.equal(writes[0].branch,'intraday-data');
+  assert.deepEqual(JSON.parse(Buffer.from(writes[0].content,'base64')),indexPair);
+  await assert.rejects(save(friday,{},settings,req,indexPair),/Invalid auction/);
+});
 const sha='b'.repeat(40);
 const encode=v=>Buffer.from(JSON.stringify(v)).toString('base64');
 function remote(old){

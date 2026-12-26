@@ -11,6 +11,7 @@
     const theme=typeof input.theme==='string'?input.theme.trim():'';
     return {
       day:dayOf(input.day),
+      ...(['migration','leaders','risk','compare','auction','life'].includes(input.panel)?{panel:input.panel}:{}),
       ...(dayOf(input.day)&&typeof input.at==='string'&&/^(09[3-5]\d|10[0-5]\d|11[0-2]\d|1130|1[34][0-5]\d|1500)$/.test(input.at)?{at:input.at}:{}),
       theme:theme.length<=48 && !/[\x00-\x1f\x7f<>]/.test(theme)?theme:'',
       stock:symbol(input.stock), fund:symbol(input.fund),

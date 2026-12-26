@@ -1,0 +1,62 @@
+.rkPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.rkTop,.rkHeading,.rkCounts,.rkLinks,.rkRule>div,.rkRule label{display:flex;align-items:center;flex-wrap:wrap}
+.rkTop,.rkHeading{justify-content:space-between;gap:8px}
+.rkCounts{gap:5px 17px;font-size:13px;color:var(--tone)}
+.rkCounts b{font-size:22px;color:var(--ink);vertical-align:baseline}
+.rkCounts span{white-space:nowrap}
+.rkPositive,.rkLink,.rkPulse{color:var(--blue)}
+.rkDetails{border-radius:9px;border:1px solid var(--line);background:var(--paper)}
+.rkDetails summary{padding:11px 13px;cursor:pointer;font-weight:600}
+.rkDetails summary span{font-size:12px;font-weight:500;margin-left:8px}
+.rkCoverage{color:var(--tone)}
+.rkDetails form{padding:0 12px 12px}
+.rkFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 20px}
+.rkRule{padding-top:10px;border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 8px}
+.rkRule>div{gap:4px 8px}
+.rkRule label{gap:6px;flex-wrap:nowrap}
+.rkRule label:has(input[type=checkbox]){font-weight:600;cursor:pointer}
+.rkRule input[type=checkbox]{margin:0;width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+.rkRule small,.rkRuleText{font-size:12px}
+.rkRuleText{grid-column:1;color:var(--tone)}
+.rkLimit{grid-column:2;grid-row:1/3;font-size:12px;color:var(--tone);white-space:nowrap}
+.rkLimit input{width:80px;background:var(--paper);color:var(--ink);text-align:right;font-size:14px;padding:4px;border-radius:5px;border:1px solid var(--line);min-height:32px}
+.rkLimit input:disabled{opacity:.5}
+.rkLimit input:invalid{border-color:var(--red)}
+.rkActions{margin-top:15px}
+.rkSave{padding:6px 12px;border-radius:6px;background:var(--blue);color:var(--paper);font-weight:600;font-size:13px}
+.rkSave:hover{color:var(--paper);filter:brightness(1.1)}
+.rkHeading{margin-top:2px}
+.rkLog ol{padding:0;margin:0;list-style:none}
+.rkLog li{min-height:43px;display:grid;grid-template-columns:60px max-content minmax(0,1fr) auto;align-items:center;gap:5px 13px;padding:7px 6px;border-top:1px solid var(--hair);font-size:13px}
+.rkLog li:hover{background:var(--hover)}
+.rkTime{color:var(--tone);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rkTime:before{content:"";display:inline-block;width:6px;height:6px;background:var(--line);border-radius:50%;vertical-align:2px;margin-right:8px}
+.rkTime.rkRecent:before{background:var(--blue)}
+.rkLabel{font-size:12px;line-height:1.75;font-weight:600;border-radius:4px;padding:0 6px;white-space:nowrap;background:var(--active)}
+.rkPressure{color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--paper))}
+.rkLinks{gap:4px 12px}
+.rkLink{font-weight:600;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.rkLink:hover{text-decoration:underline}
+.rkText{overflow-wrap:anywhere}
+.rkMore{justify-self:center}
+.rkEmpty{color:var(--muted);padding:30px 7px;text-align:center;border-block:1px solid var(--hair)}
+@media(max-width:740px){
+  .rkLog li{grid-template-columns:56px 1fr;gap:5px 8px;padding:10px 0}
+  .rkLabel{justify-self:start}
+  .rkText,.rkLinks{grid-column:2}
+  .rkText{grid-row:2}
+  .rkLinks:empty{display:none}
+  .rkTop{align-items:flex-start}
+  .rkCounts{gap:4px 12px}
+}
+@media(max-width:480px){
+  .rkRule{grid-template-columns:minmax(0,1fr) auto}
+  .rkLimit{grid-row:1}
+  .rkRuleText{grid-column:1/-1}
+  .rkLimit input{width:68px}
+  .rkDetails summary,.rkDetails form{padding-inline:9px}
+  .rkDetails summary span{margin-left:4px}
+  .rkCounts{font-size:12px}
+  .rkCounts b{font-size:18px}
+  .rkFilters{gap:6px}
+}

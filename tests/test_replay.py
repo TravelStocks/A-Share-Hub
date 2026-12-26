@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 MONITOR = Path(__file__).resolve().parents[1] / 'monitor'
 sys.path.insert(0, str(MONITOR))
+import build_effects as effects
 spec = importlib.util.spec_from_file_location('build_replay', MONITOR / 'build-replay.py')
 replay = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(replay)
@@ -19,6 +20,36 @@ PRICES = [10] * 240 + [12, 11]
 
 
 class ReplayTest(unittest.TestCase):
+    def test_daily_only_rows_are_retried_and_upgraded_without_changing_endpoints(self):
+        daily = {**ROW, 'source': 'daily', 'high': None}
+        index = {'m': {DAY: {}, PRIOR: {'up': 1, 'broken': 0}},
+                 'r': {DAY: {'prevDay': PRIOR}}}
+        def data(kind, day):
+            if kind == 'r':
+                return {'session': {'prevDay': PRIOR, 'lines': {}}}
+            return {'data': {'stocks': [ROW]}} if day == PRIOR else {}
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            path = out / (DAY + '.json')
+            replay.write(path, dict(day=DAY, prevDay=PRIOR, stamp='1500', rows=[daily],
+                                    counts={'up': 1, 'broken': 0}))
+            src = effects.Archives.__new__(effects.Archives)
+            src.index, src.read = index, data
+            minute = effects.minute_prices(10, PRICES)
+            with patch.object(effects, 'Archives', return_value=src):
+                for candidate in (None, {**minute, 'price': 13}, {**minute, 'prev': 9}, minute):
+                    with patch.object(effects, 'tencent', return_value=candidate) as feed:
+                        effects.run(out)
+                        feed.assert_called_once_with('000001', PRIOR, DAY, allow_daily=False)
+                    row = json.loads(path.read_bytes())['rows'][0]
+                    self.assertEqual(row, ROW if candidate == minute else daily)
+                with patch.object(effects, 'tencent') as feed:
+                    effects.run(out)
+                    feed.assert_not_called()
+                with patch.object(replay, 'load_prices', return_value={'000001': PRICES}):
+                    replay.run(out)
+                self.assertEqual(replay.prepare(out, DAY)[3], {'000001': PRICES})
+
     def test_time_axis_and_prices(self):
         ticks = replay.TICKS
         self.assertEqual(len(ticks), 242)

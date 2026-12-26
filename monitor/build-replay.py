@@ -114,16 +114,19 @@ def prepare(out, day):
 def run(out=OUT, backfill=False):
     days = sorted(json.loads((out / 'index.json').read_bytes()), reverse=True)
     saved = {p.name[7:-5] for p in out.glob('replay-????-??-??.json') if is_day(p.name[7:-5])}
-    jobs = 0
+    older_jobs = 0
     for day in days:
         if not backfill and day in saved and day not in days[:5]:
             continue
         path, prior, rows, previous, wanted = prepare(out, day)
         if not wanted:
             continue
-        if not backfill and jobs >= 2:
-            break
-        jobs += 1
+        # Never let repeated gaps in newer sessions starve a newly upgraded
+        # daily-only quote before it rolls out of the five-day minute feed.
+        if not backfill and day not in days[:5]:
+            if older_jobs >= 2:
+                break
+            older_jobs += 1
         additions = load_prices(day, prior, wanted)
         if additions:
             prices = dict(sorted({**previous, **additions}.items()))

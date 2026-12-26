@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {analyze,series,times}=require('../monitor/cycle.js');
-const {collect,complete}=require('../monitor/build-cycle.cjs');
+const {collect,complete,premium}=require('../monitor/build-cycle.cjs');
 const archive=require('../monitor/impact-data/cycle.json');
 const day='2026-12-25';
 const snapshot=(d=day,stamp='1500')=>({
@@ -88,11 +88,44 @@ test('分段阈值和 15 分钟变化给出可解释的试算结果',()=>{
 });
 test('收盘归档严格核对时点和数组长度，保留同日已核实数据',()=>{
  const d=snapshot();
- assert.deepEqual(collect(day,d),archive[day]);assert.ok(complete(archive[day]));
+ const {ZTBX,ZTN,...raw}=archive[day];
+ assert.deepEqual(collect(day,d),raw);assert.ok(complete(archive[day]));
  assert.throws(()=>collect('2026-12-24',d));
  assert.throws(()=>collect(day,{...d,stamp:'1459'}));
  d.trend.ZT[256]=null;
  assert.ok(!complete(collect(day,d)));
- assert.deepEqual(collect(day,d,archive[day]),archive[day]);
+ assert.deepEqual(collect(day,d,archive[day]),raw);
  d.trend.ZT.pop();assert.throws(()=>collect(day,d));
+});
+test('收盘重建保留主力净额正负号，成交额午休补位且兼容旧档',()=>{
+ const d=snapshot(),copy=structuredClone(d.trend.DPLN);
+ d.trend.DPLN.splice(136,1);
+ const row=collect(day,d);
+ assert.deepEqual(row.DPLN,copy.slice(15));
+ assert.deepEqual(row.DPLN.slice(120,123),[7821,7821,7938]);
+ assert.equal(row.DPLN.at(-1),12350);
+ assert.equal(row.ZHULI.at(-1),-4725408);
+ assert.equal(complete(row),true);
+ assert.equal(complete({...row,ZHULI:undefined}),false);
+ d.trend.DPLN.pop();
+ d.trend.ZHULI[15]=null;
+ assert.equal(complete(collect(day,d)),false);
+ assert.deepEqual(collect(day,d,row),row);
+});
+test('昨日涨停溢价还原与当日回放选股规则一致，价格不足时不借收盘价',()=>{
+ const row={code:'000001',kind:'up',prev:10,price:11};
+ const prior={day,prevDay:'2026-12-24',stamp:'1500',rows:[row,row,
+   {...row,code:'000002',st:true},{...row,code:'000003',kind:'broken'},
+   {...row,code:'000004',prev:0},{...row,code:'000005',price:8}]};
+ const replay={day,prevDay:prior.prevDay,ticks:times,prices:{'000001':[10.25,null,9],
+   '000002':[10.8],'000003':[9.9],'000004':[9.1],'000005':[null,null,11]}};
+ const {ZTBX,ZTN}=premium(day,prior,replay);
+ assert.deepEqual(ZTBX.slice(0,3),[2.5,null,0]);
+ assert.deepEqual(ZTN.slice(0,3),[1,0,2]);
+ assert.equal(ZTBX.at(-1),-5);assert.equal(ZTN.at(-1),2);
+ assert.deepEqual(premium(day,prior,{...replay,day:'2026-12-24'}).ZTBX.slice(0,3),[null,null,null]);
+ assert.ok(premium(day,{...prior,day:'2026-12-24'},replay).ZTBX.every(x=>x===null));
+ const original=premium(day,require('../monitor/impact-data/2026-12-25.json'),require('../monitor/impact-data/replay-2026-12-25.json'));
+ assert.deepEqual(original.ZTBX,archive[day].ZTBX);
+ assert.deepEqual(original.ZTN,archive[day].ZTN);
 });

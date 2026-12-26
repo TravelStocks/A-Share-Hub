@@ -2,7 +2,7 @@ name: Monitor intraday board snapshots
 
 on:
   schedule:
-    # Allow for runner startup before 09:30 and 13:00 in Shanghai.
+    # Start early for the 09:25 opening match, then the 09:30 / 13:00 tape.
     - cron: '13 1 * * 1-5'
     - cron: '43 4 * * 1-5'
   workflow_dispatch:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node --test tests/collect-tape.test.cjs
+      - run: node --test tests/collect-tape.test.cjs tests/auction.test.cjs
       - run: node monitor/collect-tape.cjs probe
 
   collect:
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Collect minute observations into intraday-data
+      - name: Collect opening index quotes and minute observations into intraday-data
         env:
           GH_TOKEN: ${{ github.token }}
           SESSION: ${{ inputs.session || (github.event.schedule == '13 1 * * 1-5' && 'am' || 'pm') }}

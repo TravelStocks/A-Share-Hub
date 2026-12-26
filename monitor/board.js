@@ -107,7 +107,7 @@ function plot(id,raw,unit='',precision=0,zero=false){
  const cross=el.querySelector('.cross'),tip=el.querySelector('.tip');
  el.onpointermove=el.onpointerdown=e=>{
    const n=Math.min(240,Math.max(0,Math.round(240*(e.clientX-el.getBoundingClientRect().left-left)/(right-left))));
-   const i=n>120?n+1:n;
+   const i=n===120&&rows.some(r=>num(r.v[121]))?121:n>120?n+1:n;
    cross.setAttribute('d','M'+x(i)+' '+top+'V'+base);
    tip.innerHTML='<strong>'+time(ticks[i])+'</strong>'+rows.map(r=>'<div>'+tag(r.name,r.c)+'　'+fmt(r.v[i],precision)+(num(r.v[i])?unit:'')+'</div>').join('');
    tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)>w*.55?x(i)-tip.offsetWidth-8:x(i)+8))+'px';
@@ -116,11 +116,14 @@ function plot(id,raw,unit='',precision=0,zero=false){
 }
 function stats(){
  const v=k=>d.replay?d.trend?.[k]?.[ticks.indexOf(d.stamp)+15]:last(d.trend?.[k]);
- const summarized=d.replay&&d.stamp!=='1500';
+ const summarized=d.replay&&d.stamp!=='1500'||d.auctionOnly;
+ const sealLine=AlertModel.rates(d.trend);
+ const discrepancy=summarized?{ZT:stocks.filter(s=>s.kind==='up').length,DT:d.downMissing?null:stocks.filter(s=>s.kind==='down').length,ZBJS:stocks.filter(s=>s.kind==='broken').length}:{};
  const up=summarized?v('ZT'):stocks.filter(s=>s.kind==='up').length;
  const down=summarized?v('DT'):d.downMissing?null:stocks.filter(s=>s.kind==='down').length;
  const opens=summarized?v('ZBJS'):stocks.filter(s=>s.kind==='broken').length,backs=stocks.filter(s=>s.kind==='up'&&s.count).length;
  const rate=num(up)&&num(opens)&&up+opens?100*up/(up+opens):null,flow=num(v('ZHULI'))?v('ZHULI')/1e4:null;
+ if(d.stamp==='1500'&&num(rate)&&sealLine.length===257)sealLine[256]=rate;
  const rising=v('SZ'),falling=v('XD');
  const fields=[
   ['上涨家数',fmt(rising),'up','下跌 '+fmt(falling),'SZ'],
@@ -131,7 +134,8 @@ function stats(){
   ['两市成交 · 亿',fmt(v('DPLN')),'',cmpText(d,'DPLN',v('DPLN'))],
   ['主力净额 · 亿',signed(flow,2),color(flow),num(flow)&&d.comparison?.ZHULI!=null?'较昨 '+signed(flow-Number(d.comparison.ZHULI)/1e4,2):'暂无可比']
  ];
- $('stats').innerHTML=fields.map(([title,value,c,sub,k])=>'<div class="stat"><label>'+title+'</label><strong class="'+c+'">'+value+'</strong><p title="'+esc(sub)+'">'+esc(sub)+'</p>'+(k?spark((d.trend[k]||[]).slice(15),({up:'red',down:'green',gold:'gold'})[c]||'blue'):'')+'</div>').join('');
+ const badge=(k,n)=>num(discrepancy[k])&&discrepancy[k]!==n?'<small class="gold" title="顶部为市场汇总，明细按个股分钟走势及快照重建，覆盖范围或采样时刻可能不同">明细 '+discrepancy[k]+'</small>':'';
+ $('stats').innerHTML=fields.map(([title,value,c,sub,k])=>'<div class="stat"><label>'+title+badge(k,({ZT:up,DT:down,ZBJS:opens})[k])+'</label><strong class="'+c+'">'+value+'</strong><p title="'+esc(sub)+'">'+esc(sub)+'</p>'+(k?spark((k==='FB'?sealLine:d.trend[k]||[]).slice(15),({up:'red',down:'green',gold:'gold'})[c]||'blue'):'')+'</div>').join('');
 }
 function buildLists(){
  stocks=d.stocks.filter(s=>!s.st);
@@ -172,9 +176,12 @@ function drawFlow(){
 }
 function drawStrength(){
  const term=key($('search').value);
- const shown=sorted(sectors.filter(s=>(!d.replay||num(s.strength))&&(key(s.name).includes(term)||String(s.id).includes(term))),sort,dir);
+ const available=sectors.filter(s=>!d.replay||num(s.strength));
+ const shown=sorted(available.filter(s=>key(s.name).includes(term)||String(s.id).includes(term)),sort,dir);
  activeSort('sort',sort,dir);
- $('coverage').textContent=d.replay?'可比 '+shown.length+'/'+sectors.length:sort==='move'?'可比 '+shown.filter(s=>num(s.move)).length+'/'+shown.length:shown.length+' 个板块';
+ const covered=sectors.filter(s=>num(s[sort==='move'?'move':sort==='net'?'net':'strength'])).length;
+ $('coverage').title='可比数为当前排序指标可用的板块数量，搜索不影响统计';
+ $('coverage').textContent=(term?'匹配 '+shown.length+' · ':'')+'可比 '+covered+'/'+sectors.length;
  $('sectors').innerHTML=shown.map((s,i)=>'<button class="line sectors '+(key(s.name)===chosen?'selected':'')+'" data-sector="'+s.index+'" title="'+esc(s.name)+'"><b><small>'+String(i+1).padStart(2,'0')+'</small>'+esc(s.name)+'</b><span>'+fmt(s.strength)+'</span><span class="'+color(s.move)+'">'+signed(s.move)+'</span><span class="'+color(s.net)+'">'+net(s.net)+'</span><span>'+s.up+' / '+s.broken+'</span></button>').join('')||empty('没有匹配的板块');
 }
 
@@ -241,8 +248,8 @@ function themeChart(){
 function switchTheme(k){
  pinnedTheme=!!k;
  selectedStock=selectedFund='';
- chosen=k;buildLists();drawStrength();themeChart();wantLines();links(true);
- if(innerWidth<=710)document.querySelector('.themes').scrollIntoView({block:'center',behavior:'smooth'});
+ chosen=k;buildLists();drawStrength();themeChart();wantLines();links(true);notifyDesk();
+ if(!MonitorDesk.panel()&&innerWidth<=710)document.querySelector('.themes').scrollIntoView({block:'center',behavior:'smooth'});
 }
 function poolRows(){
  const rows=stocks.filter(s=>pool==='back'?s.kind==='up'&&s.count:s.kind===pool);
@@ -365,11 +372,11 @@ let openStock=selectedStock,openFund=selectedFund;
 function context(){
  const item=stocks.find(s=>s.code===selectedStock);
  const theme=item?.group||groups?.get(chosen)?.name||sectors.find(s=>key(s.name)===chosen)?.name||'';
- return {day,at:cursor,theme,stock:selectedStock,fund:selectedFund,pool:item?.kind||pool};
+ return {day,at:cursor,panel:MonitorDesk.panel(),theme,stock:selectedStock,fund:selectedFund,pool:item?.kind||pool};
 }
 function args(c){
  const q=new URLSearchParams();
- for(const k of ['at','theme','stock','fund','pool'])if(c[k])q.set(k,c[k]);
+ for(const k of ['at','panel','theme','stock','fund','pool'])if(c[k])q.set(k,c[k]);
  return q;
 }
 function route(app,extra={}){
@@ -399,7 +406,19 @@ function openName(code,kind){
    '<p>今日未进入看板的涨跌停及炸板池。</p><button class="pick" data-group="'+esc(key(old.group))+'">查看'+esc(old.group)+'联动 →</button>');
 }
 let previousRows=[];
-const pulseActions={theme:name=>switchTheme(key(name)),stock:openName,fund:fundDetail,plot,date:date=>chooseDay(date),sample:(rows,g,l)=>{previousRows=rows;SessionDesk.observe(d,g,l)}};
+let deskPending=false;
+function notifyDesk(){
+ if(deskPending)return;
+ deskPending=true;
+ queueMicrotask(()=>{
+   deskPending=false;if(!d)return;
+   MonitorDesk.update({d,stocks,sectors,lines,esc,plot,previousRows,theme:context().theme,
+      prevDay:allDays.find(item=>item.day<d.day)?.day,hasQuotes:Object.keys(lines).length>0,
+      ...PulseUI.state(d),openStock:openName,pickTheme:name=>switchTheme(key(name)),
+      jump:SessionDesk.canJump()?SessionDesk.jump:null,save:()=>links(true)});
+ });
+}
+const pulseActions={notify:notifyDesk,canJump:SessionDesk.canJump,seek:SessionDesk.jump,theme:name=>switchTheme(key(name)),stock:openName,fund:fundDetail,plot,date:date=>chooseDay(date),sample:(rows,g,l)=>{previousRows=rows;SessionDesk.observe(d,g,l)}};
 function pickSector(id){
  const item=sectors.find(x=>String(x.id)===id);
  if(item){$('search').value='';switchTheme(key(item.name))}
@@ -484,7 +503,7 @@ async function index(){
  $('dates').value=day;
 }
 function clear(){
- window.HubEffects?.reset();PulseUI.clear();SessionDesk.reset();previousRows=[];
+ window.HubEffects?.reset();PulseUI.clear();SessionDesk.reset();MonitorDesk.clear();previousRows=[];
  clearTimeout(timer);ctrl?.abort();ctrl=new AbortController();
  epoch++;session=null;d=null;etf=null;lines={};queue=[];chosen='';pinnedTheme=false;activeModal=null;
  $('search').value='';$('notice').hidden=true;$('stats').hidden=$('panels').hidden=$('foot').hidden=true;
@@ -604,6 +623,7 @@ function scheme(dark,save=false){
  document.querySelector('meta[name=theme-color]').content=dark?'#10171a':'#f5f5f1';
  if(save)try{localStorage.setItem('ashare-hub:theme',dark?'dark':'light')}catch{}
 }
+document.addEventListener('desk:overview',()=>{if(d){trendPlot();themeChart();drawSingle();wantLines()}});
 $('toolLinks').hidden=parent!==window;
 if(parent!==window){
   $('hub').hidden=true;
@@ -645,7 +665,7 @@ document.addEventListener('click',e=>{
 let resizeTimer;
 window.addEventListener('resize',()=>{
  clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(parent!==window)$('mode').hidden=innerWidth>720;
- if(d){trendPlot();themeChart();drawSingle();wantLines()}},90);
+ if(d){trendPlot();themeChart();drawSingle();wantLines();notifyDesk()}},90);
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!day&&Date.now()>=planned)sync()});
 setInterval(()=>{if(!document.hidden)index()},300000);

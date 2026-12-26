@@ -1,7 +1,8 @@
 """Collect next-session returns for the previous close's non-ST up/broken pools.
 
 Run with Python 3.10+ after the radar's close archives are available. The
-default checks up to two dates still missing data. Use --all for a backfill.
+default checks up to two missing dates plus daily-only quotes in the latest
+five trading sessions. Use --all for a backfill.
 All dates come from the archived trading sessions, independent of runner time.
 """
 import argparse
@@ -64,7 +65,7 @@ def minute_prices(base, values):
     return dict(prev=prev, price=prices[-1], high=max(prices), source='minute')
 
 
-def tencent(code, prev_day, day):
+def tencent(code, prev_day, day, *, allow_daily=True):
     sym = ('sh' if code.startswith('6') else 'sz' if code[0] in '03' else 'bj') + code
     errors = (OSError, KeyError, ValueError, TypeError, IndexError, AttributeError)
     try:
@@ -78,6 +79,8 @@ def tencent(code, prev_day, day):
                 return quote
     except errors:
         pass
+    if not allow_daily:
+        return None
     try:
         # A two-day adjusted bar pair supports close-to-close returns only.
         url = TENCENT + f'fqkline/get?param={sym},day,{prev_day},{day},10,qfq'
@@ -150,7 +153,8 @@ class Archives:
         def with_quote(s):
             code = s['code']
             original = old_rows.get(code)
-            if original and positive(original.get('price')) and positive(original.get('prev')):
+            stored = original and positive(original.get('price')) and positive(original.get('prev'))
+            if stored and original.get('source') != 'daily':
                 return original
             line = session.get('lines', {}).get(code) or {}
             quote = minute_prices(line.get('base'), line.get('p'))
@@ -159,7 +163,14 @@ class Archives:
                 pts = dict(m['points'])
                 quote = minute_prices(m.get('prev'), [pts.get(t[:2]+':'+t[2:]) for t in TICKS])
             if not quote:
-                quote = tencent(code, prior, day)
+                quote = tencent(code, prior, day, allow_daily=not stored)
+            if stored:
+                # An adjusted daily bar can have a different price basis.
+                # Only upgrade when both endpoints reproduce the old report.
+                if not quote or quote['source'] != 'minute' or any(
+                        quote[k] != positive(original[k]) for k in ('price', 'prev')):
+                    return original
+                return {**original, **quote}
             return {**s, **(quote or dict(prev=None, price=None, high=None, source=None))}
 
         with ThreadPoolExecutor(5) as pool:
@@ -185,14 +196,17 @@ def run(out, backfill=False):
             if item['day'] != f.stem or item['stamp'] != '1500':
                 raise ValueError(f'invalid stored date in {f}')
             existing[f.stem] = item
-    needed = []
-    for day in sorted(src.index['m'].keys() & src.index['r'].keys(), reverse=True):
+    needed, upgrades = [], []
+    days = sorted(src.index['m'].keys() & src.index['r'].keys(), reverse=True)
+    for day in days:
         item = existing.get(day)
         if (not item or item['counts']['up'] is None or
                 (item['counts']['broken'] is None and item['prevDay'] in src.index['m']) or
                 any(not positive(r['prev']) or not positive(r['price']) for r in item['rows'])):
             needed.append(day)
-    for day in (needed if backfill else needed[:2]):
+        elif (backfill or day in days[:5]) and any(r.get('source') == 'daily' for r in item['rows']):
+            upgrades.append(day)
+    for day in (needed if backfill else needed[:2]) + upgrades:
         item = src.build(day, existing.get(day, {}))
         write(out / (day + '.json'), item)
         existing[day] = item

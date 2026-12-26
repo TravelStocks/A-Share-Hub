@@ -172,5 +172,18 @@ window.HubETF = (() => {
     return {day,stamp:ticks[i],period:i>=5?ticks[i-5]+'–'+ticks[i]:'',source:'腾讯财经 · 存档分时',
       rows,total:sample.length,reason:'该日未保存宽基 ETF 分时'};
   }
-  return {load,archive,at};
+  function restore(all,prior){
+    if(prior.length!==4)return 0;
+    const valid=s=>s&&['prices','volume','cents'].every(k=>s[k]?.length===ticks.length&&
+      s[k].every((n,i,a)=>Number.isFinite(n)&&n>=0&&(k==='prices'||!i||n>=a[i-1])));
+    let count=0;
+    for(const f of sample){
+      const s=all?.[f.code],history=prior.map(a=>a?.[f.code]);
+      if(!valid(s)||s.base5||!history.every(valid))continue;
+      s.base5=ticks.map((_,i)=>i<5?null:median4(history.map(h=>diff(h.cents,i,5)))/100);
+      s.alerts=row({f,prices:s,history},ticks.length-1).alerts;count++;
+    }
+    return count;
+  }
+  return {load,archive,at,restore};
 })();

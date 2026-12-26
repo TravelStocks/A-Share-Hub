@@ -14,11 +14,11 @@
    if(i<0||prior?.day!==day||!cycle.validDay(prior.prevDay)||prior.prevDay>=day)return null;
    if(stamp==='1500')return prior;
    const prices=replay?.day===day&&replay.prevDay===prior.prevDay&&sameGrid(replay)?replay.prices:{};
-   const rows=prior.rows.map(({code,name,kind,group,boards,prev})=>{
+   const rows=prior.rows.map(({code,name,kind,group,boards,prev,st})=>{
      const p=prices?.[code],value=p?.[i];
      const ok=valid(value)&&value>0;
      const observed=ok?p.slice(0,i+1):[];
-     return {code,name,kind,group,boards,prev,price:ok?value:null,
+     return {code,name,kind,group,boards,prev,st,price:ok?value:null,
        high:ok&&observed.every(v=>valid(v)&&v>0)?Math.max(...observed):null,source:ok?'minute':null};
    });
    return {day,stamp,prevDay:prior.prevDay,counts:prior.counts,rows};
@@ -27,10 +27,7 @@
    const result={};
    for(const [k,v] of Object.entries(data.trend||{})){
      if(!Array.isArray(v))continue;
-     // The turnover feed has no new observation at 13:00.
-     if(k==='DPLN'&&v.length===256){
-       const aligned=v.slice();aligned.splice(136,0,v[135]);result[k]=aligned.slice(0,16+i);
-     }else result[k]=v.slice(0,16+i);
+     result[k]=cycle.alignTrend(k,v).slice(0,16+i);
    }
    return result;
  }
@@ -66,7 +63,7 @@
    const sectors=curves(data,funds);
    const inputs=funds?.day===day&&sameGrid(funds)?funds.etf:null;
    const quotes=Object.fromEntries(Object.entries(minutes).filter(([c,m])=>m.day===day&&c===m.code));
-   const prev=baseline&&prevDay<day?baseline[prevDay]:null;
+   const prev=baseline&&cycle.validDay(prevDay)&&prevDay<day?baseline[prevDay]:null;
    const pool=prior?.day===day&&cycle.validDay(prior.prevDay)&&prior.prevDay<day&&
      (!prevDay||prior.prevDay===prevDay)?prior:null;
    function frame(stamp){
@@ -75,7 +72,10 @@
      const visible=cutSectors(sectors,i);
      const result=stockModel.at({...data,sectors:visible},quotes,stamp,tape,pool);
      const comparison={};
-     if(prev)for(const name of cycle.fields)comparison[name]=prev[name]?.[i]??null;
+     if(prev)for(const name of cycle.marketFields){
+       const value=prev[name]?.[i];
+       comparison[name]=valid(value)?value:null;
+     }
      if(valid(comparison.ZT)&&valid(comparison.ZBJS)&&comparison.ZT+comparison.ZBJS>0)
        comparison.FB=100*comparison.ZT/(comparison.ZT+comparison.ZBJS);
      const snap={day,stamp,active:false,replay:true,stale:'',warnings:[],status:'盘面回放',

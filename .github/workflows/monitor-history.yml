@@ -31,6 +31,12 @@ jobs:
       - name: Refresh market cycle history
         if: ${{ !cancelled() && hashFiles('monitor/build-cycle.cjs') != '' }}
         run: node monitor/build-cycle.cjs
+      - name: Archive sector history and Shanghai index
+        if: ${{ !cancelled() && hashFiles('monitor/build-rotation.cjs') != '' }}
+        run: node monitor/build-rotation.cjs
+      - name: Archive opening auctions
+        if: ${{ !cancelled() && hashFiles('monitor/build-auction.cjs') != '' }}
+        run: node monitor/build-auction.cjs
       - name: Collect closing flow windows
         if: ${{ !cancelled() && hashFiles('monitor/build-switches.cjs') != '' }}
         run: node monitor/build-switches.cjs

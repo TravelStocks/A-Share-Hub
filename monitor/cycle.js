@@ -8,6 +8,15 @@
     times.push(String(Math.floor(m/60)*100 + m%60).padStart(4,'0'));
   }
   const fields = ['ZT','DT','ZBJS','SZ','XD'];
+  const marketFields = [...fields,'DPLN','ZHULI'];
+  // The raw turnover feed skips 13:00 even as it grows in a live session.
+  // Keep 11:30 cumulative turnover for that slot without advancing to 13:01.
+  // Fully expanded archives and replay frames already include both ticks.
+  function alignTrend(key,raw){
+    if(!Array.isArray(raw))return [];
+    if(key!=='DPLN'||raw.length<136||raw.length>=times.length+15)return raw;
+    return [...raw.slice(0,136),raw[135],...raw.slice(136)];
+  }
   const definitions = [
     {key:'ZT',name:'涨停',unit:'家',inverse:false},
     {key:'DT',name:'跌停',unit:'家',inverse:true},
@@ -99,7 +108,7 @@
     const input=session(snap,history,stamp);
     return times.map((_,i)=>i<=input.index?point(input,i).score:null);
   }
-  const api={analyze,series,times,fields,validDay};
+  const api={analyze,series,times,fields,marketFields,alignTrend,validDay};
   if(typeof module==='object'&&module.exports)module.exports=api;
   else window.MarketCycle=api;
 })();

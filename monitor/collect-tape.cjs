@@ -2,6 +2,7 @@
 // A manual run without a session only probes the public data feed.
 'use strict';
 const {setTimeout:wait}=require('node:timers/promises');
+const {validQuote,readQuote}=require('./auction.js');
 const minute=60_000;
 const sessions={am:[570,690],pm:[780,900]};
 const branch='intraday-data';
@@ -45,12 +46,13 @@ function validFrames(frames){
 
 // Read the branch immediately before each write. A retry always re-reads its SHA.
 // Existing snapshots win, including any saved by another run during a retry.
-async function save(day,frames,env=process.env,request=fetch){
+async function save(day,frames,env=process.env,request=fetch,auction=null){
   const repo=env.GITHUB_REPOSITORY,token=env.GH_TOKEN;
   if(!token||!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error('Missing GitHub workflow settings');
   if(!/^\d{4}-\d\d-\d\d$/.test(day)||!validFrames(frames))throw Error('Invalid tape');
   const base='https://api.github.com/repos/'+repo;
-  const path='/contents/tape/'+day+'.json';
+  if(auction&&!validQuote(auction,day))throw Error('Invalid auction snapshot');
+  const path='/contents/'+(auction?'auction':'tape')+'/'+day+'.json';
   async function github(route,body){
     const res=await request(base+route,{
       headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
@@ -62,6 +64,11 @@ async function save(day,frames,env=process.env,request=fetch){
     return res.json();
   }
   const file=await github(path+'?ref='+branch);
+  if(auction){
+    if(!file)await github(path,{branch,message:'Archive opening index quotes for '+day,
+      content:Buffer.from(JSON.stringify(auction)+'\n').toString('base64')});
+    return;
+  }
   let prior={};
   if(file){
     if(!/^[0-9a-f]{40}$/.test(file.sha))throw Error('Missing archive revision');
@@ -78,7 +85,31 @@ async function save(day,frames,env=process.env,request=fetch){
     content:Buffer.from(data).toString('base64')});
 }
 
-async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log}={}){
+// Only accept same-day 09:25–09:29 index observations. Stop before the regular
+// session so a failed quote or archive write cannot delay the first tape sample.
+async function collectAuction(day,start,{now=Date.now,sleep=wait,log=console.log,
+  readIndex=readQuote,publish=q=>save(day,{},process.env,fetch,q)}={}){
+  const begin=start-5*minute+20000,stop=start-30000;
+  if(now()<begin)await sleep(begin-now());
+  let q;
+  while(now()<stop){
+    try{
+      if(!q)q=await readIndex(day);
+      if(validQuote(q,day)){
+        if(now()>=start)break;
+        await publish(q);
+        log('Saved opening index quotes',day);
+        return;
+      }
+      q=null;
+    }catch(e){log('Opening observation skipped',e.message)}
+    const delay=Math.min(30000,stop-now());
+    if(delay>0)await sleep(delay);
+  }
+  log('No pre-open index pair saved',day);
+}
+
+async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log,auction=null}={}){
   if(mode==='probe'){
     const {day,frame}=await read();
     const values=Object.values(frame);
@@ -94,6 +125,7 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
     log('Outside scheduled session',day,mode);
     return;
   }
+  if(mode==='am'&&auction&&initial<start)await auction(day,start,{now,sleep,log});
   const floor=t=>t-t%minute;
   let pending={},count=0,oldDays=0,next=start,checkpoint=start;
   async function flush(){
@@ -146,8 +178,8 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
   if(!count&&oldDays===0)throw Error('No usable observations during this session');
 }
 
-module.exports={clock,decode,validFrames,save,run};
-if(require.main===module)run(process.argv[2]||'probe').catch(e=>{
+module.exports={clock,decode,validFrames,collectAuction,save,run};
+if(require.main===module)run(process.argv[2]||'probe',{auction:collectAuction}).catch(e=>{
   console.error(e.message);
   process.exitCode=1;
 });

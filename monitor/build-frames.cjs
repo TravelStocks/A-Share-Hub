@@ -44,6 +44,35 @@ function commit(data,sparse,dir,dates){
     const etf=HubETF.archive(date);
     if(Object.keys(etf).length||date===day&&Object.keys(extra).length)save(dir,date,date===day?extra:{},etf);
   }
+  // Repair older windows from the four actual preceding trading dates. Never
+  // substitute a more recent session, even when a required file is missing.
+  const calendar=[...new Set(dates.filter(datesOK))].sort().reverse();
+  const saved=new Map();
+  function read(date){
+    const f=path.join(dir,'frames-'+date+'.json.gz');
+    if(!saved.has(date)){
+      const doc=fs.existsSync(f)?JSON.parse(zlib.gunzipSync(fs.readFileSync(f))):null;
+      saved.set(date,doc?.day===date&&doc.ticks.join()===ticks.join()?doc.etf:null);
+    }
+    return saved.get(date);
+  }
+  for(const [i,date] of calendar.slice(0,10).entries()){
+    const today=read(date);
+    if(!today||!Object.values(today).some(s=>!s.base5))continue;
+    const prior=calendar.slice(i+1,i+5).map(read);
+    if(!HubETF.restore(today,prior))continue;
+    save(dir,date,{},today);
+    const f=path.join(dir,'curves-'+date+'.json');
+    if(fs.existsSync(f)){
+      const close=JSON.parse(fs.readFileSync(f));
+      if(close.day!==date)continue;
+      const merged=new Map((close.etf?.rows||[]).map(s=>[s.code,s]));
+      const replay=HubETF.at(date,today,'1500');
+      for(const r of replay.rows)if(!merged.has(r.code)||r.events!=null)merged.set(r.code,r);
+      close.etf={...replay,rows:[...merged.values()]};
+      fs.writeFileSync(f,JSON.stringify(close)+'\n');
+    }
+  }
   const index=fs.readdirSync(dir).filter(x=>/^frames-\d{4}-\d\d-\d\d\.json\.gz$/.test(x)).map(x=>x.slice(7,17)).sort().reverse();
   fs.writeFileSync(path.join(dir,'frame-days.json'),JSON.stringify(index)+'\n');
 }

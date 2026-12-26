@@ -147,8 +147,8 @@
    return options('filter',filterNames,filter)+
     '<div class="pSearch"><input type="search" id="eventFind" placeholder="搜索个股、板块、事件" aria-label="搜索异动" value="'+esc(query)+'"><span>'+found.length+' 条 · 时间倒序</span></div>'+
     '<div class="eventList pScroll">'+(found.map(e=>button('event',list.indexOf(e),
-       '<time>'+e.time+'</time><em class="'+e.tone+'">'+icons[e.category]+'</em><strong>'+esc(e.title)+'</strong><b class="'+e.tone+'">'+e.label+'</b><span>'+esc(e.text)+'</span><small>'+esc(e.source)+' ›</small>',null,'pEvent')).join('')||empty('没有符合条件的记录'))+'</div>'+
-    note('点异动查看个股、题材、资金或 ETF。首封、末封取板池时间，分钟价和封单快照显示可观察到的变化，同股同类同分钟合并。集中首封按同主概念 5 分钟内至少 3 家统计。每 5 分钟展示两侧新出现的连续三段同向、每段至少 500 万且合计幅度最大的一项。'+
+       '<time'+(actions.canJump()&&idx(e.time.slice(0,5).replace(':',''))>=0?' data-seek="'+e.time.slice(0,5).replace(':','')+'" title="回放到此刻"':'')+'>'+e.time+'</time><em class="'+e.tone+'">'+icons[e.category]+'</em><strong>'+esc(e.title)+'</strong><b class="'+e.tone+'">'+e.label+'</b><span>'+esc(e.text)+'</span><small>'+esc(e.source)+' ›</small>',null,'pEvent')).join('')||empty('没有符合条件的记录'))+'</div>'+
+    note((actions.canJump()?'点蓝色时间回放到该分钟。':'')+'点异动查看个股、题材、资金或 ETF。首封、末封取板池时间，分钟价和封单快照显示可观察到的变化，同股同类同分钟合并。集中首封按同主概念 5 分钟内至少 3 家统计。每 5 分钟展示两侧新出现的连续三段同向、每段至少 500 万且合计幅度最大的一项。'+
     (funds?.rows?.some(x=>x.events!=null)?'':'当日暂无可比的 ETF 放量数据。'));
  }
  function paintFlow(){
@@ -240,6 +240,8 @@
    const btn=e.target.closest('[data-act]');if(!d||!btn)return;
    const {act,val}=btn.dataset;
    if(act==='page')return choose(val);
+   const seek=e.target.closest('[data-seek]');
+   if(seek&&actions.canJump()){modal.close();actions.seek(seek.dataset.seek);return}
    if(act==='event'){const item=list[+val];if(item)go(item.target,item.value,item.kind);return}
    if(['date','stock','theme','fund'].includes(act))return go(act,val);
    if(act==='flow'){flowKind=val;sector=''}
@@ -258,6 +260,7 @@
  window.addEventListener('resize',()=>{if(modal.open){paintFlow();paintTrace()}});
  function redraw(touched){
    list=events(d,quality,funds,flowLog,tape.events);
+   actions.notify?.();
    compact();
    if(touched===view||view==='events'||!touched)paint(true);
  }
@@ -269,6 +272,7 @@
  }
  function refresh(snap,quotes,api){
    if(snap.day!==d?.day)clear();
+   if(snap!==d)sample=bundle=funds=null;
    d=snap;lines=quotes;actions=api;
    PulseFeed.capture(snap);
    ladder=Ladder.analyze(sample,d,bundle);
@@ -290,7 +294,7 @@
  }
  function updateSample(snap,g,data){
    if(snap!==d)return;
-   sample=g;bundle=data;ladder=Ladder.analyze(g,d,data);actions.sample(g?.up?.rows||[],g,ladder);compact();
+   sample=g;bundle=data;ladder=Ladder.analyze(g,d,data);actions.notify?.();actions.sample(g?.up?.rows||[],g,ladder);compact();
    if(view==='ladder')paint(true);
  }
  function etf(snap,value){if(snap===d&&value.day===d.day){funds=value;redraw('events')}}
@@ -306,5 +310,6 @@
    if(!history[d.day])PulseFeed.history().then(value=>{if(value)history=value}).catch(()=>{});
    return ladder;
  }
- window.PulseUI={refresh,refreshLines,calcFlows,updateSample,etf,clear,at};
+ window.PulseUI={refresh,refreshLines,calcFlows,updateSample,etf,clear,at,
+   state:snap=>snap===d?{events:list,group:sample,ladder,quality,bundle}:{} };
 })();
