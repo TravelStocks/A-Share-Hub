@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>卖出时机检验 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../holding/holding.css">
+  <link rel="stylesheet" href="./exits.css">
+  <script defer src="./exits.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../selection/">← 早盘选股</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>卖出时机检验</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 日 · 156 周历史模拟</p></div>
+    <nav aria-label="页面导航"><a href="#trade">逐笔回放</a><a href="#clock">卖点分布</a><a href="#study">个案检验</a><a href="#all">方案对照</a></nav>
+  </div>
+  <div id="notice" class="panel loading" role="status">正在载入三套策略的模拟交割记录…</div>
+  <div id="page" hidden>
+    <div class="mode flex"><label>研究方案<select id="method"></select></label><p id="note"></p></div>
+    <div id="systems" role="group" aria-label="选择系统"></div>
+    <div class="flex aim"><span id="target"></span><a class="link" id="rules" href="../selection/">早盘选股与七项规则 →</a></div>
+    <section class="panel" id="trade">
+      <div class="sectionhead flex">
+        <div><h2>这笔交易为什么卖？</h2><p id="position" class="muted"></p></div>
+        <div class="controls"><button id="prev" aria-label="上一笔交易">‹</button><select id="picker" aria-label="模拟开仓记录"></select><button id="next" aria-label="下一笔交易">›</button></div>
+      </div>
+      <div id="timeline"></div>
+      <div id="order"></div>
+      <details id="quarter"><summary>查看开仓规则与季度选参记录</summary><div id="record"></div></details>
+    </section>
+    <section class="panel" id="clock">
+      <div class="sectionhead flex"><div><h2>换一个卖出时点，结果如何？</h2><p id="caption" class="muted"></p></div>
+        <label>图中指标<select id="axis"><option value="ret">周均收益</option><option value="delay">晚五分钟的周均收益</option><option value="risk">周均回撤</option><option value="mdd">全程最大回撤</option></select></label>
+      </div>
+      <div class="chartLayout">
+        <div class="plot">
+          <div class="flex muted" id="labels"></div>
+          <canvas id="heat" aria-label="按两个卖出条件查看历史表现，可使用右侧选择框调整" role="img"></canvas>
+          <div class="flex muted" id="ticks"></div>
+          <div class="legend"><span id="low"></span><i></i><span id="high"></span></div>
+        </div>
+        <div class="options">
+          <div class="flex"><h3>查看组合</h3><button id="reset">回到历史最高组</button></div>
+          <label><span id="rowLabel"></span><select id="row"></select></label>
+          <label><span id="colLabel"></span><select id="column"></select></label>
+          <div id="scenario" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="scale"><label for="budget">单票预算 <b id="weight"></b></label><input type="range" min="30" max="95" step="1" id="budget"><button id="restore">还原预算</button></div>
+      <div id="capital"></div>
+      <p class="footnote">图表独立使用本系统全期筛出的入场条件。热图固定预算，只改卖点。下方滑杆固定历史最高组的卖点，只改预算。均含事后筛选，不能用作未来收益预测。</p>
+    </section>
+    <section class="panel" id="study">
+      <div class="sectionhead flex"><div><h2>个案中的退出规则有效吗？</h2><p class="muted">两组账户使用相同的选股与 50% 预算，持仓时间会改变之后的开仓机会。</p></div>
+      <button id="example">看一笔触发记录 ↗</button></div>
+      <div id="context"></div>
+    </section>
+    <section class="panel" id="all">
+      <div class="sectionhead flex"><div><h2>13 种方案的账户表现</h2><p class="muted">点击数值查看对应账户。按季选参和事后结果分开展示。</p></div>
+        <label>对照指标<select id="field"><option value="ret">周均收益</option><option value="dd">周均回撤</option><option value="worst">最深周内回撤</option><option value="mdd">全程最大回撤</option><option value="total">累计收益</option><option value="delay">延迟成交周均</option><option value="missing">缺额不利成交周均</option></select></label>
+      </div>
+      <div id="matrix"></div>
+      <div id="checks"></div>
+    </section>
+    <section class="panel" id="sources">
+      <div class="sectionhead flex"><h2>账本与复核</h2><a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/exits/method.md" rel="noopener" target="_blank">方法与代码 ↗</a></div>
+      <div id="files"></div>
+      <p class="footnote">系统名仅标识研究思路。交易、账户和图表均为历史模拟，无法据此确认本人实际操作。未含北交所，行情有缺档，退市股票也可能遗漏。平均回撤不限制单周亏损。</p>
+    </section>
+    <footer class="flex"><a id="back" href="../selection/">← 早盘选股</a><a href="../../">三套策略回测 →</a></footer>
+  </div>
+</main>
+</body>
+</html>

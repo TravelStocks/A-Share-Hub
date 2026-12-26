@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../holding/holding.css">
   <link rel="stylesheet" href="./selection.css">
-  <script defer src="./selection.js"></script>
+  <script defer src="./selection.js?v=exit10"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap flex">
@@ -30,7 +30,7 @@
       <p id="intro"></p>
     </div>
     <div id="systems" role="group" aria-label="查看单个交易系统"></div>
-    <div class="aim flex"><p id="goals"></p><button class="link" id="openGuide" aria-controls="guide">七项策略规则 ↓</button></div>
+    <div class="aim flex"><p id="goals"></p><div class="flex"><button class="link" id="openGuide" aria-controls="guide">七项策略规则 ↓</button><a class="link" id="exits" href="../exits/">卖出时机 →</a></div></div>
     <section class="panel" id="daily">
       <div class="sectionhead flex"><div><h2>09:35 · 三人同日对照</h2><p class="muted">首根五分钟线收完后判断，成交按下一时段均价估算</p></div>
         <div class="toolbar"><button id="prev" aria-label="上一交易日">‹</button><select id="session" aria-label="交易日"></select><button id="next" aria-label="下一交易日">›</button></div></div>

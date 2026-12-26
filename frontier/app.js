@@ -67,6 +67,8 @@
     if (timing) timing.href = './paths/events/?id=' + who;
     const selection = $('#selection');
     if (selection) selection.href = './paths/selection/?id=' + who;
+    const exits = $('#exits');
+    if (exits) exits.href = './paths/exits/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;

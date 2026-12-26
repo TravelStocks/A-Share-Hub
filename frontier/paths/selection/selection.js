@@ -79,6 +79,8 @@
   const all=ids.flatMap(p=>Object.values(models(p).accounts));
   $('#goals').textContent=`${all.length} 个模拟账户中，${all.filter(a=>a.stats.ret>=.018&&a.stats.dd>=-.04).length} 个同时达到周均收益 ≥ 1.8% 和周均回撤 ≥ −4%。`;
   $('#openGuide').onclick=()=>{$('#guide').open=true;$('#guide').scrollIntoView({block:'start'});};
+  const exits=$('#exits');
+  if(exits)exits.href='../exits/?id='+id;
   $('.brand').href='../../?who='+id;$('.back').href=$('.exit').href='../holding/?id='+id;
  }
  const hypotheses={
