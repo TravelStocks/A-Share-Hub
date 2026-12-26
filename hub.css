@@ -359,3 +359,8 @@ footer { margin-top:12px }
 @media(max-width:420px) {
   body:not(.inside) nav a[data-view=review] {display:none}
 }
+
+/* Keep the six-character research title on one line at narrow card widths. */
+.card.moon h2 { font-size:clamp(17px,1.76vw,25px); letter-spacing:0 }
+@media (max-width:960px) { .card.moon h2 { font-size:clamp(16px,4.75vw,22px) } }
+@media (max-width:350px) { .card.moon h2 { font-size:15px } }

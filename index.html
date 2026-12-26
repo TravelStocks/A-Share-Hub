@@ -7,9 +7,9 @@
   <title>A 股交易工作台 · TravelStocks</title>
   <meta name="description" content="盘中监测看板、资金对流、全市场盘面雷达、题材共振雷达、ETF 异动、策略研究、交易复盘与交易体系学习。">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hub.css?v=3">
+  <link rel="stylesheet" href="hub.css?v=4">
   <script>try { if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
-  <script defer src="hub.js?v=3"></script>
+  <script defer src="hub.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
@@ -37,7 +37,7 @@
         <a href="https://travelstocks.github.io/A-Share-Market-Radar/" data-view="radar">盘面雷达</a>
         <a href="https://travelstocks.github.io/A-Share-Market-Radar/resonance/" data-view="resonance">题材共振雷达</a>
         <a href="https://travelstocks.github.io/ETF-Flow-Monitor/" data-view="etf">ETF 异动</a>
-        <a href="https://travelstocks.github.io/Wujiang-Moon/" data-view="moon">乌江望月</a>
+        <a href="./masters/" data-view="masters">高手策略</a>
         <a href="https://travelstocks.github.io/daily-trading-workbench/" data-view="review">交易日课</a>
       </nav>
       <span id="current"></span>
@@ -106,14 +106,14 @@
           <a class="icon-btn pop" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" aria-label="在新标签页打开 ETF 异动原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
         </article>
         <article class="card moon">
-          <a class="entry" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
+          <a class="entry" data-view="masters" href="./masters/">
             <span class="label">04 <i></i> 策略研究</span>
             <img alt="" src="moon.svg" width="222" height="140">
-            <h2>乌江望月</h2>
-            <p>结合分时走势和模拟仓位制定交易计划，查阅研究资料。</p>
-            <span class="go">进入研究台<svg><use href="#next"/></svg></span>
+            <h2>高手策略研究</h2>
+            <p>按日对照各套策略的择时依据、选股逻辑与仓位变化。</p>
+            <span class="go">进入研究看板<svg><use href="#next"/></svg></span>
           </a>
-          <a class="icon-btn pop" href="https://travelstocks.github.io/Wujiang-Moon/" target="_blank" rel="noopener" aria-label="在新标签页打开乌江望月原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+          <a class="icon-btn pop" href="./masters/" target="_blank" rel="noopener" aria-label="在新标签页打开高手策略研究原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
         </article>
         <article class="card review">
           <a class="entry" data-view="review" href="https://travelstocks.github.io/daily-trading-workbench/">
@@ -170,6 +170,13 @@
             </section>
             <section class="collection">
               <h3><svg><use href="#pulse"/></svg>策略研究</h3>
+              <div class="item">
+                <a class="item-link" data-view="masters" href="./masters/">
+                  <strong>高手策略研究</strong>
+                  <span>每日择时、选股对照、仓位轨迹与次日核验</span>
+                </a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/A-Share-Hub/tree/main/masters" target="_blank" rel="noopener" aria-label="查看高手策略研究的源代码" title="A-Share-Hub / masters"><svg><use href="#source"/></svg></a>
+              </div>
               <div class="item">
                 <a class="item-link" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
                   <strong>乌江望月</strong>

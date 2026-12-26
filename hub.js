@@ -76,13 +76,15 @@
   // Keep the board's selected day bookmarkable in the surrounding workspace.
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
-        e.data?.type !== 'monitor:date' || !location.hash.startsWith('#monitor')) return;
+        !['monitor:date','masters:date'].includes(e.data?.type)) return;
+    const board = e.data.type.split(':')[0];
+    if (location.hash.slice(1).split('/')[0] !== board) return;
     const day = isDay(e.data.day) ? e.data.day : '';
-    active = 'monitor' + day;
-    const href = new URL(views.get('monitor').href);
+    active = board + day;
+    const href = new URL(views.get(board).href);
     if (day) href.searchParams.set('date', day);
     direct.href = $('#backup').href = href.href;
-    history.replaceState(null,'', '#monitor' + (day ? '/' + day : ''));
+    history.replaceState(null,'', '#' + board + (day ? '/' + day : ''));
   });
 
   const dateFormat = new Intl.DateTimeFormat('zh-CN', {
@@ -149,7 +151,7 @@
     const [id, day] = location.hash.slice(1).split('/');
     const key = views.has(id) ? id : 'home';
     const standalone = key === 'home';
-    const archiveDay = ['radar','monitor'].includes(key) && isDay(day) ? day : '';
+    const archiveDay = ['radar','monitor','masters'].includes(key) && isDay(day) ? day : '';
     const next = key + archiveDay;
     if (switcher.open) switcher.close();
     if (next === active && !force) return;
