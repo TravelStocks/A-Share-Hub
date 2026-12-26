@@ -64,6 +64,8 @@
   const all=Object.values(pack.models).flatMap(m=>Object.values(m.accounts));
   $('#aim').textContent=`${all.filter(a=>a.stats.ret>=.018&&a.stats.dd>=-.04).length} / ${all.length} 个账户同时达到周均收益 ≥ 1.8% 和周均回撤 ≥ −4%。每户本金 10 万元，空仓周计入。`;
   $('#rules').href='../events/?id='+id+'#logic';$('.back').href='../events/?id='+id;$('.brand').href='../../?who='+id;
+  const selection=$('#selection');
+  if(selection)selection.href='../selection/?id='+id;
  }
  function explainPnL(){
   const compared=phases.round8[id+'-'+mode],ref=phases.round8[id+'-prior'];

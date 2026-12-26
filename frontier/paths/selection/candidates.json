@@ -1,0 +1,445 @@
+{
+  "passed": true,
+  "first": "2023-01-03",
+  "last": "2026-12-25",
+  "days": 965,
+  "candidates": 201583,
+  "complete": 200271,
+  "scored": 169425,
+  "templatesPerStyle": 720,
+  "chosenComparisons": 2084400,
+  "countComparisons": 28950,
+  "models": [
+    "base",
+    "capital",
+    "peer",
+    "both",
+    "style",
+    "rank"
+  ],
+  "results": {
+    "moon": {
+      "templates": 720,
+      "checked": 694800,
+      "countChecks": 9650,
+      "discrepancies": 0,
+      "countDiscrepancies": 0,
+      "firstDifferences": [],
+      "firstBadCounts": [],
+      "nonempty": 275022,
+      "byFamily": [
+        137232,
+        137790
+      ],
+      "byRank": [
+        30558,
+        30558,
+        30558,
+        30558,
+        30558,
+        30558,
+        30558,
+        30558,
+        30558
+      ],
+      "byGate": [
+        86634,
+        43209,
+        25785,
+        20565,
+        23427,
+        19692,
+        28215,
+        27495
+      ],
+      "byFilter": [
+        55107,
+        54702,
+        55071,
+        55035,
+        55107
+      ]
+    },
+    "bibabu": {
+      "templates": 720,
+      "checked": 694800,
+      "countChecks": 9650,
+      "discrepancies": 0,
+      "countDiscrepancies": 0,
+      "firstDifferences": [],
+      "firstBadCounts": [],
+      "nonempty": 274626,
+      "byFamily": [
+        137079,
+        137547
+      ],
+      "byRank": [
+        30514,
+        30514,
+        30514,
+        30514,
+        30514,
+        30514,
+        30514,
+        30514,
+        30514
+      ],
+      "byGate": [
+        86463,
+        43119,
+        25785,
+        20592,
+        23445,
+        19602,
+        28125,
+        27495
+      ],
+      "byFilter": [
+        55044,
+        54450,
+        55044,
+        55044,
+        55044
+      ]
+    },
+    "laiqu": {
+      "templates": 720,
+      "checked": 694800,
+      "countChecks": 9650,
+      "discrepancies": 0,
+      "countDiscrepancies": 0,
+      "firstDifferences": [],
+      "firstBadCounts": [],
+      "nonempty": 273942,
+      "byFamily": [
+        136458,
+        137484
+      ],
+      "byRank": [
+        30438,
+        30438,
+        30438,
+        30438,
+        30438,
+        30438,
+        30438,
+        30438,
+        30438
+      ],
+      "byGate": [
+        86418,
+        43002,
+        25731,
+        20511,
+        23391,
+        19458,
+        27999,
+        27432
+      ],
+      "byFilter": [
+        54936,
+        54342,
+        54837,
+        54936,
+        54891
+      ]
+    }
+  },
+  "columns": {
+    "count": 146,
+    "equalValues": [
+      [
+        "move",
+        "speed",
+        "reversal",
+        "inBar",
+        "breakout"
+      ],
+      [
+        "turn",
+        "turnPrev"
+      ],
+      [
+        "activity",
+        "pulse"
+      ],
+      [
+        "barpos",
+        "daypos"
+      ],
+      [
+        "bar",
+        "repair",
+        "主线扩散突破",
+        "分歧回踩收复",
+        "冲板回落再攻",
+        "五日突破回踩",
+        "同业共振再起"
+      ]
+    ],
+    "preLiveThresholdRounding": [
+      {
+        "row": 252935,
+        "day": "2022-07-25",
+        "code": "301268",
+        "amountYi": 0.3,
+        "recoveredYi": 0.29999998211860657
+      }
+    ],
+    "distinctValues": 133,
+    "constant": [
+      "barShare",
+      "bar",
+      "repair",
+      "主线扩散突破",
+      "分歧回踩收复",
+      "冲板回落再攻",
+      "五日突破回踩",
+      "同业共振再起"
+    ],
+    "note": "合并模型保留全部输入列。turnPrev 与 turn 的值及缺失位置逐行相同。其余逐列相同或常数仅指 09:35 样本。"
+  },
+  "quarters": [
+    {
+      "start": "2023-01-03",
+      "end": "2023-03-31",
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2022-12-21",
+      "lastLabel": "2022-12-30",
+      "scored": 6908,
+      "train": 31568,
+      "byStyle": [
+        8553,
+        14235,
+        15473
+      ],
+      "excluded": 25
+    },
+    {
+      "start": "2023-04-03",
+      "end": "2023-06-30",
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-03-22",
+      "lastLabel": "2023-03-31",
+      "scored": 7788,
+      "train": 38250,
+      "byStyle": [
+        10770,
+        16905,
+        18594
+      ],
+      "excluded": 27
+    },
+    {
+      "start": "2023-07-03",
+      "end": "2023-09-28",
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-06-19",
+      "lastLabel": "2023-06-30",
+      "scored": 6140,
+      "train": 45910,
+      "byStyle": [
+        13632,
+        19861,
+        21988
+      ],
+      "excluded": 32
+    },
+    {
+      "start": "2023-10-09",
+      "end": "2023-12-29",
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-09-19",
+      "lastLabel": "2023-09-28",
+      "scored": 7015,
+      "train": 52396,
+      "byStyle": [
+        15896,
+        22591,
+        24847
+      ],
+      "excluded": 34
+    },
+    {
+      "start": "2024-01-02",
+      "end": "2024-03-29",
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-12-20",
+      "lastLabel": "2023-12-29",
+      "scored": 9135,
+      "train": 59224,
+      "byStyle": [
+        18300,
+        25526,
+        27824
+      ],
+      "excluded": 36
+    },
+    {
+      "start": "2024-04-01",
+      "end": "2024-06-28",
+      "firstTrain": "2022-03-10",
+      "lastTrain": "2024-03-20",
+      "lastLabel": "2024-03-29",
+      "scored": 7401,
+      "train": 65113,
+      "byStyle": [
+        19821,
+        28754,
+        30188
+      ],
+      "excluded": 35
+    },
+    {
+      "start": "2024-07-01",
+      "end": "2024-09-30",
+      "firstTrain": "2022-06-09",
+      "lastTrain": "2024-06-19",
+      "lastLabel": "2024-06-28",
+      "scored": 6832,
+      "train": 64280,
+      "byStyle": [
+        20196,
+        27792,
+        29605
+      ],
+      "excluded": 35
+    },
+    {
+      "start": "2024-10-08",
+      "end": "2024-12-31",
+      "firstTrain": "2022-09-07",
+      "lastTrain": "2024-09-19",
+      "lastLabel": "2024-09-30",
+      "scored": 13734,
+      "train": 58575,
+      "byStyle": [
+        18879,
+        25720,
+        26159
+      ],
+      "excluded": 34
+    },
+    {
+      "start": "2025-01-02",
+      "end": "2025-03-31",
+      "firstTrain": "2022-12-09",
+      "lastTrain": "2024-12-20",
+      "lastLabel": "2024-12-31",
+      "scored": 10468,
+      "train": 65384,
+      "byStyle": [
+        22138,
+        27256,
+        28930
+      ],
+      "excluded": 54
+    },
+    {
+      "start": "2025-04-01",
+      "end": "2025-06-30",
+      "firstTrain": "2023-03-08",
+      "lastTrain": "2025-03-20",
+      "lastLabel": "2025-03-31",
+      "scored": 10825,
+      "train": 69191,
+      "byStyle": [
+        24080,
+        28474,
+        30375
+      ],
+      "excluded": 63
+    },
+    {
+      "start": "2025-07-01",
+      "end": "2025-09-30",
+      "firstTrain": "2023-06-06",
+      "lastTrain": "2025-06-19",
+      "lastLabel": "2025-06-30",
+      "scored": 14973,
+      "train": 72264,
+      "byStyle": [
+        25104,
+        29781,
+        31785
+      ],
+      "excluded": 70
+    },
+    {
+      "start": "2025-10-09",
+      "end": "2025-12-31",
+      "firstTrain": "2023-09-08",
+      "lastTrain": "2025-09-19",
+      "lastLabel": "2025-09-30",
+      "scored": 12599,
+      "train": 80013,
+      "byStyle": [
+        29052,
+        31756,
+        35089
+      ],
+      "excluded": 87
+    },
+    {
+      "start": "2026-01-05",
+      "end": "2026-03-31",
+      "firstTrain": "2023-12-11",
+      "lastTrain": "2025-12-22",
+      "lastLabel": "2025-12-31",
+      "scored": 14302,
+      "train": 85979,
+      "byStyle": [
+        31805,
+        33540,
+        37771
+      ],
+      "excluded": 101
+    },
+    {
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "firstTrain": "2024-03-07",
+      "lastTrain": "2026-03-20",
+      "lastLabel": "2026-03-31",
+      "scored": 16069,
+      "train": 91873,
+      "byStyle": [
+        35752,
+        34161,
+        40208
+      ],
+      "excluded": 117
+    },
+    {
+      "start": "2026-07-01",
+      "end": "2026-09-30",
+      "firstTrain": "2024-06-06",
+      "lastTrain": "2026-06-18",
+      "lastLabel": "2026-06-30",
+      "scored": 14465,
+      "train": 98801,
+      "byStyle": [
+        39644,
+        36362,
+        42462
+      ],
+      "excluded": 124
+    },
+    {
+      "start": "2026-10-08",
+      "end": "2026-12-25",
+      "firstTrain": "2024-09-06",
+      "lastTrain": "2026-09-18",
+      "lastLabel": "2026-09-30",
+      "scored": 10771,
+      "train": 108809,
+      "byStyle": [
+        43351,
+        39981,
+        47070
+      ],
+      "excluded": 127
+    }
+  ],
+  "note": "按首根行情成交额、历史市值分位及存档打分独立复算所有模板。训练资格仅由历史成交量、涨跌停及七日清仓期限核对。未读取收益标签，未重训模型。"
+}

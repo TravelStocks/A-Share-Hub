@@ -10,7 +10,7 @@
   <link rel="icon" href="../../../mark.svg">
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="./holding.css">
-  <script src="./holding.js" defer></script>
+  <script src="./holding.js?v=pick1" defer></script>
 </head>
 <body>
 <header class="mast"><div class="wrap flex">
@@ -26,7 +26,7 @@
   <div id="body" hidden>
     <div class="flex mode"><label>卖出方案 <select id="mode" aria-label="卖出方案"></select></label><p id="basis"></p></div>
     <div id="systems" role="group" aria-label="交易系统选择"></div>
-    <div class="flex aim"><p id="aim"></p><a class="link" id="rules" href="../events/#logic">上轮七项规则 →</a></div>
+    <div class="flex aim"><p id="aim"></p><div class="flex"><a class="link" id="rules" href="../events/#logic">七项规则</a><a class="link" id="selection" href="../selection/">早盘选股 →</a></div></div>
     <section id="mix" class="panel">
       <div class="flex sectionhead"><div><h2>盈利来自哪段持仓？</h2><p id="subtitle" class="muted"></p></div>
         <div class="toggles" role="group" aria-label="贡献口径"><button data-unit="amounts" aria-pressed="true">累计金额</button><button data-unit="mean" aria-pressed="false">平均每笔</button></div>
