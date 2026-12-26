@@ -89,3 +89,11 @@ for(const [name,models] of Object.entries(records)){
     for(const r of Object.values(data.stress))assert.equal(r.weeks,156)
   })
 }
+
+test('逐日回放页面仅有一个均价对照入口，所有元素标识唯一',()=>{
+  const page=get('../index.html')
+  const ids=Array.from(page.matchAll(/\bid="([^"]+)"/g),x=>x[1])
+  assert.equal(ids.length,new Set(ids).size)
+  assert.equal(ids.filter(x=>x==='compareCosts').length,1)
+  assert.match(page,/href="\?case=vwap" id="compareCosts"/)
+})
