@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3">
+<title>盘中监测 · TravelStocks</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="board.css?v=1">
+<script>try{if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/plates.js?v=9dbc501363fc"></script>
+<script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/east.js?v=2411b7cda343"></script>
+<script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/tencent.js?v=7ff1be5db547"></script>
+<script defer src="data.js?v=1"></script>
+<script defer src="hub-curves.js?v=1"></script>
+<script defer src="hub-etf.js?v=1"></script>
+<script defer src="board.js?v=1"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="identity"><a href="../" target="_top" title="返回工作台" id="hub"><img src="../mark.svg" width="27" height="27" alt="工作台"></a>
+  <h1>盘中监测</h1><span class="state" id="state">同步中</span><time id="stamp"></time></div>
+  <div class="tools">
+    <label class="date"><i data-i="calendar"></i><select id="dates" aria-label="实时行情或历史交易日"><option value="">最新行情</option></select><i data-i="chevron"></i></label>
+    <button class="tool" id="refresh" title="刷新行情" aria-label="刷新行情"><i data-i="refresh"></i><span>刷新</span></button>
+    <button class="tool" id="mode" title="切换明暗模式" aria-label="切换明暗模式"><i data-i="moon"></i></button>
+    <button class="tool" id="info" title="数据来源与口径" aria-label="数据来源与口径"><i data-i="info"></i></button>
+    <button class="tool" id="wide" title="切换全屏" aria-label="切换全屏"><i data-i="expand"></i></button>
+  </div>
+</header>
+<div id="notice" role="status" hidden></div>
+<div id="waiting"><span></span>正在读取盘面…</div>
+<section id="stats" hidden aria-label="市场概览"></section>
+<div class="grid" id="panels" hidden>
+  <section class="box flows">
+    <div class="heading"><h2><i data-i="flow"></i>资金对流</h2><span class="hint">主力净额 · 亿</span>
+    <div class="tabs" id="period"><button data-period="0" class="on">全天</button><button data-period="5">5 分</button><button data-period="15">15 分</button></div></div>
+    <div class="flowhead"><b class="up">净流入</b><span id="cover"></span><b class="down">净流出</b></div>
+    <div class="scroll" id="money"></div>
+  </section>
+  <section class="box strength">
+    <div class="heading"><h2><i data-i="rank"></i>板块强度</h2><span class="hint" id="coverage"></span>
+    <label class="search"><i data-i="search"></i><input type="search" id="search" placeholder="查板块" aria-label="搜索板块" autocomplete="off"></label></div>
+    <div class="cols sectors" id="sort"><button data-sort="name">板块</button><button data-sort="strength">强度</button><button data-sort="move">5 分变化</button><button data-sort="net">净额 / 亿</button><button data-sort="up">涨 / 炸</button></div>
+    <div class="scroll" id="sectors"></div>
+  </section>
+  <section class="box themes">
+    <div class="heading"><h2><i data-i="lines"></i>题材共振</h2><select id="topic" aria-label="查看题材共振"></select><a id="resLink" class="external" target="_blank" rel="noopener" title="打开题材共振雷达" aria-label="打开题材共振雷达"><i data-i="out"></i></a></div>
+    <div id="themeInfo"></div><div class="chart" id="themeChart"></div><div id="themeLegend"></div>
+  </section>
+  <section class="box breadth">
+    <div class="heading"><h2><i data-i="wave"></i>市场情绪</h2><div class="tabs"><button data-trend="breadth" class="on">涨跌家数</button><button data-trend="limits">封板</button><button data-trend="flow">主力</button></div></div>
+    <div id="trendLegend"></div><div class="chart" id="trendChart"></div><div id="trendNote"></div>
+  </section>
+  <section class="box limits">
+    <div class="heading"><h2><i data-i="bolt"></i>封板跟踪</h2><div class="tabs" id="pool"></div><a id="radarLink" class="external" target="_blank" rel="noopener" title="打开盘面雷达" aria-label="打开盘面雷达"><i data-i="out"></i></a></div>
+    <div class="cols names" id="poolHead"></div><div class="scroll" id="stocks"></div>
+  </section>
+  <section class="box funds">
+    <div class="heading"><h2><i data-i="layers"></i>宽基 ETF</h2><span id="etfTime" class="hint"></span><a id="etfLink" class="external" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" title="打开 ETF 异动原站" aria-label="打开 ETF 异动原站"><i data-i="out"></i></a></div>
+    <div class="cols etfs" id="etfHead"><button data-etf="name">样本</button><button data-etf="pct">涨幅</button><button data-etf="amount5">5 分额</button><button data-etf="ratio5" title="近 5 分成交额与前四日同期中位数之比">同期倍数</button><button data-etf="events">异动</button></div>
+    <div class="scroll" id="etfs"></div>
+  </section>
+</div>
+<footer id="foot" hidden><b><i data-i="signal"></i>盘面变化</b><div id="signals"></div><span id="updated"></span></footer>
+</main>
+<dialog id="detail"><div class="dialogHead"><h2 id="detailTitle"></h2><button aria-label="关闭" class="tool" id="close"><i data-i="x"></i></button></div><div id="detailBody"></div></dialog>
+</body></html>

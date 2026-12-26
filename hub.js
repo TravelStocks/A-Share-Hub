@@ -73,6 +73,18 @@
     try { localStorage.setItem('ashare-hub:theme',document.documentElement.dataset.theme); } catch {}
   };
 
+  // Keep the board's selected day bookmarkable in the surrounding workspace.
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
+        e.data?.type !== 'monitor:date' || !location.hash.startsWith('#monitor')) return;
+    const day = isDay(e.data.day) ? e.data.day : '';
+    active = 'monitor' + day;
+    const href = new URL(views.get('monitor').href);
+    if (day) href.searchParams.set('date', day);
+    direct.href = $('#backup').href = href.href;
+    history.replaceState(null,'', '#monitor' + (day ? '/' + day : ''));
+  });
+
   const dateFormat = new Intl.DateTimeFormat('zh-CN', {
     timeZone:'Asia/Shanghai', year:'numeric', month:'long', day:'numeric', weekday:'short'
   });
@@ -103,11 +115,13 @@
       const res = await fetch(url,{signal:cancel.signal, cache:'no-cache', credentials:'omit'});
       if (!res.ok) throw Error('archive unavailable');
       const days = await res.json();
-      const last = days.filter(row => row?.complete === true && isDay(row.day)
+      // Missing intraday traces do not invalidate the four verified closing counts.
+      const last = days.filter(row => row && isDay(row.day)
         && metrics.every(key => Number.isSafeInteger(row[key]) && row[key]>=0)
         && row.resealed <= row.up).sort((a,b) => b.day.localeCompare(a.day))[0];
       if (!last) throw Error('incomplete archive');
       $('#asof').textContent = $('#asof').dateTime = last.day;
+      snapshot.title = last.complete ? '当日收盘数据' : '当日家数可用，部分分时或附加字段缺失';
       for (const key of metrics) $('#'+key).textContent = last[key];
       const replay = $('#replay');
       replay.href = views.get('radar').href + '?date=' + last.day;
@@ -135,7 +149,7 @@
     const [id, day] = location.hash.slice(1).split('/');
     const key = views.has(id) ? id : 'home';
     const standalone = key === 'home';
-    const archiveDay = key === 'radar' && isDay(day) ? day : '';
+    const archiveDay = ['radar','monitor'].includes(key) && isDay(day) ? day : '';
     const next = key + archiveDay;
     if (switcher.open) switcher.close();
     if (next === active && !force) return;
