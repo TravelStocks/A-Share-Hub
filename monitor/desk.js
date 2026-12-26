@@ -1,9 +1,11 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id),ok=Number.isFinite;
- const labels={overview:'盘面全景',migration:'资金迁移',leaders:'龙头跟风',risk:'风险预警',compare:'同期对照',auction:'集合竞价',life:'主线生命周期'};
+ const labels={overview:'盘面全景',watch:'重点监控',migration:'资金迁移',leaders:'龙头跟风',risk:'风险预警',compare:'同期对照',auction:'集合竞价',life:'主线生命周期',style:'市场风格'};
  const paths={
    overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+   watch:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
+   style:'M3 21h18M5 16V9h3v7H5zm6 0V3h3v13h-3zm6 0v-5h3v5z',
    migration:'M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5',
    leaders:'M3 19h18M3 6l5 6 4-9 4 9 5-6-2 10H5Z',
    risk:'M3 18h18l-2-4V9a7 7 0 0 0-14 0v5ZM10 21h4',
@@ -23,7 +25,7 @@
  const icons=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
  nav.innerHTML=Object.keys(labels).map(k=>'<button data-viewkey="'+k+'">'+icons(k)+'<span>'+labels[k]+'</span><small></small></button>').join('');
  const buttons=Object.fromEntries([...nav.children].map(b=>[b.dataset.viewkey,b]));
- const component=()=>({compare:window.DeskCompare,leaders:window.DeskLeaders,risk:window.DeskRisk,auction:window.DeskAuction})[view];
+ const component=()=>({style:window.DeskStyle,watch:window.DeskWatch,compare:window.DeskCompare,leaders:window.DeskLeaders,risk:window.DeskRisk,auction:window.DeskAuction})[view];
  const sign=(n,p=0)=>ok(n)?(n>0?'+':'')+n.toLocaleString('en-US',{maximumFractionDigits:p,minimumFractionDigits:p}):'—';
  const tint=n=>!ok(n)||!n?'':n>0?'up':'down';
  const cell=(n,scale=1,p=0)=>'<span class="'+tint(n)+'">'+sign(ok(n)?n/scale:null,p)+'</span>';
@@ -89,13 +91,18 @@
      toggleFlash:()=>{flash=!flash;remember();refresh()},
      setConfig:value=>{config=AlertModel.settings(value);remember();refresh()}});
    ctx.rows=Rotation.scan(d,book);
-   ctx.alerts=AlertModel.analyze(ctx,config);
+   const riskEvents=ctx.archived&&d.stamp==='1500'?AlertJournal.closeEvents(ctx,PulseFeed.framesFor(d.day)):ctx.events;
+   ctx.alerts=AlertModel.analyze({...ctx,events:riskEvents},config);
+   ctx.journal=AlertJournal.record(d,ctx.alerts,config);
+   ctx.navigate=navigate;
+   ctx.openQueues=code=>PulseUI.openQueues(code);
+   DeskWatch.update(ctx);
    signal();
    const best=ctx.rows.filter(r=>ok(r.b)&&r.b>0).sort((a,b)=>b.b-a.b)[0];
    const a=ctx.alerts;
    const subs={overview:d.replay?'分钟回放':d.status,migration:best?best.name+' '+sign(best.b/1e8,2)+' 亿':'等待 15 分钟',
      life:'活跃 '+ctx.rows.filter(Rotation.strong).length+' 个',risk:'近 5 分 '+a.now.length+' 条'};
-   for(const [k,c] of Object.entries({auction:window.DeskAuction,compare:window.DeskCompare,leaders:window.DeskLeaders})){
+   for(const [k,c] of Object.entries({watch:window.DeskWatch,style:window.DeskStyle,auction:window.DeskAuction,compare:window.DeskCompare,leaders:window.DeskLeaders})){
      try{subs[k]=c?.summary(ctx)||''}catch(e){console.error(k,e)}
    }
    for(const [k,b] of Object.entries(buttons)){
@@ -133,7 +140,12 @@
      cached=fetch('./impact-data/rotation.json',{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(12000)})
        .then(r=>r.ok?r.json():null).catch(()=>{until=Date.now()+15000;return null});
    }
-   const results=await Promise.allSettled([cached,Replay.history(),window.DeskAuction?.load?.(d)]);
+   for(const source of [window.DeskStyle,window.DeskAuction,window.AlertJournal]){
+     Promise.resolve().then(()=>source?.load?.(d)).then(()=>{
+       if(ctx?.d.day===d.day)refresh();
+     }).catch(e=>console.warn('专题数据暂不可用',e));
+   }
+   const results=await Promise.allSettled([cached,Replay.history()]);
    book=results[0].value||book;history=results[1].value||history;
    if(ctx?.d.day===d.day)refresh();
  }
@@ -171,7 +183,7 @@
    refresh();
  }
  function clear(){
-   ctx=loaded=null;body.replaceChildren();body.onclick=body.oninput=body.onchange=body.oncompositionend=null;bar.hidden=page.hidden=nav.hidden=true;
+   DeskWatch.clear();ctx=loaded=null;body.replaceChildren();body.onclick=body.oninput=body.onchange=body.oncompositionend=null;bar.hidden=page.hidden=nav.hidden=true;
    document.documentElement.removeAttribute('data-desk');
  }
  window.MonitorDesk={update,clear,panel:()=>view==='overview'?'':view};

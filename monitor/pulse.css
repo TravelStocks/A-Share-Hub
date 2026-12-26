@@ -118,3 +118,27 @@
 }
 
 @media(max-width:710px){#toolLinks{order:-2;margin:0!important;justify-content:space-around}}
+
+/* Queue changes and observed breaks in the reseal dialog. */
+#pulse .qPick,#pulse .qEvents{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px}
+#queuePick{max-width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-weight:600}
+#pulse .qPick button:last-child{margin-left:auto}
+#pulse .qMoves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pulse .qMoves>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+#pulse .qMoves .qWarn{background:var(--pill);border-color:var(--gold)}
+#pulse .qMoves span,#pulse .qMoves small,#pulse .qEvents small{color:var(--muted);font-size:12px}
+#pulse .qMoves strong{font-size:16px}
+#pulse .qEvents{gap:6px;max-height:132px;overflow:auto}
+#pulse .qEvents>div{border-radius:6px;padding:6px 10px;background:var(--pill)}
+#pulse .qEvents small{display:block}
+#pulse .qChart{min-width:0}
+#pulse .qChart .pNote{text-align:center}
+#pulse .qChart #pSingle{margin:3px 0 0}
+@media(max-width:710px){
+ #pulse .qMoves{gap:5px}
+ #pulse .qMoves>div{display:grid;gap:1px;padding:5px 7px}
+ #pulse .qMoves span,#pulse .qMoves small,#pulse .qEvents small{font-size:11px}
+ #pulse .qMoves strong{font-size:14px}
+ #pulse .qChart #pSingle{height:102px}
+ #pulse .qPick{gap:5px 9px}
+}

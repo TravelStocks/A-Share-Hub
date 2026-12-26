@@ -40,13 +40,13 @@
     return {source,up,broken,down,touched:observed+missing,missing,observed,queues,levels};
   }
 
-  function at(snapshot, lines, stamp, frames, priorRows){
+  function at(snapshot, lines, stamp, frames, priorRows, useClose=true){
     const end=minutes.indexOf(stamp), day=snapshot?.day;
     if(end<0 || !/^\d{4}-\d\d-\d\d$/.test(day) || !Array.isArray(snapshot?.stocks) ||
        (snapshot.stamp && stamp>snapshot.stamp)){
       return {stocks:[],events:[],coverage:summary([],'missing'),downMissing:true};
     }
-    if(stamp==='1500' && snapshot.stamp==='1500'){
+    if(useClose && stamp==='1500' && snapshot.stamp==='1500'){
       const stocks=snapshot.stocks;
       return {stocks,events:snapshot.events||[],coverage:summary(stocks,'close'),downMissing:!!snapshot.downMissing};
     }

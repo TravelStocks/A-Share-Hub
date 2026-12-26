@@ -8,7 +8,7 @@
    open:['集中炸板','5 分钟内开板家数','家',5,1,100],
    cool:['情绪降温','10 分钟封板率下降','个百分点',10,1,100],
    high:['高标承压','昨日最高板开板或跌停，最低板数','板',2,2,30],
-   loss:['主线分歧','强度前十板块 15 分钟回落，资金连续三段流出','点',500,10,50000],
+   loss:['主线分歧','每分钟检查前十板块的 15 分钟回落和连续三段资金流出','点',500,10,50000],
    split:['指数背离','上证 5 分钟上涨，涨家数连续回落合计','家',200,1,5000],
    heal:['情绪修复','5 分钟内回封家数，且跌停减少','家',3,1,100],
    start:['题材启动','同题材 5 分钟内首封家数','家',3,2,50]
@@ -88,11 +88,19 @@
      coverage.split=ok(v)&&ok(base)&&base>0&&values.length===6&&values.every(ok);
      active('split','',i,coverage.split&&v>base&&fall>=cfg.split.n&&values.every((p,j)=>!j||p<=values[j-1]),
        '上证 +'+((v/base-1)*100).toFixed(2)+'%，上涨少 '+fall+' 家');
-     if(!afternoon&&i>=15&&i%5===0&&cfg.loss.on){
-       const t=times[i-15],endAt=times[i];
-       const top=(d.sectors||[]).filter(s=>ok(s.line?.[t])&&s.line[t]>0).sort((a,b)=>b.line[t]-a.line[t]).slice(0,10);
+     if(i>=15&&cfg.loss.on){
+       coverage.loss=false;
+       const t=times[i-15],endAt=afternoon?'1300':times[i];
+       // Rank at the *start* of every rolling window, without sorting the entire market.
+       const top=[];
+       for(const s of d.sectors||[]){
+         const v=s.line?.[t];if(!ok(v)||v<=0||top.length===10&&top[9].line[t]>=v)continue;
+         let n=top.length;
+         while(n&&top[n-1].line[t]<v)n--;
+         top.splice(n,0,s);if(top.length>10)top.pop();
+       }
        for(const s of top){
-         const m=[0,5,10,15].map(j=>s.money?.[times[i-15+j]]);
+         const m=[0,5,10,15].map(j=>s.money?.[j===15?endAt:times[i-15+j]]);
          if(!m.every(ok)||!ok(s.line[endAt]))continue;
          coverage.loss=true;
          const diff=s.line[t]-s.line[endAt];

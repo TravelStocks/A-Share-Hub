@@ -1,0 +1,46 @@
+.pinTopic,.queueDirect{flex:none;color:var(--blue);border-radius:6px;background:var(--active);padding:4px 7px;font-size:12px;font-weight:600}
+.pinTopic{background:transparent;font-size:19px;padding:0 3px;line-height:26px;color:var(--gold)}
+.pinTopic:disabled{color:var(--muted)}
+.pinTopic:hover,.queueDirect:hover{background:var(--pill)}
+.limits{container-type:inline-size}
+.limits .heading{gap:6px}
+@container(max-width:445px){.limits .heading h2 i,.limits #radarLink{display:none}.limits #pool button{font-size:12px;padding-inline:5px}}
+@container(max-width:365px){.limits .heading{padding-inline:6px;gap:4px}.limits .heading h2{font-size:14px}.limits #pool button{padding-inline:3px}.limits .queueDirect{padding-inline:4px}}
+@container(max-width:310px){.limits .heading h2{display:none}}
+[data-desk] #watchStrip{display:none!important}
+#watchStrip{display:flex;flex:none;gap:6px;overflow-x:auto;scrollbar-width:thin;font-size:12.5px}
+#watchStrip button{padding:4px 10px;border-radius:6px;background:var(--paper);color:var(--tone);border:1px solid var(--hair)}
+#watchStrip button:first-child,#watchStrip button:hover{color:var(--blue);background:var(--active)}
+#watchWorkspace{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+#watchWorkspace input,#watchGroup{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:33px;font:inherit;color:var(--ink);max-width:100%}
+#watchInput{width:286px}
+#watchWorkspace input:focus{outline:1px solid var(--blue)}
+#watchAdd .watchAdd{background:var(--blue);color:var(--paper);padding:7px 14px;border-radius:6px;font-weight:600}
+#watchHint,.rkWhen{color:var(--muted);font-size:12px}
+#watchRows{max-height:40vh}
+#watchRows .watchOn{background:var(--active)}
+#watchRows button:hover,#watchTags button:hover,#watchRows [data-wpick]{color:var(--blue)}
+#watchRows small{font-size:12px;color:var(--tone);font-weight:400;margin-left:3px}
+#watchRows [data-wremove]{font-size:12px;color:var(--muted)}
+.watchEmpty{padding:24px 14px;color:var(--tone);text-align:center;background:var(--hover);font-size:13px;line-height:1.8}
+#watchDetail{display:grid;gap:10px;padding:13px;border:1px solid var(--hair);border-radius:8px;grid-template-columns:minmax(0,1fr)}
+#watchDetail .deskBar:last-child{gap:8px 22px;color:var(--tone)}
+#watchPlot{height:155px}
+#watchTopicForm{border-top:1px solid var(--hair);padding-top:13px}
+#watchTags{display:flex;flex-wrap:wrap;gap:8px}
+#watchTags>div{display:flex;align-items:center;gap:8px;border-radius:6px;background:var(--pill);padding:6px 9px;min-width:0;max-width:100%}
+#watchTags button{white-space:normal;text-align:left;font-size:13px}
+#watchTags [data-wuntag]{font-size:18px;color:var(--muted)}
+.rkOrigin{margin:6px 0}
+.rkWhen{display:block;margin-top:3px}
+@media(max-width:620px){
+ #watchInput{width:100%}
+ #watchWorkspace .deskChip,#watchAdd .watchAdd{font-size:12px;padding-inline:8px}
+ #watchTopic{min-width:80px;flex:1}
+ #watchDetail{padding:9px}
+ #watchPlot{height:130px}
+ #watchRows tr>:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--hair)}
+ #watchRows thead tr>:first-child{z-index:2;background:var(--pill)}
+ #watchRows .watchOn th{background:var(--active)}
+ #watchRows small{display:block}
+}

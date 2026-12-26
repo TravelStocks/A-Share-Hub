@@ -313,7 +313,7 @@ function stockDetail(code,kind){
  popup(s.name+'  '+code+' · '+what,
  '<p>'+esc(d.day)+'　最新价 <strong>'+fmt(s.price,2)+'</strong>　<span class="'+color(s.pct)+'">'+pct(s.pct)+'</span></p><div id="single" class="chart"></div>'+
  facts([['首封',s.first||'—'],['末封',s.last||'—'],[d.replay&&d.stamp!=='1500'?'可见开板次数':'开板次数',fmt(s.count)],['总市值',amount(s.cap)],['封单额',amount(s.fund)],['成交额',amount(s.amount)]])+
- '<p style="margin-top:15px">'+esc(s.tags?.join(' · ')||s.group)+'</p><button class="pick" data-group="'+esc(key(s.group))+'">查看'+esc(s.group)+'联动 →</button> <a class="pick" href="'+esc(route('radar',{stock:code,theme:s.group,pool:s.kind}))+'" target="_top">盘面雷达 ↗</a> <a class="pick" href="'+esc(route('resonance',{stock:code,theme:s.group}))+'" target="_top">题材共振 ↗</a>');
+ '<p style="margin-top:15px">'+esc(s.tags?.join(' · ')||s.group)+'</p>'+DeskWatch.star(s.code)+(s.kind!=='down'?'<button class="pick" data-queues="'+s.code+'">封单追踪</button> ':'')+'<button class="pick" data-group="'+esc(key(s.group))+'">查看'+esc(s.group)+'联动 →</button> <a class="pick" href="'+esc(route('radar',{stock:code,theme:s.group,pool:s.kind}))+'" target="_top">盘面雷达 ↗</a> <a class="pick" href="'+esc(route('resonance',{stock:code,theme:s.group}))+'" target="_top">题材共振 ↗</a>');
  drawSingle();wantLines();
 }
 function drawSingle(){
@@ -344,7 +344,7 @@ function wantLines(){
  if(!d||session||!window.RadarTencent)return;
  const list=$('stocks'),offset=Math.max(0,Math.floor(list.scrollTop/(list.firstElementChild?.offsetHeight||32))-1);
  const shown=poolRows().slice(offset,offset+Math.ceil(list.clientHeight/30)+3);
- const desired=[activeModal,...representatives(themeMembers()).map(s=>s.code),...themeMembers().filter(s=>s.kind!=='down').slice(0,15).map(s=>s.code),...shown.map(s=>s.code),...stocks.filter(s=>s.kind==='broken'||s.kind==='up'&&s.count).map(s=>s.code)];
+ const desired=[activeModal,...stocks.filter(s=>s.first?.startsWith('09:25')).map(s=>s.code),...representatives(themeMembers()).map(s=>s.code),...themeMembers().filter(s=>s.kind!=='down').slice(0,15).map(s=>s.code),...shown.map(s=>s.code),...stocks.filter(s=>s.kind==='broken'||s.kind==='up'&&s.count).map(s=>s.code)];
  queue=[...new Set(desired.filter(Boolean))].filter(c=>!pending.has(c)&&(!lines[c]||
      (lines[c].points.at(-1)?.[0]!=='15:00'&&Date.now()-lines[c].at>27000)));
  pump();
@@ -412,7 +412,7 @@ function notifyDesk(){
  deskPending=true;
  queueMicrotask(()=>{
    deskPending=false;if(!d)return;
-   MonitorDesk.update({d,stocks,sectors,lines,esc,plot,previousRows,theme:context().theme,
+   MonitorDesk.update({d,stocks,sectors,lines,esc,plot,previousRows,etf,archived:!!session,theme:groups?.get(chosen)?.name||sectors.find(s=>key(s.name)===chosen)?.name||'',
       prevDay:allDays.find(item=>item.day<d.day)?.day,hasQuotes:Object.keys(lines).length>0,
       ...PulseUI.state(d),openStock:openName,pickTheme:name=>switchTheme(key(name)),
       jump:SessionDesk.canJump()?SessionDesk.jump:null,save:()=>links(true)});
@@ -643,6 +643,7 @@ $('refresh').onclick=()=>{if(day)archiveCache.delete(day);if(cursor)clear();sync
 $('info').onclick=help;$('close').onclick=()=>$('detail').close();
 $('detail').onclose=()=>{activeModal=null};
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
+$('queueDirect').onclick=()=>{if(d)PulseUI.openQueues()};
 $('topic').onchange=e=>switchTheme(e.target.value);
 $('search').oninput=()=>{if(d){$('sectors').scrollTop=0;drawStrength()}};
 $('wide').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}};
@@ -657,6 +658,7 @@ document.addEventListener('click',e=>{
  if(ds.trend){trend=ds.trend;trendPlot()}
  if(ds.pool)setPool(ds.pool);
  if(ds.pick){setPool(ds.pick);if(innerWidth<=710)document.querySelector('.limits').scrollIntoView({block:'center'})}
+ if(ds.queues){$('detail').close();PulseUI.openQueues(ds.queues)}
  if(ds.stock)stockDetail(ds.stock,ds.kind);
  if(ds.group){$('detail').close();switchTheme(ds.group)}
  if(ds.fund)fundDetail(ds.fund);

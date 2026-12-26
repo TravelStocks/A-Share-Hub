@@ -20,5 +20,17 @@
 .auctionLink{font:inherit;color:var(--blue);background:none;border:none;cursor:pointer;padding:0}
 .auctionLink:hover{text-decoration:underline}
 .auctionNames .auctionLink{font-size:12px}
+.afTable{font-variant-numeric:tabular-nums}
+.afSectors{max-height:clamp(270px,42vh,580px)}
+.afTable small{display:block;font-size:12px;line-height:1.45;margin-top:2px}
+.afTable th,.afTable td{padding:7px 9px}
+.afTable tbody td:first-child{font-weight:600}
+.afTable tr>:first-child{position:sticky;left:0;background:var(--paper);border-right:1px solid var(--hair)}
+.afTable thead tr>:first-child{background:var(--pill);z-index:2}
+.afTable tr:hover td:first-child{background:var(--hover)}
+.afTable .afJump{font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px}
+.afRules ul{margin:8px 0 0;padding-left:20px;line-height:1.7;font-size:13px}
+.afRules[open] summary{margin-bottom:6px}
+@media(max-width:810px){.afTable th,.afTable td{padding:7px}.afTable tr>:first-child{white-space:normal;min-width:96px;max-width:120px}.afTable tr>:first-child button{white-space:normal;text-align:left}}
 @media(max-width:850px){.auctionGrid{grid-template-columns:minmax(0,1fr)}.auctionGrid svg text{font-size:15px}}
 @media(max-width:810px){.auctionPane .deskTiles>div:last-child{grid-column:1/-1}.auctionPane .deskTiles>div:last-child small{grid-column:2;grid-row:1/3;align-self:center;text-align:right}}

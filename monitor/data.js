@@ -159,7 +159,7 @@
         for(const [k,series] of Object.entries(pm.now))if(Array.isArray(series))trend[k]=series.slice(0,end+1).map(num);
         const [a,b]=await Promise.all([feed1,feed2]);
         let sectors=[];
-        if(a?.date===start.today)try{sectors=window.RadarPlates.plates(a,b,{})?.sectors||[]}catch{}
+        if(a?.date===start.today)try{sectors=(await window.RadarPlates.plates(a,b,{}))?.sectors||[]}catch{}
         return {day:start.today,stamp:start.hm,stocks:[],sectors,trend,status:'集合竞价',active:true,
           updated:start.updated,next:10,downMissing:true,events:[],auctionOnly:true,
           warnings:['竞价汇总已更新，今日个股池尚未就绪']};

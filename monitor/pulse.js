@@ -18,6 +18,7 @@
  const tools={ladder:'连板梯队',persist:'资金持续性',quality:'回封质量',events:'异动时间轴'};
  const filterNames={all:'全部',pool:'首封与跌停',open:'炸板与回封',flow:'连续资金',theme:'题材',etf:'ETF'};
  let d,lines,actions,sample,bundle,ladder,quality,flow,tape,flowLog=[],list=[],funds,history={};
+ let queueModel,qualityView='results',queueGate='all';
  let view='ladder',bucket='levels',selectedLevel='',flowKind='in',sector='',gate='all',filter='all',code='',query='',timer;
  function button(action,value,text,pressed,css=''){
    return '<button type="button" class="'+css+'" data-act="'+action+'" data-val="'+esc(value)+'"'+
@@ -110,7 +111,67 @@
     ]),'pFlows','当前没有符合条件的板块')+
     note('各列为截至标注时刻的 5 分钟主力净额，按 15 分钟净额绝对值排序。加速、衰减均为持续净流入的子集。“转入后持续”沿用相邻 15 分钟、两段绝对值均达 500 万的标准。每条曲线独立定标。');
  }
+ const queueMoney=n=>!v(n)?'—':n>=1e8?dec(n/1e8,2)+' 亿':n<1e4?dec(n,0)+' 元':dec(n/1e4,1)+' 万';
+ const queueMove=m=>v(m.change)?tone(m.change,signed(m.change,1)+'%'):'—';
+ function queueTrace(x){
+   const chart=QueueModel.chart(d,x,lines?.[x.code]);
+   if(!chart)return note('分时不足，保留已核实的板池和开合记录。');
+   const caption=chart.unit==='万'?'封单额 · 万元　'+x.observations+' 个可见样本，缺失处留空':'封单样本不足 · 改看分时相对涨停价，0% 表示触及涨停';
+   return '<div class="qChart">'+note(caption)+'<div id="pSingle" class="chart"></div></div>';
+ }
+ function showQueues(){
+   const model=queueModel;
+   const gates={all:'全部 '+model.rows.length,warning:'明显衰减 '+(model.covered?model.warnings.length:'—'),
+     sealed:'在封 '+model.sealed,broken:'已炸 '+(model.rows.length-model.sealed),back:'已回封',again:'多次开板'};
+   const rows=model.rows.filter(r=>queueGate==='all'||(queueGate==='warning'?r.warnings.length:
+     queueGate==='sealed'?r.sealed:queueGate==='broken'?!r.sealed:queueGate==='back'?r.sealed&&r.count>0:r.count>1));
+   const x=rows.find(r=>r.code===code)||rows[0];
+   let s=options('queueGate',gates,queueGate);
+   const missing='暂无连续封单快照，无法判断衰减。已记录的封单额、分时和开合仍可查看。';
+   s+=note((model.covered?'可比较 '+model.covered+' / '+model.sealed+' 家在封股。':missing)+
+     ' 1、3、5 分钟封单额分别减少至少 '+[1,3,5].map(n=>model.limits[n]+'%').join('、')+'，任一触发即提示。仅比较连续在封、每分钟有金额的窗口。');
+   if(!x)return s+empty(queueGate==='warning'&&!model.covered?'当前无可比较样本':'该条件下暂无记录');
+   code=x.code;
+   const picker='<select id="queuePick" aria-label="选择观察股">'+rows.map(r=>
+     '<option value="'+r.code+'"'+(r===x?' selected':'')+'>'+esc(r.name)+' · '+r.code+'</option>').join('')+'</select>';
+   const label=x.warnings.length?'<b class="gold">'+x.warnings.join(' / ')+' 分钟明显衰减</b>':
+     !x.sealed?'<b class="down">已炸板</b>':x.count>0?'<b class="up">已回封</b>':'<b class="up">在封</b>';
+   s+='<div class="qPick">'+picker+label+theme(x.group||'未分类')+button('stock',x.code,'查看分时 ↗',null,'pLink')+'</div>';
+   s+=metrics([
+     [d.stamp==='1500'?'收盘封单额':'当前封单额',queueMoney(x.current),x.sealed?'占流通市值 '+pct(x.floatPct,3):'已打开'],
+     ['可见最大封单',queueMoney(x.peak),x.peakTime?x.peakTime+' · '+x.observations+' 个样本':'仅 '+x.observations+' 个金额样本'],
+     ['封单 / 成交额',pct(x.amountPct,2),'按当时累计成交额'],
+     ['最近回封恢复',pct(x.recovery?.pct),x.recovery?x.recovery.beforeTime+' → '+x.recovery.time:'缺少连续开合样本']
+   ]);
+   s+='<div class="qMoves">'+[1,3,5].map(n=>{
+     const m=x.moves[n];
+     return '<div'+(x.warnings.includes(n)?' class="qWarn"':'')+'><span>'+n+' 分钟变化</span><strong>'+queueMove(m)+'</strong><small>'+(v(m.delta)?money(m.delta):'无可比值')+'</small></div>';
+   }).join('')+'</div>';
+   if(x.recovery)s+=note('最近一次开板前 '+queueMoney(x.recovery.before)+' → 回封时 '+queueMoney(x.recovery.after)+'。恢复比例按两次封单额之比计算。');
+   s+=queueTrace(x)+title('开合记录','开板 '+(Number.isInteger(x.count)?x.count:'—')+' 次 · 可见 '+x.opens.length+' 次');
+   const canJump=actions.canJump();
+   s+='<div class="qEvents">'+(x.sequence.map(e=>{
+     const now=e.time.slice(0,5).replace(':','');
+     const stamp=canJump&&e.i>=0?button('queueJump',now,e.time,null,'pLink'):e.time;
+     return '<div><b class="'+(e.type==='炸板'?'down':'up')+'">'+e.type+'</b> '+stamp+
+       '<small>'+esc(e.source)+(e.interval?' · 距上次开板 '+e.interval+' 分':'')+'</small></div>';
+   }).join('')||note('未记录可核实的开合时点。'))+'</div>';
+   s+=table(['个股','状态','当前封单','1 分变化','3 分变化','5 分变化','可见最大','占流通市值','占成交额','回封恢复','开板次数','最近两次间隔'],rows.map(r=>[
+     button('trace',r.code,esc(r.name)+'<small>'+r.code+'</small>',r.code===code,'pLink'),
+     r.warnings.length?'<b class="gold">明显衰减</b>':!r.sealed?'<b class="down">已炸</b>':r.count>0?'回封':'在封',
+     queueMoney(r.current),...[1,3,5].map(n=>queueMove(r.moves[n])),queueMoney(r.peak),pct(r.floatPct,3),
+     pct(r.amountPct,2),pct(r.recovery?.pct),Number.isInteger(r.count)?r.count:'—',
+     r.opens.at(-1)?.interval?r.opens.at(-1).interval+' 分':'—'
+   ]),'pQuality');
+   return s+note('非 ST 涨停及炸板股。开合按可见记录合并，开板间隔按交易分钟计算。分钟内多次开合可能漏记。峰值至少需要 2 个金额样本。无数据保留为“—”。封单变化无法区分成交与撤单。');
+ }
  function showQuality(){
+   queueModel=QueueModel.analyze(d,tape,list);
+   const warnings=queueModel.warnings.length;
+   return options('qualityView',{results:'回封统计',queues:'封单衰减与炸板风险'+(warnings?' · '+warnings:'')},qualityView)+
+     (qualityView==='queues'?showQueues():showReseals());
+ }
+ function showReseals(){
    const o=quality.overall;
    const rows=quality.rows.filter(r=>gate==='all'||(gate==='sealed'?r.sealed:gate==='near'?!r.sealed&&v(r.gap)&&r.gap<=1:gate==='again'?r.reopened:!r.sealed))
    .sort((a,b)=>(a.gap??Infinity)-(b.gap??Infinity)||b.count-a.count);
@@ -132,7 +193,10 @@
        code=x.code;
        s+=title(x.name+' · '+x.group,button('stock',x.code,'查看分时 ↗',null,'pLink'))+
          '<div class="queueFacts">首封 '+esc(x.first||'—')+'　末封 '+esc(x.last||'—')+'　封单 '+(x.sealed&&v(x.fund)?dec(x.fund/1e4,0)+' 万':'—')+
-         '　占总市值 '+pct(x.capPct,3)+'　占流通市值 '+pct(x.fundPct,3)+'</div><div id="pSingle" class="chart"></div>';
+         '　占总市值 '+pct(x.capPct,3)+'　占流通市值 '+pct(x.fundPct,3)+'　'+
+         button('qualityView','queues','查看封单衰减 ↗',null,'pLink')+'</div>';
+       const q=queueModel.rows.find(r=>r.code===x.code);
+       if(q)s+=queueTrace(q);
      }
      s+=table(['个股','状态','开板次数','首次开板','首次回封','最近打开','距板涨幅','封单 / 总市值'],rows.map(x=>[
        button('trace',x.code,esc(x.name)+'<small>'+x.code+'</small>',x.code===code,'pLink'),x.sealed?'<b class="up">已回封</b>':'未回封',x.count,x.openedAt||'—',x.backAt||'—',v(x.openMinutes)?x.openMinutes+' 分':'—',pct(x.gap,2),pct(x.capPct,3)
@@ -187,17 +251,10 @@
    el.onpointerleave=()=>show(end);
  }
  function paintTrace(){
-   const el=$('pSingle');if(!el)return;
-   const points=tape.ranks.get(code)||[],n=points.filter(x=>v(x)&&x>=0).length;
-   if(n<2){
-     el.classList.add('placeholder');
-     el.textContent='封单曲线 · '+(n?'只有 1 个封单样本':'当日尚无连续封单快照')+'，保留已核实的板池数据。';
-     return;
-   }
-   // board.plot uses both 11:30 and 13:00, while the minute tape uses a single lunch point.
-   const values=times.map((_,i)=>v(points[i])&&points[i]>=0?points[i]/1e4:null);
-   values.splice(121,0,null);
-   actions.plot('pSingle',[{name:'封单额 · 万',v:values,c:'red'}],'万',0,false);
+   if(!$('pSingle'))return;
+   const x=queueModel?.rows.find(r=>r.code===code);
+   const c=x&&QueueModel.chart(d,x,lines?.[code]);
+   if(c)actions.plot('pSingle',[{name:c.label,v:c.points,c:c.c}],c.unit,c.precision,c.unit==='%');
  }
  function paint(keep=false){
    if(!modal.open)return;
@@ -219,7 +276,14 @@
      [...panel.querySelectorAll('button')].find(b=>b.dataset.act===ds.act&&b.dataset.val===ds.val)?.focus({preventScroll:true});
    }
  }
+ function openQueues(selected=''){
+   if(!d)return;
+   view='quality';qualityView='queues';queueGate='all';gate='all';code=selected;
+   if(!modal.open)modal.showModal();
+   paint();
+ }
  function choose(k){
+   qualityView='results';queueGate='all';
    view=k;bucket='levels';selectedLevel='';gate=filter='all';query=code=sector='';flowKind='in';
    if(!modal.open)modal.showModal();paint();
  }
@@ -249,9 +313,15 @@
    if(act==='level')selectedLevel=selectedLevel===val?'':val;
    if(act==='line')sector=val;
    if(act==='gate'){gate=val;code=''}
+   if(act==='qualityView'){qualityView=val;queueGate='all'}
+   if(act==='queueGate'){queueGate=val;code=''}
+   if(act==='queueJump'&&actions.canJump()){modal.close();actions.seek(val);return}
    if(act==='trace')code=val;
    if(act==='filter')filter=val;
    paint(['line','trace'].includes(act));
+ });
+ modal.addEventListener('change',e=>{
+   if(e.target.id==='queuePick'){code=e.target.value;paint(true);$('queuePick')?.focus({preventScroll:true})}
  });
  modal.addEventListener('input',e=>{if(e.target.id==='eventFind'){query=e.target.value;
    const tpl=document.createElement('template');tpl.innerHTML=showEvents();
@@ -300,7 +370,7 @@
  function etf(snap,value){if(snap===d&&value.day===d.day){funds=value;redraw('events')}}
  function clear(){
    if(modal.open)modal.close();
-   clearTimeout(timer);d=sample=bundle=funds=null;list=[];flowLog=[];
+   clearTimeout(timer);d=sample=bundle=funds=queueModel=null;list=[];flowLog=[];
  }
  function at(frame,group,api){
    d=frame.snap;lines=frame.lines;actions=api;sample=group;bundle=frame.bundle;funds=frame.etf;
@@ -310,6 +380,6 @@
    if(!history[d.day])PulseFeed.history().then(value=>{if(value)history=value}).catch(()=>{});
    return ladder;
  }
- window.PulseUI={refresh,refreshLines,calcFlows,updateSample,etf,clear,at,
-   state:snap=>snap===d?{events:list,group:sample,ladder,quality,bundle}:{} };
+ window.PulseUI={openQueues,refresh,refreshLines,calcFlows,updateSample,etf,clear,at,
+   state:snap=>snap===d?{events:list,group:sample,ladder,quality,bundle,tape}:{} };
 })();

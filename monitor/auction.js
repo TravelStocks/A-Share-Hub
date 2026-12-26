@@ -1,6 +1,7 @@
 // 09:15–09:25 only. No 09:30 proxy for the opening match, even on replay.
 (() => {
   'use strict';
+  const follow=typeof module==='object'&&module.exports?require('./auction-follow.js'):window.AuctionFollow;
   const ticks=Array.from({length:11},(_,i)=>'09'+(15+i));
   const keys=['SZ','XD','ZT','DT','JJFD','ZTJE'];
   const finite=Number.isFinite;
@@ -188,10 +189,19 @@
       el.dataset.auctionDay=d.day;
       delete el.dataset.auctionTick;
       delete el.dataset.auctionSort;
+      delete el.dataset.afFilter;
+      delete el.dataset.afAll;
     }
     el.onclick=null;
+    const after=el.dataset.auctionMode==='follow';
+    const tabs=follow?'<div class="deskBar" role="group" aria-label="选择竞价观察阶段">'+
+      [['match','集合竞价'],['follow','开盘承接']].map(([k,title])=>'<button type="button" class="deskChip" data-auction-mode="'+k+
+        '" aria-pressed="'+((k==='follow')===after)+'">'+title+'</button>').join('')+'</div>':'';
+    const switchMode=mode=>{el.dataset.auctionMode=mode;render(el,ctx)};
+    if(after&&follow)return follow.render(el,ctx,m,tabs,()=>switchMode('match'));
     if(end<0){
-      el.innerHTML='<p class="deskNote">等待 09:15 集合竞价。</p>';
+      el.innerHTML=tabs+'<p class="deskNote">等待 09:15 集合竞价。</p>';
+      el.onclick=e=>{if(e.target.closest('[data-auction-mode="follow"]'))switchMode('follow')};
       return;
     }
     const i=Math.min(end,number(el.dataset.auctionTick)??(end===10?10:Math.max(0,m.last)));
@@ -240,10 +250,11 @@
       '</div><p class="deskNote">有记录 '+rows.length+' / '+m.total+' 个板块 · 按所选指标排序，最多显示 10 个</p>'+
       (sorted?'<div class="deskTable"><table><thead><tr><th>板块</th><th>'+(i?time(i>5?5:0):'基准')+'</th><th>'+time(i)+'</th><th>变化</th></tr></thead><tbody>'+sorted+'</tbody></table></div>':'<p class="deskNote">暂无可比较的板块数据。</p>')+
       '</div></div></div>';
-    el.innerHTML=html;
+    el.innerHTML=tabs+html;
     el.onclick=e=>{
       const b=e.target.closest('button');
       if(!b||!el.contains(b))return;
+      if(b.dataset.auctionMode==='follow')return switchMode('follow');
       const {auctionTick:t,auctionSort:sort,auctionSector:sector}=b.dataset;
       if(sector)return ctx.inspect(sector,'life');
       if(t==='live')delete el.dataset.auctionTick;

@@ -34,6 +34,9 @@ jobs:
       - name: Archive sector history and Shanghai index
         if: ${{ !cancelled() && hashFiles('monitor/build-rotation.cjs') != '' }}
         run: node monitor/build-rotation.cjs
+      - name: Archive market style benchmarks
+        if: ${{ !cancelled() && hashFiles('monitor/build-style.cjs') != '' }}
+        run: node monitor/build-style.cjs
       - name: Archive opening auctions
         if: ${{ !cancelled() && hashFiles('monitor/build-auction.cjs') != '' }}
         run: node monitor/build-auction.cjs

@@ -52,7 +52,7 @@
  function events(d,quality,funds,flowLog,observations=[]){
    const map=new Map(), allStocks=d.stocks.filter(s=>!s.st);
    const stocks=new Map(allStocks.filter(s=>s.kind!=='down').map(s=>[s.code,s]));
-   const at=idx(d.stamp),rebuilding=d.replay&&d.stamp!=='1500';
+   const at=idx(d.stamp),rebuilding=d.replay&&(d.stamp!=='1500'||d.coverage?.source==='minute');
    function add(ev,identity){
      const time=iso(ev.time);
      if(!/^\d\d:[0-5]\d:[0-5]\d$/.test(time)||time<'09:15:00'||time>'15:00:59'||
@@ -70,7 +70,13 @@
    for(const v of quality.events)tag(stocks.get(v.code),v.type,v.time,'分钟价');
    for(const e of observations)tag(stocks.get(e.code),e.type,e.time,'封单快照');
    for(const e of d.events||[]){
-     if(['炸板','回封'].includes(e.type)&&stocks.has(e.code))tag(stocks.get(e.code),e.type,e.time,rebuilding?'分钟重建':'盘口');
+     // Missing prices at the cursor must not erase verified earlier transitions.
+     if(rebuilding&&e.source&&/^\d{6}$/.test(e.code)&&e.name&&!/^\*?ST/i.test(e.name)&&
+        ['涨停','炸板','回封','跌停'].includes(e.type)){
+       const kind=e.type==='跌停'?'down':e.type==='炸板'?'broken':'up';
+       tag({...e,kind},e.type==='涨停'?'首封':e.type,e.time,e.source);
+     }
+     else if(['炸板','回封'].includes(e.type)&&stocks.has(e.code))tag(stocks.get(e.code),e.type,e.time,rebuilding?'分钟重建':'盘口');
      else if(e.type==='翘板'&&e.name&&!/^\*?ST/.test(e.name)&&e.group)
        add({time:e.time,category:'pool',title:e.name,label:e.type,text:e.group,tone:'up',target:'theme',value:e.group,source:rebuilding?'分钟重建':'盘口'});
    }

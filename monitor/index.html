@@ -8,17 +8,19 @@
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="board.css?v=2">
 <link rel="stylesheet" href="effects.css?v=1">
-<link rel="stylesheet" href="pulse.css?v=1">
+<link rel="stylesheet" href="pulse.css?v=2">
 <link rel="stylesheet" href="session.css?v=1">
-<link rel="stylesheet" href="desk.css?v=1">
-<link rel="stylesheet" href="risk.css?v=1">
-<link rel="stylesheet" href="auction.css?v=1">
+<link rel="stylesheet" href="desk.css?v=2">
+<link rel="stylesheet" href="risk.css?v=2">
+<link rel="stylesheet" href="auction.css?v=2">
 <link rel="stylesheet" href="leaders.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="watch.css?v=1">
 <script>try{if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/plates.js?v=9dbc501363fc"></script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/east.js?v=2411b7cda343"></script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/tencent.js?v=7ff1be5db547"></script>
-<script defer src="data.js?v=2"></script>
+<script defer src="data.js?v=3"></script>
 <script defer src="hub-curves.js?v=1"></script>
 <script defer src="hub-etf.js?v=4"></script>
 <script defer src="effect-model.js?v=1"></script>
@@ -26,21 +28,27 @@
 <script defer src="effects.js?v=3"></script>
 <script defer src="ladder.js?v=1"></script>
 <script defer src="reseal.js?v=2"></script>
-<script defer src="pulse-model.js?v=2"></script>
+<script defer src="pulse-model.js?v=3"></script>
 <script defer src="pulse-feed.js?v=2"></script>
-<script defer src="pulse.js?v=3"></script>
+<script defer src="queues.js?v=1"></script>
+<script defer src="pulse.js?v=4"></script>
 <script defer src="cycle.js?v=2"></script>
-<script defer src="replay-stocks.js?v=1"></script>
+<script defer src="replay-stocks.js?v=2"></script>
 <script defer src="replay.js?v=2"></script>
 <script defer src="session.js?v=2"></script>
 <script defer src="rotation.js?v=1"></script>
-<script defer src="alerts.js?v=1"></script>
+<script defer src="alerts.js?v=2"></script>
 <script defer src="leaders.js?v=1"></script>
-<script defer src="auction.js?v=1"></script>
+<script defer src="auction-follow.js?v=1"></script>
+<script defer src="auction.js?v=2"></script>
 <script defer src="compare.js?v=1"></script>
-<script defer src="risk.js?v=1"></script>
-<script defer src="desk.js?v=1"></script>
-<script defer src="board.js?v=6"></script>
+<script defer src="journal.js?v=1"></script>
+<script defer src="style.js?v=1"></script>
+<script defer src="plan-import.js?v=1"></script>
+<script defer src="watch.js?v=1"></script>
+<script defer src="risk.js?v=2"></script>
+<script defer src="desk.js?v=2"></script>
+<script defer src="board.js?v=7"></script>
 </head>
 <body>
 <main>
@@ -87,6 +95,7 @@
  <div class="deskHead"><h2 id="deskTitle"></h2><span id="deskDate"></span><button id="deskBack" class="deskChip">返回全景</button></div>
  <div id="deskBody"></div>
 </section>
+<div id="watchStrip" hidden></div>
 <section id="stats" hidden aria-label="市场概览"></section>
 <section id="impact" aria-label="盘中监测指标与异动" hidden></section>
 <div class="grid" id="panels" hidden>
@@ -103,7 +112,7 @@
     <div class="scroll" id="sectors"></div>
   </section>
   <section class="box themes">
-    <div class="heading"><h2><i data-i="lines"></i>题材共振</h2><select id="topic" aria-label="查看题材共振"></select><a id="resLink" class="external" target="_blank" rel="noopener" title="打开题材共振雷达" aria-label="打开题材共振雷达"><i data-i="out"></i></a></div>
+    <div class="heading"><h2><i data-i="lines"></i>题材共振</h2><button id="followTheme" class="pinTopic" aria-label="关注当前题材" title="关注当前题材">☆</button><select id="topic" aria-label="查看题材共振"></select><a id="resLink" class="external" target="_blank" rel="noopener" title="打开题材共振雷达" aria-label="打开题材共振雷达"><i data-i="out"></i></a></div>
     <div id="themeInfo"></div><div class="chart" id="themeChart"></div><div id="themeLegend"></div>
   </section>
   <section class="box breadth">
@@ -111,7 +120,7 @@
     <div id="trendLegend"></div><div class="chart" id="trendChart"></div><div id="trendNote"></div>
   </section>
   <section class="box limits">
-    <div class="heading"><h2><i data-i="bolt"></i>封板跟踪</h2><div class="tabs" id="pool"></div><a id="radarLink" class="external" target="_blank" rel="noopener" title="打开盘面雷达" aria-label="打开盘面雷达"><i data-i="out"></i></a></div>
+    <div class="heading"><h2><i data-i="bolt"></i>封板跟踪</h2><button id="queueDirect" title="封单衰减与开板风险" class="queueDirect">封单</button><div class="tabs" id="pool"></div><a id="radarLink" class="external" target="_blank" rel="noopener" title="打开盘面雷达" aria-label="打开盘面雷达"><i data-i="out"></i></a></div>
     <div class="cols names" id="poolHead"></div><div class="scroll" id="stocks"></div>
   </section>
   <section class="box funds">

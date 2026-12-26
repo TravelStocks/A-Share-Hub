@@ -34,7 +34,8 @@ async function readFeed(){
   const r=await fetch(feed+'?t='+Date.now(),{signal:AbortSignal.timeout(10000),cache:'no-store'});
   if(!r.ok)throw Error('Pool HTTP '+r.status);
   const modified=Date.parse(r.headers.get('last-modified')||r.headers.get('date'));
-  return {...decode(await r.json()),modified};
+  const doc=await r.json();
+  return {...decode(doc),modified,doc};
 }
 
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -46,13 +47,14 @@ function validFrames(frames){
 
 // Read the branch immediately before each write. A retry always re-reads its SHA.
 // Existing snapshots win, including any saved by another run during a retry.
-async function save(day,frames,env=process.env,request=fetch,auction=null){
+async function save(day,frames,env=process.env,request=fetch,auction=null,alerts=null){
   const repo=env.GITHUB_REPOSITORY,token=env.GH_TOKEN;
   if(!token||!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error('Missing GitHub workflow settings');
   if(!/^\d{4}-\d\d-\d\d$/.test(day)||!validFrames(frames))throw Error('Invalid tape');
   const base='https://api.github.com/repos/'+repo;
   if(auction&&!validQuote(auction,day))throw Error('Invalid auction snapshot');
-  const path='/contents/'+(auction?'auction':'tape')+'/'+day+'.json';
+  if(alerts&&(alerts.day!==day||alerts.version!==1||!Array.isArray(alerts.records)||!object(alerts.minutes)))throw Error('Invalid alerts');
+  const path='/contents/'+(alerts?'alerts':auction?'auction':'tape')+'/'+day+'.json';
   async function github(route,body){
     const res=await request(base+route,{
       headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
@@ -69,15 +71,31 @@ async function save(day,frames,env=process.env,request=fetch,auction=null){
       content:Buffer.from(JSON.stringify(auction)+'\n').toString('base64')});
     return;
   }
-  let prior={};
+  const Journal=alerts&&require('./journal.js');
+  let prior=alerts?Journal.blank(day):{};
   if(file){
     if(!/^[0-9a-f]{40}$/.test(file.sha))throw Error('Missing archive revision');
     // The contents endpoint omits inline data when a busy session exceeds 1 MiB.
     const blob=file.encoding==='none'?await github('/git/blobs/'+file.sha):file;
     if(blob.encoding!=='base64')throw Error('Unknown archive encoding');
     const old=JSON.parse(Buffer.from(blob.content,'base64').toString('utf8'));
-    if(old.day!==day||!validFrames(old.frames))throw Error('Refusing to overwrite invalid archive');
-    prior=old.frames;
+    if(alerts){
+      if(old.day!==day||old.version!==1||!Array.isArray(old.records)||!object(old.minutes))throw Error('Invalid alert archive');
+      prior=old;
+    }else{
+      if(old.day!==day||!validFrames(old.frames))throw Error('Refusing to overwrite invalid archive');
+      prior=old.frames;
+    }
+  }
+  if(alerts){
+    const safe=Journal.merge(prior,Journal.blank(day));
+    if(safe.records.length!==prior.records.length||Object.keys(safe.minutes).length!==Object.keys(prior.minutes).length)
+      throw Error('Invalid prior alert records');
+    const merged=Journal.merge(prior,alerts);
+    if(merged.records.length===prior.records.length&&Object.keys(merged.minutes).every(t=>merged.minutes[t]===prior.minutes[t]))return;
+    await github(path,{branch,sha:file?.sha,message:'Archive observed alerts for '+day,
+      content:Buffer.from(JSON.stringify(merged)+'\n').toString('base64')});
+    return;
   }
   if(Object.keys(frames).every(key=>Object.hasOwn(prior,key)))return;
   const data=JSON.stringify({day,frames:{...frames,...prior}})+'\n';
@@ -109,7 +127,7 @@ async function collectAuction(day,start,{now=Date.now,sleep=wait,log=console.log
   log('No pre-open index pair saved',day);
 }
 
-async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log,auction=null}={}){
+async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log,auction=null,alerts=null}={}){
   if(mode==='probe'){
     const {day,frame}=await read();
     const values=Object.values(frame);
@@ -126,6 +144,14 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
     return;
   }
   if(mode==='am'&&auction&&initial<start)await auction(day,start,{now,sleep,log});
+  let observer,writing=Promise.resolve();
+  if(alerts)try{
+    observer=alerts(day,{now,log,publish:async doc=>{
+      // Prefer the primary tape write when both files share a checkpoint.
+      await writing;
+      await save(day,{},process.env,fetch,null,doc);
+    }});
+  }catch(e){log('Alert observer unavailable',e.message)}
   const floor=t=>t-t%minute;
   let pending={},count=0,oldDays=0,next=start,checkpoint=start;
   async function flush(){
@@ -141,7 +167,8 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
     if(started>=stop)break;
     next=floor(started)+minute;
     try{
-      const {day:date,modified,frame}=await read();
+      const pool=await read();
+      const {day:date,modified,frame}=pool;
       const received=now();
       if(date<day){
         // Weekday exchange holidays normally return the previous trading day.
@@ -154,12 +181,14 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
       if(!Object.keys(frame).length)continue;
       pending[clock(received).hm]=frame;
       count++;
+      try{observer?.enqueue(pool,received)}catch(e){log('Alert observer unavailable',e.message)}
     }catch(e){
       log('Skipping',clock(started).hm,e.message);
     }
     if(started>=checkpoint&&Object.keys(pending).length){
       try{
-        await flush();
+        writing=flush();
+        await writing;
         checkpoint=floor(started)+15*minute;
       }catch(e){
         log('Snapshot write pending retry',e.message);
@@ -174,12 +203,14 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
       await sleep(3000*(attempt+1));
     }
   }
+  writing=Promise.resolve();
+  try{await observer?.finish()}catch(e){log('Alert journal unavailable',e.message)}
   log('Finished',day,mode,count,'observed minutes');
   if(!count&&oldDays===0)throw Error('No usable observations during this session');
 }
 
 module.exports={clock,decode,validFrames,collectAuction,save,run};
-if(require.main===module)run(process.argv[2]||'probe',{auction:collectAuction}).catch(e=>{
+if(require.main===module)run(process.argv[2]||'probe',{auction:collectAuction,alerts:(...args)=>require('./collect-alerts.cjs').collector(...args)}).catch(e=>{
   console.error(e.message);
   process.exitCode=1;
 });
