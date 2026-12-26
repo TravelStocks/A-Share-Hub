@@ -2,7 +2,9 @@
 
 [打开总览](https://travelstocks.github.io/A-Share-Hub/) · [全部应用](https://travelstocks.github.io/A-Share-Hub/#apps)
 
-首页提供盘中监测与五个常用工具入口。点击「全部应用」可按名称、功能或仓库名搜索，点击右侧代码图标可访问对应的 GitHub 仓库。盘面雷达展示全市场，题材共振雷达聚焦同一题材内的个股联动，两者可分别收藏。
+顶部主导航依次为[盘中监测](https://travelstocks.github.io/A-Share-Hub/#monitor)、[盘后复盘](https://travelstocks.github.io/A-Share-Hub/#review)、[交割复盘](https://travelstocks.github.io/A-Share-Hub/#period)、[高手策略](https://travelstocks.github.io/A-Share-Hub/#masters)和[交易系统](https://travelstocks.github.io/A-Share-Hub/#manual)。点击左上角 TravelStocks 标志返回总览。
+
+首页保留五个常用工具入口。点击「全部应用」可按名称、功能或仓库名搜索，点击右侧代码图标可访问对应的 GitHub 仓库。盘面雷达展示全市场，题材共振雷达聚焦同一题材内的个股联动，两者可分别收藏。
 
 | 分类 | 分支 | 主要用途 | 独立站点 |
 | --- | --- | --- | --- |

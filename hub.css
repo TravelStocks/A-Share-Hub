@@ -173,13 +173,11 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
   .pending .closing[hidden] { display:grid!important }
   .wrap,.inside .topbar { width:92% }
   .topbar,.inside .topbar { flex-wrap:wrap; gap:0; padding-top:5px }
-  .inside .topbar { flex-wrap:nowrap; width:96%; padding:0; min-height:48px }
-  .inside .brand,.inside #theme { display:none }
-  .inside nav { order:0; gap:0; width:auto }
+  .inside .topbar { width:94%; padding-top:2px }
+  .inside .brand { font-size:18px; gap:7px }
+  .inside .brand img { width:27px; height:27px }
   nav { order:3; width:100%; justify-content:space-between; gap:0 }
   nav a { font-size:clamp(12px,3.5vw,15px); min-width:44px; gap:3px }
-  nav a svg { display:none }
-  .inside nav a { font-size:clamp(12px,3.2vw,14px) }
   .hero { height:195px }
   h1 { font-size:clamp(32px,6vw,40px); margin:12px 0 20px }
   #skyline { right:-20%; width:94%; top:auto; bottom:10px }
@@ -243,9 +241,6 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
 /* The full app directory doubles as the switcher inside each branch. */
 #browse { padding-inline:13px; background:var(--paper); border:1px solid var(--rule); border-radius:9px }
 #browse:hover { border-color:var(--red) }
-#current { display:none; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.in-directory #current { display:block; color:var(--red) }
-.in-directory nav a:not([data-view=home]) { display:none }
 #apps { margin-top:40px; scroll-margin-top:24px; outline:none }
 .catalog-head,.catalog-end,.collection h3,.item,.search { display:flex; align-items:center }
 .catalog-head { gap:16px; margin-bottom:19px }
@@ -280,21 +275,15 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
 #switcher #dismiss { display:flex; flex:none; margin-right:-8px }
 #switcher .catalog-end a:last-child { display:none }
 footer { margin-top:12px }
-@media(max-width:1040px) {
-  .inside nav a:not([data-view=home]) { display:none }
-  .inside #current { display:block; color:var(--red); padding-left:16px; border-left:1px solid var(--rule) }
-}
 @media(max-width:960px) {
   body:not(.inside) .topbar { flex-wrap:wrap; gap:0; padding-top:6px }
   body:not(.inside) nav { order:3; width:100%; justify-content:space-between }
-  body:not(.inside) nav a[data-view=home] { display:none }
   .card .entry { padding-inline:18px }
 }
 @media(max-width:720px) {
   #apps { margin-top:28px }
   .groups { gap:12px }
   #browse { font-size:13px; gap:5px; padding-inline:9px }
-  .inside #current { font-size:14px; padding-left:9px }
   .inside .actions { gap:4px; flex-shrink:0 }
   .inside #direct { width:38px }
   .catalog-head h2 { font-size:22px }
@@ -310,7 +299,6 @@ footer { margin-top:12px }
   .item-link { padding-block:10px }
   #switcher #dismiss { margin-left:auto }
   #switcher .catalog-head { padding:6px 0 12px; gap:3px }
-  .inside #current { max-width:43vw }
   #switcher .catalog-head { padding-inline:1px }
   .item-link span { font-size:12.5px }
 }
@@ -320,6 +308,7 @@ footer { margin-top:12px }
   .brand { font-size:18px }
   .brand img { width:28px; height:28px }
   .inside #browse svg { display:none }
+  .inside .brand { font-size:0; gap:0 }
   .catalog-end .action { font-size:12px; gap:5px }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -331,17 +320,6 @@ footer { margin-top:12px }
 .action.watch-link {justify-content:center;border-radius:8px;background:var(--red);color:var(--surface);padding:0 15px;min-height:40px}
 .action.watch-link:hover {filter:brightness(1.09);color:var(--surface)}
 [data-theme=dark] .action.watch-link {color:var(--paper)}
-@media(min-width:961px) and (max-width:1320px) {
-  nav {gap:1.35vw}
-  .topbar {gap:1.7vw}
-  .actions {gap:8px}
-  .inside #direct {font-size:0;gap:0;width:34px;justify-content:center}
-}
-@media(min-width:961px) and (max-width:1080px) {
-  .topbar {width:94%}
-  nav a {font-size:13px}
-  .brand {font-size:20px}
-}
 @media(max-width:1120px) { .monitor-links {gap:12px} .closing {gap:16px} }
 @media(max-width:850px) and (min-width:721px) {
   .monitor-links {flex-direction:column-reverse;gap:1px}
@@ -355,9 +333,6 @@ footer { margin-top:12px }
 @media(max-width:530px) {
   .monitor-links #replay {display:none}
   body:not(.inside) nav a {font-size:clamp(12px,3.2vw,14px)}
-}
-@media(max-width:420px) {
-  body:not(.inside) nav a[data-view=review] {display:none}
 }
 
 /* Keep the six-character research title on one line at narrow card widths. */

@@ -2,6 +2,11 @@
   'use strict';
   const $ = sel => document.querySelector(sel);
   const nav = [...document.querySelectorAll('nav a[data-view]')];
+  const sections = new Map();
+  for (const link of nav) {
+    const related = link.dataset.related?.split(' ') || [];
+    for (const key of [link.dataset.view, ...related]) sections.set(key, link);
+  }
   const entries = [...document.querySelectorAll('.item-link[data-view]')];
   const views = new Map(entries.map(a => [a.dataset.view, {
     href:a.href, title:a.querySelector('strong').textContent.trim()
@@ -23,6 +28,7 @@
   const normalize = value => value.toLowerCase().replace(/[\s./_-]+/g,'');
   const items = [...catalog.querySelectorAll('.item')].map(row => ({
     row, keywords:normalize([row.parentElement.querySelector('h3').textContent,
+      sections.get(row.querySelector('.item-link').dataset.view)?.textContent,
       row.textContent, row.querySelector('.code').title, row.querySelector('.item-link').dataset.view].join(' '))
   }));
 
@@ -165,14 +171,13 @@
     frame?.remove();
     frame = null;
     const selected = views.get(key);
-    const shortcut = nav.find(a => a.dataset.view === key);
-    for(const link of [...nav,...entries]) {
+    const shortcut = standalone ? $('#brand') : sections.get(key);
+    for(const link of [$('#brand'),...nav,...entries]) {
       if (link.dataset.view === key) link.setAttribute('aria-current','page');
+      else if (link === shortcut) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     }
     document.title = standalone ? siteTitle : selected.title + ' · ' + siteTitle;
-    $('#current').textContent = standalone ? '' : selected.title;
-    document.body.classList.toggle('in-directory',!shortcut);
     const host = standalone ? $('#directory') : switcher;
     if (catalog.parentNode !== host) host.append(catalog);
     if (standalone) browse.removeAttribute('aria-haspopup');
