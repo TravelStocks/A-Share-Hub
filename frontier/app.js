@@ -88,6 +88,7 @@
     $('#notes').innerHTML = [...(data.notes || []), ...(Array.isArray(model.notes) ? model.notes : [])]
       .map(item => '<li>' + esc(item) + '</li>').join('');
     window.renderRolling?.(who,model.rolling);
+    window.renderStudy?.(who);
     switchPeriod(period);
   }
   function gap(actual, goal, isRisk) {
@@ -286,7 +287,7 @@
       $('#content').hidden=false;
       choose(currentID());
       $('#loading').hidden=true;
-      if (['#files','#rules','#ledger','#rolling'].includes(location.hash)) $(location.hash).scrollIntoView();
+      if (['#files','#rules','#ledger','#rolling','#study'].includes(location.hash)) $(location.hash).scrollIntoView();
     } catch (error) {
       console.error(error);
       $('#coverage').textContent='回测数据暂不可用';

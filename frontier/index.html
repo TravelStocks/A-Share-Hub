@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./rolling/quarters.css">
   <script defer src="./rolling/quarters.js"></script>
-  <script defer src="./app.js?v=rolling1"></script>
+  <link rel="stylesheet" href="./study/study.css">
+  <script defer src="./study/study.js"></script>
+  <script defer src="./app.js?v=study1"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,6 +34,7 @@
   <div class="heading flex">
     <div><h1>高手策略回测</h1><p id="coverage" class="muted">正在读取历史数据</p></div>
     <nav aria-label="页面导航">
+      <a href="#study">回测检验</a>
       <a href="#rolling">逐季模拟</a>
       <a href="#rules">策略拆解</a>
       <a href="#ledger">交易明细</a>
@@ -72,6 +75,9 @@
         <span id="zone">阴影表示 2026 年样本外区间</span>
       </div>
     </article>
+    <section class="panel" id="study" aria-labelledby="studyName">
+      <div class="sectionhead"><h2 id="studyName">回测检验</h2><p class="muted" role="status">正在载入实验结果…</p></div>
+    </section>
     <section id="rolling" class="panel" hidden></section>
     <section class="panel" aria-labelledby="statsTitle">
       <div class="sectionhead flex">
