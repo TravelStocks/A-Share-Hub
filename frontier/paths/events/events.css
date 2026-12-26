@@ -1,0 +1,156 @@
+.tools, .navControls, .shortcuts, #metric, #scale, .links {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.tools { gap:22px; font-size:14px; color:var(--body) }
+.switchline { margin:0 0 14px; justify-content:flex-start; gap:18px }
+.switchline label { font-weight:600; display:flex; gap:12px; align-items:center }
+.switchline select { font-weight:500; min-height:42px; color:var(--accent) }
+#intro { flex:1 1 280px }
+#accounts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; scroll-margin-top:14px }
+#accounts button { padding:16px 18px; display:block; text-align:left; border-radius:12px }
+#accounts button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--accent) 5%,var(--surface)); border-color:var(--accent);
+  box-shadow:inset 3px 0 var(--accent)
+}
+#accounts strong { font:700 19px/1.5 var(--serif) }
+#accounts [aria-pressed=true] strong, .link, #pairName, #passing { color:var(--accent) }
+#accounts .flex { gap:3px 8px }
+.focus { display:flex; gap:10px; align-items:baseline; margin:4px 0 }
+.focus b { font-size:27px; line-height:1.5; letter-spacing:-.02em }
+#accounts small b { color:var(--body); font-weight:600 }
+.systemline { margin:2px 1px -12px; font-size:13px; color:var(--gold) }
+#metric { padding:3px; gap:2px; background:var(--pale); border:1px solid var(--line); border-radius:9px }
+#metric button { font-size:14px; min-height:36px; padding:5px 12px; background:none; border:1px solid transparent; color:var(--minor) }
+#metric button[aria-pressed=true] { background:var(--surface); border-color:var(--line); color:var(--accent); font-weight:650 }
+#heat, .legend, .weekNav, #weekData, #paired, #sensitivity, #evidence { padding-inline:var(--pad) }
+.year { display:grid; grid-template-columns:42px minmax(0,1fr); align-items:center; color:var(--minor); font-size:13px; font-weight:600 }
+.year + .year { margin-top:5px }
+.cells { display:grid; grid-template-columns:repeat(53,minmax(0,1fr)); gap:4px }
+.cells button { padding:0; border-radius:3px; width:100%; min-height:0; height:21px; border:0; position:relative }
+.cells button:is(:hover,[aria-pressed=true]) { outline:2px solid var(--ink); outline-offset:1px; z-index:1 }
+.cells button:focus-visible { outline:3px solid var(--focus); outline-offset:1px; z-index:2 }
+.flat { background:var(--hair) }
+.gain1 { background:color-mix(in srgb,var(--red) 28%,var(--surface)) }
+.gain2 { background:color-mix(in srgb,var(--red) 60%,var(--surface)) }
+.gain3 { background:var(--red) }
+.loss1 { background:color-mix(in srgb,var(--green) 28%,var(--surface)) }
+.loss2 { background:color-mix(in srgb,var(--green) 60%,var(--surface)) }
+.loss3 { background:var(--green) }
+.legend { gap:6px; padding-block:14px; color:var(--minor); font-size:13px }
+#scale { gap:5px }
+#scale span { display:inline-flex; align-items:center; gap:5px }
+#scale i { width:13px; height:13px; border-radius:3px }
+.weekNav { padding-block:14px; border-top:1px solid var(--hair) }
+.weekNav button { min-width:44px; padding:5px 12px }
+.navControls button { font-size:22px; line-height:1 }
+.navControls select { min-height:44px; font-weight:600 }
+.shortcuts button { font-size:14px; color:var(--accent) }
+#weekData, #paired, #sensitivity { padding-bottom:20px }
+.weekSummary, .delta { display:flex; gap:6px 24px; flex-wrap:wrap; background:var(--pale); padding:10px 16px; border-radius:8px; font-size:14px }
+.weekSummary span, .delta span { white-space:nowrap }
+.rules { margin:14px 0; font-size:14px; line-height:1.8; color:var(--body) }
+.rules strong { color:var(--accent) }
+.rules small, .order small, .stress small { display:block }
+.rules p+p { margin-top:8px }
+.order { display:grid; grid-template-columns:1fr 1.35fr 2fr 1fr; border-top:1px solid var(--hair); padding:12px 0; gap:8px 14px; font-size:14px; line-height:1.8 }
+.order>div:last-child { text-align:right }
+.empty, .note, #sensitivity p, #evidence p { font-size:14px; color:var(--body); line-height:1.8; margin-top:8px }
+.breakdown, .stress, .profiles { display:grid; gap:12px }
+.breakdown { margin:16px 0; grid-template-columns:repeat(4,1fr) }
+.breakdown div+div { border-left:1px solid var(--line); padding-left:16px }
+.breakdown span { display:block; color:var(--body); font-size:14px }
+.breakdown small { margin-left:8px }
+.breakdown strong { font-size:17px; font-weight:500 }
+.note a { min-height:24px; margin-left:10px }
+.tablebox { overflow:auto }
+#compare table { width:100%; min-width:0; border-collapse:collapse; text-align:right; white-space:nowrap }
+#compare td, #compare tbody th { padding-block:2px }
+#compare th:last-child, #compare td:last-child { padding-right:var(--pad) }
+#compare button { border:0; background:transparent; padding:4px 0 }
+#compare button:hover { color:var(--accent); text-decoration:underline }
+#sensitivity { border-top:1px solid var(--hair); padding-top:20px }
+.stress { margin:14px 0; grid-template-columns:repeat(6,1fr) }
+.stress b { font-size:18px }
+details { padding:10px 14px; background:var(--pale); border-radius:8px }
+summary { font-weight:600; font-size:14px; cursor:pointer }
+summary span { color:var(--minor); font-size:13px; font-weight:400; margin-left:8px }
+#sensitivity details { margin-top:16px }
+.profiles { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; margin:12px 0 }
+.links { gap:0 22px; font-size:14px }
+.links strong { min-width:210px }
+#evidence { padding-bottom:12px }
+@media(max-width:940px){
+  #accounts button { padding:12px }
+  #accounts small { font-size:12px }
+  .cells { gap:3px }
+  .systemline { gap:2px; margin:8px 0 -8px }
+  .stress { grid-template-columns:repeat(3,1fr) }
+  .breakdown { grid-template-columns:repeat(2,1fr) }
+  .breakdown div:nth-child(3) { border:0; padding:0 }
+  .order { grid-template-columns:1fr 1fr }
+  .order>div:last-child { text-align:left }
+  .order>div:nth-child(3) { grid-column:1/-1; grid-row:2 }
+}
+@media(max-width:720px){
+  .heading { padding:18px 0 10px; gap:2px }
+  .switchline { gap:8px }
+  .switchline label, .tools { width:100%; justify-content:space-between }
+  .tools { gap:8px; border-bottom:1px solid var(--line) }
+  #accounts { gap:7px; grid-template-columns:1fr }
+  #accounts button { display:grid; grid-template-columns:32% 30% 38%; align-items:center; padding:9px 10px; gap:0 }
+  #accounts .flex, #accounts .focus { display:block; margin:0 }
+  #accounts .flex:last-child { text-align:right }
+  #accounts strong { font-size:16px }
+  #accounts small { display:block; white-space:nowrap }
+  .focus b { font-size:17px }
+  .systemline { margin:8px 2px -14px }
+  .systemline a { min-height:38px }
+  .sectionhead.flex { gap:6px }
+  h2 { font-size:19px }
+  .cells { grid-template-columns:repeat(18,minmax(0,1fr)); gap:4px }
+  .year { align-items:start; grid-template-columns:37px minmax(0,1fr); font-size:12px }
+  .year+.year { margin-top:10px }
+  .cells button { height:18px }
+  .navControls, .shortcuts { width:100%; flex-wrap:nowrap; gap:6px }
+  .shortcuts button, .navControls select { flex:1 }
+  .weekNav { gap:8px }
+  .weekSummary, .delta { padding:10px; gap:4px 13px; font-size:13px }
+  .breakdown { gap:14px 8px }
+  .breakdown div+div { padding-left:8px }
+  .breakdown div:nth-child(3) { padding-left:0 }
+  .breakdown small { display:block; margin:0 }
+  .breakdown strong, .stress b { font-size:15px }
+  .profiles { grid-template-columns:1fr }
+  .links { gap:0 12px }
+  .links strong { width:100%; margin-top:8px }
+  .links a { font-size:13px }
+  #compare :is(td,th,button) { font-size:12px; padding-inline:4px }
+  #compare tr th:first-child { padding-left:6px }
+  #compare tr :last-child { padding-right:6px }
+  .order { gap:5px; font-size:13px }
+  .order small { font-size:12px }
+}
+@media(max-width:375px){
+  #accounts button { padding-inline:7px; grid-template-columns:30% 27% 43% }
+  #accounts strong, .focus b { font-size:14px }
+  #accounts small { font-size:11px }
+  .stress { grid-template-columns:repeat(2,1fr) }
+}
+.signalDays { margin-top:12px }
+.signalDays>div, #logic dl div { display:grid; grid-template-columns:minmax(150px,20%) 1fr; gap:12px; padding-block:10px; margin-top:6px; border-top:1px solid var(--line); font-size:14px }
+.signalDays p, #logic dd { line-height:1.75; color:var(--body); margin:0 }
+.signalDays strong, #logic dt { color:var(--accent); font-weight:600 }
+#logic { margin:0 var(--pad) 16px; scroll-margin-top:16px }
+#logic dl { margin:0 }
+@media (max-width:940px) {
+  .order { grid-template-columns:1fr 1.15fr 1fr }
+  .order>div:nth-child(3) { grid-column:1/-1; grid-row:2 }
+  .order>div:last-child { text-align:right }
+}
+@media (max-width:720px) {
+  .signalDays>div, #logic dl div { display:block }
+  .order { grid-template-columns:1fr 1fr }
+  .order>div:nth-child(3) { grid-column:auto; grid-row:auto }
+  .order>div:nth-child(even) { text-align:right }
+  .order>div:nth-child(3) small { min-width:150px }
+}

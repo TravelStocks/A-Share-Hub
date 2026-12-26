@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>入场时机检验 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="./events.css">
+  <script src="./events.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a href="../../" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="11" width="5" height="4" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../">← 三人逐日回放</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex"><div><h1>入场时机检验</h1>
+    <p class="muted">2024.01.02 — 2026.12.25　沪深 A 股 · 723 个交易日 · 历史模拟</p></div>
+    <div class="tools"><a href="#pairs">盈亏拆解</a><a href="#matrix">八组对照</a><a href="#files">下载记录</a></div>
+  </div>
+  <div class="panel loading" role="status" id="notice">正在对齐三个账户的周序列…</div>
+  <div id="content" hidden>
+    <div class="flex switchline">
+      <label>入场方案 <select id="method" aria-label="选择入场方案">
+        <option value="fixed">固定 09:35</option><option value="extend">原规则延长观察</option>
+        <option value="flex">时段内首次触发</option><option value="confirm">相邻时点确认</option>
+        <option value="adaptive">每季自由选时</option><option value="delay">压力达标再入场</option>
+        <option value="steady">分段检验早盘</option><option value="guard">早盘限制仓位</option>
+      </select></label>
+      <span class="muted" id="intro"></span>
+    </div>
+    <div id="accounts" role="group" aria-label="选择交易系统"></div>
+    <div class="flex systemline"><p id="target"></p><a id="source" class="link" href="#logic">查看七项规则 →</a></div>
+    <section class="panel" id="weeks">
+      <div class="sectionhead flex"><div><h2 id="heatTitle"></h2><p class="muted">选中一周，查看当季规则和模拟成交。时间为五分钟区间起点。</p></div>
+        <div id="metric" role="group" aria-label="周图指标"><button data-show="ret" aria-pressed="true">周收益</button><button data-show="dd" aria-pressed="false">周内回撤</button></div>
+      </div>
+      <div id="heat"></div>
+      <div class="flex legend"><div id="scale"></div><span id="hits"></span></div>
+      <div class="weekNav flex">
+        <div class="navControls"><button id="prev" aria-label="前一周">‹</button><select id="week" aria-label="选择自然周"></select><button id="next" aria-label="后一周">›</button></div>
+        <div class="shortcuts"><button id="worst">最深回撤周</button><button id="latest">最近成交周</button></div>
+      </div>
+      <div id="weekData" aria-live="polite"></div>
+    </section>
+    <section class="panel" id="pairs">
+      <div class="sectionhead flex"><div><h2>延长观察，收益改变了多少？</h2><p class="muted">沿用固定早盘的季度规则，只增加观察时点。两户各从 10 万元起步。</p></div><span id="pairName"></span></div>
+      <div id="paired"></div>
+    </section>
+    <section class="panel" id="matrix"><div class="sectionhead flex"><div><h2>八组对照</h2><p class="muted">按 156 个自然周计算周均收益，含空仓周。点击方案名称切换回放。</p></div><span id="passing"></span></div>
+      <div id="compare" class="tablebox"></div><div id="sensitivity"></div>
+    </section>
+    <section class="panel" id="files">
+      <div class="sectionhead flex"><h2>信号与复核</h2><a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/events/method.md" target="_blank" rel="noopener">回测方法与源码 ↗</a></div>
+      <details id="logic"></details>
+      <div id="evidence"></div>
+      <div class="footnote">每季度只用此前至多 240 个交易日选参。首次符合条件才尝试开仓，按下一根五分钟成交均价估算，买卖各限该时段股数的 1%。人物名称用于区分研究思路。规则由项目量化，所有仓位和成交均为模拟，无法据此推断本人交易。无完整委托簿，历史行情存在缺档，重复使用历史数据会高估策略的可靠性。</div>
+    </section>
+    <footer class="flex"><span>仅供历史研究</span><a href="../?case=vwap">对比均价重训结果 →</a></footer>
+  </div>
+</main>
+</body>
+</html>
