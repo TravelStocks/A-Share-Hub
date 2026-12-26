@@ -14,6 +14,21 @@ test('all four routes retain valid dates, encoded themes and leading zeros',()=>
   assert.equal(bridge.parse('#masters/2026-12-25/laiqu'),null);
   assert.equal(bridge.parse('#apps'),null);
 });
+test('playback time survives toolbar navigation and only the monitor consumes it',()=>{
+  for(const at of ['0930','1032','1130','1300','1459','1500']){
+    const playback={...ctx,at};
+    for(const key of ['monitor','radar','resonance','etf']){
+      const hash=bridge.route(key,playback);
+      const restored=bridge.parse(hash);
+      assert.deepEqual(restored,playback);
+      assert.equal(bridge.target(site,key,restored).searchParams.get('at'),key==='monitor'?at:null);
+    }
+  }
+  for(const at of ['0929','1131','1200','1260','1501','10:32','<1032>','10320'])
+    assert.deepEqual(bridge.clean({...ctx,at}),ctx);
+  assert.equal(bridge.parse('#monitor/2026-02-29?at=1032').at,undefined);
+  assert.equal(bridge.route('monitor',{at:'1032'}),'#monitor');
+});
 test('only route date and valid selections are forwarded',()=>{
   assert.deepEqual(bridge.parse('#monitor/2026-02-29?day=2026-12-25&theme=%3Ctag%3E&stock=x&pool=bad&fund=0000'),bridge.clean());
   assert.equal(bridge.route('monitor',{day:'2024-02-29',pool:'up'}),'#monitor/2024-02-29?pool=up');

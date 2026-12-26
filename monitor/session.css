@@ -1,0 +1,107 @@
+#sessions,#sessions button,#transport,.controls,.controls button,.speeds,#marks,.phaseBox,.phaseBox>div:first-child,.curveTitle,.rankMeter{display:flex;align-items:center}
+#sessions{gap:10px}
+#sessions button{gap:7px;padding:0 11px;height:33px;font-weight:550;font-size:13px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+#sessions svg,.controls svg{height:16px;width:16px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#sessions svg,#replayToggle{color:var(--blue)}
+#sessions button:hover{background:var(--active)}
+#phaseScore{font-size:12px;color:var(--tone)}.cycleArrow{font-size:17px;color:var(--muted)}
+[data-replay] #replayToggle{background:var(--active)}
+#transport{flex:none;padding:7px var(--pad);gap:clamp(10px,1.4vw,24px);border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.controls{gap:5px}
+.controls button{height:30px;width:28px;justify-content:center;border-radius:50%;color:var(--tone)}
+.controls button:hover{background:var(--pill)}
+.controls #run{background:var(--blue);width:32px;height:32px;color:var(--paper)}
+#run svg{fill:currentColor;stroke:none;width:19px;height:19px}
+#jumpTime{min-width:88px;background:var(--pill);height:32px;padding:0 6px;border-radius:6px;color:var(--ink);font-size:15px;font-weight:650}
+.trackTime{flex:1;position:relative;min-width:100px;padding-top:2px}
+#seek{width:100%;display:block;cursor:pointer;margin:0;height:16px;appearance:none;background:transparent;border:0}
+#seek::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--blue) var(--done),var(--line) var(--done));border-radius:6px}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--blue);border:2px solid var(--paper);height:15px;width:15px;box-shadow:0 0 0 1px var(--blue);border-radius:50%;margin-top:-5px}
+#seek::-moz-range-thumb{background:var(--blue);border:2px solid var(--paper)}
+#seek::-moz-range-track{height:5px;background:linear-gradient(to right,var(--blue) var(--done),var(--line) var(--done))}
+#marks{font-size:11px;justify-content:space-between;color:var(--muted);margin-top:1px}
+#marks button:hover,#marks .currentMark{color:var(--blue);font-weight:bold}
+.speeds{background:var(--pill);padding:3px;border-radius:7px}
+.speeds button{padding:4px 10px;border-radius:5px;font-size:13px;color:var(--tone)}
+.speeds button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #10172517;color:var(--blue);font-weight:650}
+#coverageBtn{font-size:12px;text-align:right;color:var(--tone)}
+#coverageBtn small{display:block;font-size:11px;color:var(--blue)}
+#sessionDetail{width:min(730px,96vw);max-height:92dvh;overscroll-behavior:contain;box-shadow:0 16px 72px #06141e38}
+#sessionDetail .dialogHead{position:sticky;top:0;z-index:1;background:var(--paper);gap:15px;padding:12px 16px 12px 20px}
+#sessionStamp{font-size:12px;color:var(--muted);margin-left:auto}
+#sessionPanel{padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;font-size:13px}
+#sessionPanel p,#sessionPanel details{color:var(--tone);line-height:1.7}
+#sessionPanel details{font-size:12px}
+#sessionPanel details p{margin-top:6px}#sessionPanel summary{color:var(--blue);cursor:pointer}
+.phaseBox,.cycleExtras,.coverageGrid{background:var(--pill);border-radius:9px}
+.phaseBox{padding:14px 17px;gap:24px}
+.phaseBox>div:first-child{gap:10px;white-space:nowrap}
+.phaseBox>div:first-child b{font-size:20px}
+.phaseBox strong{font-size:25px}
+.phaseBox strong small{font-size:13px;color:var(--muted);font-weight:500}
+.provisional{font-size:11px;padding:2px 5px;color:var(--gold);border:1px solid currentColor;border-radius:5px}
+#sessionPanel .fine,.phaseBox p,.curveTitle span,.cycleExtras small{font-size:12px;color:var(--muted)}
+.curveTitle{justify-content:space-between;gap:5px}
+.curveTitle b{font-size:14px}
+#cyclePlot{min-height:145px}
+#cyclePlot svg{width:100%;height:145px;display:block}
+#cyclePlot text{fill:var(--muted);font-size:11px}
+#cyclePlot.canSeek{cursor:crosshair}
+.cycleTable table{width:100%;text-align:right;border-spacing:0;white-space:nowrap}
+.cycleTable td,.cycleTable th{padding:7px 9px;border-bottom:1px solid var(--hair)}
+.cycleTable thead th{font-size:12px;background:var(--pill);font-weight:500;color:var(--tone)}
+.cycleTable th:first-child{text-align:left}
+.cycleTable th small{color:var(--muted);margin-left:6px;font-size:10px}
+.rankMeter{width:66px;height:5px;border-radius:3px;background:var(--pill);display:inline-flex;margin-right:10px;vertical-align:middle}
+.rankMeter i{height:100%;border-radius:3px;background:var(--blue)}
+.cycleExtras,.coverageGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:11px 0;row-gap:15px}
+.cycleExtras>div,.coverageGrid>div{display:grid;align-content:baseline;gap:2px;border-left:1px solid var(--line);padding:0 13px;color:var(--tone)}
+.cycleExtras>div:first-child,.coverageGrid>div:nth-child(4n+1){border-left:none}
+.cycleExtras b,.coverageGrid b{font-size:16px;color:var(--ink)}
+@media(min-width:1081px){
+ [data-replay] main{min-height:730px}
+ [data-replay] #transport{padding-block:5px}
+ [data-replay] header{height:49px}
+ [data-replay] main{--gap:8px}
+ [data-replay] #stats{padding-block:8px}
+ [data-replay] .lens{padding-block:7px}
+ [data-replay] footer{min-height:31px}
+}
+@media(max-width:1140px){
+ #sessions{gap:5px}#sessions button{padding:0 8px;gap:5px}
+ #sessions svg,.cycleArrow{display:none}
+}
+@media(max-width:990px){
+ header{height:auto;flex-wrap:wrap;padding-block:9px;row-gap:8px}
+ #sessions{order:3;flex-basis:100%}#sessions button{justify-content:center}
+ #sessions svg{display:block}#sessions #cycleBtn{flex:1}
+ #transport{flex-wrap:wrap;gap:7px}
+ .trackTime{order:3;flex-basis:100%}
+ .speeds{margin-left:auto}
+}
+@media(max-width:710px){
+ #transport{order:-2;position:sticky;top:0;z-index:6;padding:7px 9px;gap:5px;box-shadow:0 2px 9px #0c172109}
+ #sessions button{height:30px;font-size:12px}
+ #phaseScore{font-size:11px}
+ .controls{gap:1px}
+ #jumpTime{font-size:13px;min-width:72px;width:91px;height:30px;padding:0 2px}
+ .speeds button{padding:3px 7px;font-size:12px}
+ #coverageBtn{font-size:11px}#coverageBtn span{display:none}
+ #sessionPanel{padding:11px;gap:10px;font-size:12px}
+ #sessionDetail .dialogHead{padding:8px 10px;gap:7px}
+ #sessionDetail h2{font-size:14px}#sessionStamp{font-size:11px}
+ .phaseBox{padding:10px 12px;flex-wrap:wrap;gap:6px}
+ .phaseBox>div:first-child b{font-size:17px}.phaseBox strong{font-size:21px}
+ .cycleExtras,.coverageGrid{grid-template-columns:1fr 1fr}
+ .cycleExtras>div:nth-child(odd),.coverageGrid>div:nth-child(odd){border:0}
+ .cycleTable td,.cycleTable th{padding:7px 2px;font-size:11px}
+ .cycleTable thead th{font-size:11px}
+ .rankMeter,.cycleTable th small{display:none}
+ #sessionPanel .fine{font-size:11px}
+}
+@media(max-width:405px){
+ #sessions svg{display:none}
+ .speeds button{padding-inline:5px}
+ .controls button{width:23px}#jumpTime{width:80px}
+ #marks{font-size:10.5px}
+}

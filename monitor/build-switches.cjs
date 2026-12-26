@@ -21,8 +21,10 @@ async function collect() {
  const old=fs.existsSync(file)?saved(file):null;
  const {data}=await get(day+'.json.gz');
  if(data.day!==day||data.stamp!=='1500'||!data.sectors?.length)throw Error('No verified close');
+ const frames=require('./build-frames.cjs'),sparse=frames.prepare(data);
  await HubCurves.fill(data);
  await require('./pulse-archive.cjs').writeClose(data,dir);
+ frames.commit(data,sparse,dir,dates);
  const rows={};
  for(const s of data.sectors){
    if (!/^\d+$/.test(s.id) || !Number.isFinite(s.net)) continue;

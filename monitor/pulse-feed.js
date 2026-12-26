@@ -74,5 +74,12 @@
    }
    return {ranks,events};
  }
- window.PulseFeed={history,curves,capture,loadTape,series};
+ function framesFor(day){
+   const rows={};
+   if(day===date)for(const t of new Set([...Object.keys(cloud),...Object.keys(frames)])){
+     rows[t]={...cloud[t],...frames[t]};
+   }
+   return {day,frames:rows};
+ }
+ window.PulseFeed={history,curves,capture,loadTape,series,framesFor};
 })();

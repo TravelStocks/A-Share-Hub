@@ -11,6 +11,7 @@
     const theme=typeof input.theme==='string'?input.theme.trim():'';
     return {
       day:dayOf(input.day),
+      ...(dayOf(input.day)&&typeof input.at==='string'&&/^(09[3-5]\d|10[0-5]\d|11[0-2]\d|1130|1[34][0-5]\d|1500)$/.test(input.at)?{at:input.at}:{}),
       theme:theme.length<=48 && !/[\x00-\x1f\x7f<>]/.test(theme)?theme:'',
       stock:symbol(input.stock), fund:symbol(input.fund),
       pool:['up','down','broken','back'].includes(input.pool)?input.pool:''
@@ -55,7 +56,7 @@
     return function show(key,c,message=''){
       for(const el of refs)el.href=route(el.dataset.view,c||{});
       const labels=!c||key==='monitor'?[]:
-        [c.day||'最新行情',...(key==='etf'?[c.fund]:[c.theme,c.stock]),message];
+        [c.day||'最新行情',...(key==='etf'?[c.fund]:[c.theme,c.stock]),c.at?'原站按日展示，回看板恢复 '+c.at.slice(0,2)+':'+c.at.slice(2):'',message];
       const text=labels.filter(Boolean).join(' · ');
       if(text!==note.textContent)note.textContent=text;
       note.title=text;
@@ -141,7 +142,7 @@
     const cancel=()=>{settled=true;clearTimeout(timer)};
     const syncDate=()=>{
       const day=dayOf(new URL(win.location.href).searchParams.get('date'));
-      if(day!==context.day)report({day,stock:'',pool:'',fund:''});
+      if(day!==context.day)report({day,at:'',stock:'',pool:'',fund:''});
     };
     function clicked(e){
       if(!e.isTrusted)return;
@@ -151,7 +152,7 @@
       const d=el.dataset;
       if(key==='etf'){
         const code=symbol(d.fund)||fundCode(el.closest('tr[data-row]'));
-        if(d.mode&&dayOf(d.mode))report({day:d.mode,fund:''});
+        if(d.mode&&dayOf(d.mode))report({day:d.mode,at:'',fund:''});
         else if(el.id==='mode'&&el.textContent==='返回实时')report({day:'',fund:''});
         else if(code){
           const shownDay=dayOf($('#stamp')?.textContent.slice(0,10));

@@ -137,5 +137,40 @@ window.HubETF = (() => {
       pending.set(day, query(day, live).finally(() => pending.delete(day)));
     return pending.get(day);
   }
-  return {load};
+  // Reuse the validated quotes already loaded by the closing job. Export only
+  // per-minute inputs and the historical baselines available on that date.
+  function archive(day) {
+    const rows={};
+    for(const f of sample){
+      const days=cache.get(f.code)?.days,s=days?.get(day);
+      if(!s||s.prices.length!==ticks.length||!(s.prec>0))continue;
+      const history=[...days.keys()].filter(d=>d<day).sort().slice(-4).map(d=>days.get(d));
+      const full=history.length===4&&history.every(h=>h.prices.length===ticks.length);
+      rows[f.code]={prec:s.prec,prices:s.prices,cents:s.cents,volume:s.volume,
+        base5:full?ticks.map((_,i)=>i<5?null:median4(history.map(h=>diff(h.cents,i,5)))/100):null,
+        alerts:full?row({f,prices:s,history},ticks.length-1).alerts:null};
+    }
+    return rows;
+  }
+  function at(day,all,stamp){
+    const i=ticks.indexOf(stamp==='1300'?'11:30':stamp.slice(0,2)+':'+stamp.slice(2));
+    const rows=[];
+    for(const f of sample){
+      const s=all?.[f.code];
+      if(i<0||!s||!Number.isFinite(s.prices?.[i])||!Number.isFinite(s.cents?.[i]))continue;
+      const r=row({f,prices:s,history:null},i);
+      if(s.base5&&s.alerts){
+        r.base5=s.base5[i];
+        r.ratio5=r.base5>0?r.amount5/r.base5:null;
+        r.alerts=s.alerts.filter(e=>e.time<=ticks[i]);
+        r.events=r.alerts.length;
+        r.lastEvent=r.alerts.at(-1)?.time||null;
+        r.eventAmount=r.alerts.reduce((sum,e)=>sum+e.amount,0);
+      }
+      rows.push(r);
+    }
+    return {day,stamp:ticks[i],period:i>=5?ticks[i-5]+'–'+ticks[i]:'',source:'腾讯财经 · 存档分时',
+      rows,total:sample.length,reason:'该日未保存宽基 ETF 分时'};
+  }
+  return {load,archive,at};
 })();

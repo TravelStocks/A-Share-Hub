@@ -9,28 +9,40 @@
 <link rel="stylesheet" href="board.css?v=2">
 <link rel="stylesheet" href="effects.css?v=1">
 <link rel="stylesheet" href="pulse.css?v=1">
+<link rel="stylesheet" href="session.css?v=1">
 <script>try{if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/plates.js?v=9dbc501363fc"></script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/east.js?v=2411b7cda343"></script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/tencent.js?v=7ff1be5db547"></script>
 <script defer src="data.js?v=1"></script>
 <script defer src="hub-curves.js?v=1"></script>
-<script defer src="hub-etf.js?v=2"></script>
+<script defer src="hub-etf.js?v=3"></script>
 <script defer src="effect-model.js?v=1"></script>
 <script defer src="effect-feed.js?v=1"></script>
-<script defer src="effects.js?v=2"></script>
+<script defer src="effects.js?v=3"></script>
 <script defer src="ladder.js?v=1"></script>
-<script defer src="reseal.js?v=1"></script>
-<script defer src="pulse-model.js?v=1"></script>
-<script defer src="pulse-feed.js?v=1"></script>
-<script defer src="pulse.js?v=1"></script>
-<script defer src="board.js?v=4"></script>
+<script defer src="reseal.js?v=2"></script>
+<script defer src="pulse-model.js?v=2"></script>
+<script defer src="pulse-feed.js?v=2"></script>
+<script defer src="pulse.js?v=2"></script>
+<script defer src="cycle.js?v=1"></script>
+<script defer src="replay-stocks.js?v=1"></script>
+<script defer src="replay.js?v=1"></script>
+<script defer src="session.js?v=1"></script>
+<script defer src="board.js?v=5"></script>
 </head>
 <body>
 <main>
 <header>
   <div class="identity"><a href="../" target="_top" title="返回工作台" id="hub"><img src="../mark.svg" width="27" height="27" alt="工作台"></a>
   <h1>盘中监测</h1><span class="state" id="state">同步中</span><time id="stamp"></time></div>
+  <div id="sessions" hidden>
+    <button id="cycleBtn" type="button" aria-haspopup="dialog" title="查看市场情绪周期、指标分位及历史样本">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-10 5 18 3-10 2 2h2"/></svg>
+      <span>情绪周期</span><b id="phase">核对中</b><small id="phaseScore"></small><span class="cycleArrow">›</span>
+    </button>
+    <button type="button" id="replayToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a9 9 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg><span>历史回放</span></button>
+  </div>
   <div class="tools">
     <label class="date"><i data-i="calendar"></i><select id="dates" aria-label="实时行情或历史交易日"><option value="">最新行情</option></select><i data-i="chevron"></i></label>
     <button class="tool" id="refresh" title="刷新行情" aria-label="刷新行情"><i data-i="refresh"></i><span>刷新</span></button>
@@ -44,6 +56,20 @@
 </nav>
 <div id="notice" role="status" hidden></div>
 <div id="waiting"><span></span>正在读取盘面…</div>
+<section id="transport" aria-label="历史盘面回放" hidden>
+ <div class="controls">
+  <button id="stepBack" title="上一分钟" aria-label="上一分钟"><svg viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7z"/></svg></button>
+  <button id="run" title="播放" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg></button>
+  <button id="stepNext" title="下一分钟" aria-label="下一分钟"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7z"/></svg></button>
+  <label><input type="time" id="jumpTime" step="60" min="09:30" max="15:00" aria-label="跳转到回放时刻"></label>
+ </div>
+ <div class="trackTime">
+  <input id="seek" type="range" aria-label="回放进度" min="0" max="241" step="1" value="0">
+  <div id="marks"><button data-minute="0930">09:30</button><button data-minute="1030">10:30</button><span><button data-minute="1130">11:30</button> / <button data-minute="1300">13:00</button></span><button data-minute="1400">14:00</button><button data-minute="1500">15:00</button></div>
+ </div>
+ <div class="speeds" aria-label="播放速度"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="5" aria-pressed="false">5×</button><button data-rate="10" aria-pressed="false">10×</button></div>
+ <button id="coverageBtn" aria-haspopup="dialog" title="查看回放数据覆盖和重建口径"><span></span><small>数据说明 ›</small></button>
+</section>
 <section id="stats" hidden aria-label="市场概览"></section>
 <section id="impact" aria-label="盘中监测指标与异动" hidden></section>
 <div class="grid" id="panels" hidden>
@@ -91,5 +117,9 @@
  <div class="impactBar"><div id="pulseTabs"></div><span id="pulseTime"></span>
  <button type="button" aria-label="关闭监测明细" id="pulseClose" class="tool"><i data-i="x"></i></button></div>
  <div id="pulseBody"></div>
+</dialog>
+<dialog id="sessionDetail" aria-labelledby="sessionTitle">
+  <div class="dialogHead"><h2 id="sessionTitle">市场情绪周期</h2><span id="sessionStamp"></span><button id="sessionClose" aria-label="关闭情绪与回放说明" class="tool"><i data-i="x"></i></button></div>
+  <div id="sessionPanel"></div>
 </dialog>
 </body></html>

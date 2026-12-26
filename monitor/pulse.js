@@ -57,7 +57,7 @@
    cell('events','<b>'+(list[0]?.time.slice(0,5)||'—')+'</b>',list[0]?esc(list[0].title)+' · '+list[0].label:'暂无异动');
  }
  function trend(){
-   const days=Ladder.trend(history,ladder);
+   const days=Ladder.trend(d.replay?Object.fromEntries(Object.entries(history).filter(([date])=>date<d.day)):history,ladder);
    const lbl=selectedLevel?selectedLevel+' 进 '+(+selectedLevel+1):'全部梯队';
    return title('晋级率走势',lbl+' · 最近 '+days.length+' / 10 个交易日')+
     '<div class="pTrend">'+days.map(day=>{
@@ -290,7 +290,7 @@
  }
  function updateSample(snap,g,data){
    if(snap!==d)return;
-   sample=g;bundle=data;actions.sample(g?.up?.rows||[]);ladder=Ladder.analyze(g,d,data);compact();
+   sample=g;bundle=data;ladder=Ladder.analyze(g,d,data);actions.sample(g?.up?.rows||[],g,ladder);compact();
    if(view==='ladder')paint(true);
  }
  function etf(snap,value){if(snap===d&&value.day===d.day){funds=value;redraw('events')}}
@@ -298,5 +298,13 @@
    if(modal.open)modal.close();
    clearTimeout(timer);d=sample=bundle=funds=null;list=[];flowLog=[];
  }
- window.PulseUI={refresh,refreshLines,calcFlows,updateSample,etf,clear};
+ function at(frame,group,api){
+   d=frame.snap;lines=frame.lines;actions=api;sample=group;bundle=frame.bundle;funds=frame.etf;
+   ladder=Ladder.analyze(group,d,bundle);
+   quality=Reseal.analyze(d,lines);tape=PulseFeed.series(d);
+   flow=flows(d.sectors,d.stamp);flowLog=flowEvents(d.sectors,d.stamp);redraw();
+   if(!history[d.day])PulseFeed.history().then(value=>{if(value)history=value}).catch(()=>{});
+   return ladder;
+ }
+ window.PulseUI={refresh,refreshLines,calcFlows,updateSample,etf,clear,at};
 })();

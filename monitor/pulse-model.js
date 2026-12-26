@@ -52,7 +52,7 @@
  function events(d,quality,funds,flowLog,observations=[]){
    const map=new Map(), allStocks=d.stocks.filter(s=>!s.st);
    const stocks=new Map(allStocks.filter(s=>s.kind!=='down').map(s=>[s.code,s]));
-   const at=idx(d.stamp);
+   const at=idx(d.stamp),rebuilding=d.replay&&d.stamp!=='1500';
    function add(ev,identity){
      const time=iso(ev.time);
      if(!/^\d\d:[0-5]\d:[0-5]\d$/.test(time)||time<'09:15:00'||time>'15:00:59'||
@@ -70,14 +70,14 @@
    for(const v of quality.events)tag(stocks.get(v.code),v.type,v.time,'分钟价');
    for(const e of observations)tag(stocks.get(e.code),e.type,e.time,'封单快照');
    for(const e of d.events||[]){
-     if(['炸板','回封'].includes(e.type)&&stocks.has(e.code))tag(stocks.get(e.code),e.type,e.time,'盘口');
+     if(['炸板','回封'].includes(e.type)&&stocks.has(e.code))tag(stocks.get(e.code),e.type,e.time,rebuilding?'分钟重建':'盘口');
      else if(e.type==='翘板'&&e.name&&!/^\*?ST/.test(e.name)&&e.group)
-       add({time:e.time,category:'pool',title:e.name,label:e.type,text:e.group,tone:'up',target:'theme',value:e.group,source:'盘口'});
+       add({time:e.time,category:'pool',title:e.name,label:e.type,text:e.group,tone:'up',target:'theme',value:e.group,source:rebuilding?'分钟重建':'盘口'});
    }
    for(const s of allStocks){
-     if(s.kind==='down'){tag(s,'跌停',s.last,'板池');continue}
+     if(s.kind==='down'){tag(s,'跌停',s.last,rebuilding?'分钟重建':'板池');continue}
      tag(s,'首封',s.first,'板池');
-     if(s.kind==='up'&&s.count>0)tag(s,'回封',s.last,'板池');
+     if(s.kind==='up'&&s.count>0)tag(s,'回封',s.last,rebuilding?'分钟重建':'板池');
      const minute=idx(s.first?.slice(0,5).replace(':',''));
      if(!s.group||s.group==='未分类'||minute<0)continue;
      const k=key(s.group);

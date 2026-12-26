@@ -186,5 +186,10 @@
    window.PulseUI?.updateSample(d,sample,bundle);
    draw(true);await flow;
  }
- window.HubEffects={update,reset,flows};
+ function at(snap,data,group,jump){
+   seq++;current=snap;linkSector=jump;bar.hidden=false;
+   bundle=data;sample=group;problem=data?'':'该时刻缺少上一交易日样本';
+   rotationData();draw(true);
+ }
+ window.HubEffects={update,reset,flows,at};
 })();

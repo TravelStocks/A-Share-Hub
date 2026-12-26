@@ -25,6 +25,12 @@ jobs:
         run: python3 -Bu monitor/build_effects.py
       - name: Refresh ladder history
         run: node monitor/build-ladder.cjs
+      - name: Save prior-pool minute charts
+        if: ${{ !cancelled() && hashFiles('monitor/build-replay.py') != '' }}
+        run: python3 -Bu monitor/build-replay.py
+      - name: Refresh market cycle history
+        if: ${{ !cancelled() && hashFiles('monitor/build-cycle.cjs') != '' }}
+        run: node monitor/build-cycle.cjs
       - name: Collect closing flow windows
         if: ${{ !cancelled() && hashFiles('monitor/build-switches.cjs') != '' }}
         run: node monitor/build-switches.cjs
@@ -32,7 +38,7 @@ jobs:
         id: save
         if: ${{ !cancelled() && hashFiles('monitor/impact-data/index.json') != '' }}
         run: |
-          git add -- monitor/impact-data/*.json
+          git add -- 'monitor/impact-data/*.json' 'monitor/impact-data/*.json.gz'
           if git diff --cached --quiet; then
             echo 'No new close data'
             exit 0

@@ -27,7 +27,8 @@
       if(!Array.isArray(point))continue;
       const [time,price]=point;
       if(!session.has(time)||time>end||time<(s.first||'').slice(0,5))continue;
-      const atLimit=positive(price)&&cents(price)<=ceiling?cents(price)===ceiling:null;
+      const firstNow=d.replay&&d.stamp!=='1500'&&time===(s.first||'').slice(0,5);
+      const atLimit=positive(price)&&cents(price)<=ceiling?firstNow||cents(price)===ceiling:null;
       // Conflicting duplicates are a gap, not a pair of events.
       states.set(time,states.has(time)&&states.get(time)!==atLimit?null:atLimit);
     }
