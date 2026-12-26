@@ -6,9 +6,12 @@
   <meta name="theme-color" content="#f8f7f3">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'none'">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <title>高手策略回测 · TravelStocks</title>
   <link rel="stylesheet" href="./style.css">
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./rolling/quarters.css">
+  <script defer src="./rolling/quarters.js"></script>
+  <script defer src="./app.js?v=rolling1"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,6 +32,7 @@
   <div class="heading flex">
     <div><h1>高手策略回测</h1><p id="coverage" class="muted">正在读取历史数据</p></div>
     <nav aria-label="页面导航">
+      <a href="#rolling">逐季模拟</a>
       <a href="#rules">策略拆解</a>
       <a href="#ledger">交易明细</a>
       <a href="#files" class="action"><svg><use href="#download"/></svg>下载数据</a>
@@ -68,9 +72,10 @@
         <span id="zone">阴影表示 2026 年样本外区间</span>
       </div>
     </article>
+    <section id="rolling" class="panel" hidden></section>
     <section class="panel" aria-labelledby="statsTitle">
       <div class="sectionhead flex">
-        <h2 id="statsTitle">分期与压力测试</h2>
+        <h2 id="statsTitle">固定参数版 · 分期与压力测试</h2>
         <span id="tested" class="muted"></span>
       </div>
       <div class="scroll" tabindex="0" role="region" aria-label="分期指标对照，可横向滚动">

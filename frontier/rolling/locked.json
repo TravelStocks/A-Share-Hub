@@ -1,0 +1,19 @@
+{
+  "bibabu-learn-choices.json": "ee332f41df8fa49c4900376721a3d239f7b9087ea6928f6ad45513bd46e0cb96",
+  "bibabu-rule-choices.json": "10bfde959f2313a1014099d47deb0a65eb88b2e634e48524fb5ab4c08cafef9d",
+  "laiqu-learn-choices.json": "1c599618f5a35b7a806baa09916f1b5c0a1b6895888ef644ac587b0f95a3bbc9",
+  "laiqu-rule-choices.json": "65bd418f9b29d77e6f1dd671544aac1e8202bd1c36fb78018cb1707ff71e2841",
+  "moon-learn-choices.json": "116743ff8e72c33d4fa5e4cbf87c07979875b10aa6af63746a8ca087081daca7",
+  "moon-rule-choices.json": "014536ebea50a5954973afe5a4593a08b90d866cb8b206995a2a5ae007920f24",
+  "bibabu-learn-matrix.npy": "fb80efc2d2acbfc7e814ad463f5902216d16496250f0a53b52a17b9f0f8738d9",
+  "bibabu-rule-matrix.npy": "c4fca5a8bbdc00b3f38249f4425be5acb5eca281e18ee15855cbd011b799ad24",
+  "laiqu-learn-matrix.npy": "76f2fac8cad0ab6747dd8f4ed75c1e9e8b898330b7e1dfe4f3f38af6e46a7a2e",
+  "laiqu-rule-matrix.npy": "e9bbb0009558f56c55f6a692a166bc62a41d4ffcf526f962fd564e5a880b42b8",
+  "moon-learn-matrix.npy": "2b4c025b3ade35fd1aff8d2c1ecb8c17c0e55e1abd475b0d94672388c7b49ea6",
+  "moon-rule-matrix.npy": "7dc876353f697814acc2753cc0e30d378ffe7c4feac03bc2400aa4c6c77c7cda",
+  "pred.npy": "b222121e899946519cc0e0089250b3b1e1f148d182b5af0ff70f60dd97642e43",
+  "gathered.npy": "d5571558ebe663e77caffce29f7a47c854e6d36d3dceb059d5483d7dfb4e0076",
+  "sim.py": "55a3fff70d830b4b2e6e75b87dd94a3f2f39f10961f83014cadfcb4ef45406bb",
+  "walk.py": "e19ceba3fc98eaa03497dab9b3cd039492f0e259c2bbe0b67c9baa05fd9efb65",
+  "learn.py": "7c48f544ad0df9c793657de69a525694c05cfb670222b491d8d0905fff6f324f"
+}

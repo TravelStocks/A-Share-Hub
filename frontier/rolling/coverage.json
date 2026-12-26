@@ -1,0 +1,45 @@
+{
+  "2024": {
+    "sha256": "de154f3eb6e98aadfc39135c9caef6ec7181ffa2ce81146c02be5eabb0bc03d9",
+    "days": 242,
+    "match": [
+      242,
+      242,
+      242,
+      242
+    ],
+    "lotRatio": 1.0,
+    "amountRatio": 0.9999999445170026,
+    "filled": 226,
+    "rows": 58322
+  },
+  "2023": {
+    "sha256": "12c76c28a33067d0854ded9e1166b2dcb1b6cec84f585f4250338c81aba532fa",
+    "days": 232,
+    "match": [
+      232,
+      232,
+      232,
+      232
+    ],
+    "lotRatio": 0.9999996605520856,
+    "amountRatio": 0.9999999149795716,
+    "filled": 0,
+    "rows": 55912
+  },
+  "2022": {
+    "sha256": "b9946f8d7cf9b0fd703dbe928e71104843077fa35de599054a92647269d9620e",
+    "days": 242,
+    "match": [
+      241,
+      242,
+      242,
+      242
+    ],
+    "lotRatio": 1.0,
+    "amountRatio": 0.9999997670295224,
+    "filled": 242,
+    "rows": 58322
+  },
+  "source": "https://huggingface.co/datasets/yuanbosz/a-share-minute-bars/tree/64bd5cd55f5c30ab414f615f348226fec1afebce/tables/minute_bars/year%3D2024"
+}

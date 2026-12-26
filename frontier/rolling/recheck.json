@@ -1,0 +1,65 @@
+{
+  "moon": {
+    "previous": 11164,
+    "now": 11164,
+    "overlap": 11164,
+    "removed": 0,
+    "added": 0,
+    "full": {
+      "weekly": 0.0027488174188895855,
+      "dd": -0.010361368128285984,
+      "count": 137,
+      "changed": 0,
+      "maxDiff": 0.0
+    },
+    "test": {
+      "weekly": 0.00021390386135049206,
+      "dd": -0.00840118600180806,
+      "count": 34,
+      "changed": 0,
+      "maxDiff": 0.0
+    }
+  },
+  "bibabu": {
+    "previous": 5729,
+    "now": 5729,
+    "overlap": 5729,
+    "removed": 0,
+    "added": 0,
+    "full": {
+      "weekly": 0.00018355415378330832,
+      "dd": -0.0032695516320269155,
+      "count": 107,
+      "changed": 0,
+      "maxDiff": 0.0
+    },
+    "test": {
+      "weekly": -6.589962669946137e-06,
+      "dd": -0.0027022860090003716,
+      "count": 34,
+      "changed": 0,
+      "maxDiff": 0.0
+    }
+  },
+  "laiqu": {
+    "previous": 4705,
+    "now": 4705,
+    "overlap": 4705,
+    "removed": 0,
+    "added": 0,
+    "full": {
+      "weekly": 0.003062697088839293,
+      "dd": -0.010993776897862755,
+      "count": 106,
+      "changed": 0,
+      "maxDiff": 0.0
+    },
+    "test": {
+      "weekly": -0.00034069005388637653,
+      "dd": -0.010283323011352187,
+      "count": 27,
+      "changed": 0,
+      "maxDiff": 0.0
+    }
+  }
+}

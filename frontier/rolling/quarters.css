@@ -1,0 +1,92 @@
+#rolling { --qr-tone:color-mix(in srgb,var(--accent) 6%,var(--surface)) }
+#rolling .qr-limit { color:var(--gold); font-size:13px; font-weight:550 }
+#rolling .qr-table { overflow:auto; border-bottom:1px solid var(--hair) }
+#rolling .qr-narrow { display:none }
+#rolling .qr-current, #rolling .qr-current th { background:var(--qr-tone) }
+#rolling .qr-current th, #rolling th.qr-current { color:var(--accent); font-weight:650 }
+#rolling .qr-explorer { padding:20px var(--pad) }
+#rolling #qr-length { margin-left:6px; font-weight:400 }
+#rolling .qr-toggle { display:flex; gap:4px; background:var(--pale); padding:3px; border-radius:10px; border:1px solid var(--line) }
+#rolling .qr-toggle button { border-color:transparent; font-size:14px; background:none; color:var(--minor); padding:7px 14px }
+#rolling .qr-toggle button[aria-pressed=true] { color:var(--accent); border-color:var(--line); background:var(--surface); font-weight:650 }
+#rolling .qr-toggle button:hover { color:var(--accent) }
+#rolling #qr-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:5px; margin:16px 0 14px }
+#rolling #qr-grid button { flex-direction:column; padding:8px 0; gap:4px; font-size:13px; color:var(--body); line-height:1.3; border-color:transparent; background:var(--pale) }
+#rolling #qr-grid button:hover { border-color:var(--line) }
+#rolling #qr-grid b { font-size:13px; font-weight:620; letter-spacing:-.02em; overflow-wrap:anywhere; max-width:100% }
+#rolling #qr-grid button[aria-pressed=true] { background:var(--qr-tone); border-color:var(--accent); color:var(--accent) }
+#rolling #qr-grid [aria-pressed=true] span { font-weight:700 }
+#rolling #qr-grid svg { display:block; width:100%; height:40px; stroke:none; fill:currentColor }
+#rolling #qr-grid path { fill:none; stroke:var(--line); stroke-width:1 }
+#rolling #qr-detail { font-size:14px; line-height:1.7; color:var(--body); overflow-wrap:anywhere }
+#rolling .qr-proof, #rolling .qr-config { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:30px }
+#rolling .qr-proof { padding:14px 0; border-block:1px solid var(--hair); row-gap:12px }
+#rolling .qr-proof strong { margin-right:12px; color:var(--ink) }
+#rolling .qr-proof p { color:var(--minor); font-size:13px }
+#rolling .qr-proof p b { font-size:15px; font-weight:600 }
+#rolling .qr-proof p b:not(.up,.down) { color:var(--ink) }
+#rolling dl, #rolling dd { margin:0 }
+#rolling .qr-config { padding-top:14px; row-gap:10px }
+#rolling dl div { display:grid; grid-template-columns:5em 1fr; gap:8px; align-items:baseline }
+#rolling dt { color:var(--minor); font-size:13px }
+#rolling .qr-rules { border-block:1px solid var(--hair) }
+#rolling summary { display:flex; align-items:center; gap:12px; padding:13px var(--pad); cursor:pointer; list-style:none; min-height:48px; font-size:14px }
+#rolling summary:focus-visible { outline-offset:-3px }
+#rolling summary::-webkit-details-marker { display:none }
+#rolling summary:hover, #rolling details[open] summary { color:var(--accent); background:var(--pale) }
+#rolling summary span { font-size:13px; color:var(--minor) }
+#rolling summary svg { margin-left:auto; color:var(--accent); height:15px; width:15px }
+#rolling details[open] summary svg { transform:rotate(90deg) }
+#rolling .qr-rules dl { margin:4px var(--pad) 8px; font-size:14px; color:var(--body); line-height:1.8; overflow-wrap:anywhere }
+#rolling .qr-rules dl div { padding:9px 0; grid-template-columns:7em 1fr }
+#rolling .qr-rules dl div+div { border-top:1px solid var(--hair) }
+#rolling .qr-rules dt { font-weight:600; color:var(--accent) }
+#rolling .qr-note { font-size:13px; color:var(--minor); padding:14px var(--pad) 0; line-height:1.75; overflow-wrap:anywhere }
+#rolling .qr-files { display:flex; align-items:center; flex-wrap:wrap; gap:0 22px; padding:8px var(--pad) 12px }
+#rolling .qr-files a { font-size:13px; color:var(--accent); font-weight:550; text-align:center }
+#rolling .qr-files svg { width:15px; height:15px }
+@media(max-width:1000px){
+  #rolling #qr-grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  #rolling #qr-grid button { flex-direction:row; gap:0 10px; flex-wrap:wrap; padding:8px 4px }
+  #rolling #qr-grid svg { display:none }
+}
+@media(max-width:880px) {
+  #rolling .qr-wide { display:none }
+  #rolling .qr-narrow { display:table; table-layout:fixed; white-space:normal; font-size:14px }
+  #rolling .qr-narrow td, #rolling .qr-narrow th { padding:9px 10px; overflow-wrap:anywhere }
+  #rolling .qr-narrow tr>:first-child { padding-left:var(--pad); position:static; box-shadow:none }
+  #rolling .qr-narrow tr>:last-child { padding-right:var(--pad) }
+  #rolling .qr-config { grid-template-columns:1fr }
+}
+@media(max-width:690px) {
+  #rolling .sectionhead { gap:4px 12px }
+  #rolling .qr-explorer { padding-block:14px }
+  #rolling .qr-proof { grid-template-columns:1fr }
+  #rolling #qr-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-block:12px }
+  #rolling #qr-grid button { flex-direction:column; gap:3px; font-size:12px; padding:7px 0 }
+  #rolling .qr-toggle button { font-size:13px; padding-inline:10px }
+  #rolling summary { display:grid; grid-template-columns:1fr 18px; gap:4px 10px }
+  #rolling summary svg { grid-column:2; grid-row:1 / span 2 }
+  #rolling .qr-rules dl div { grid-template-columns:1fr; gap:2px }
+  #rolling .qr-rules dl { font-size:15px }
+  #rolling .qr-files { display:grid; grid-template-columns:1fr 1fr; gap:0 10px }
+  #rolling .qr-files a { justify-content:flex-start }
+  #rolling .qr-files a:last-child { grid-column:1/-1 }
+}
+@media(max-width:500px) {
+  #rolling .qr-narrow { font-size:13px; line-height:1.45 }
+  #rolling .qr-narrow tr>:first-child { width:26%; padding-left:10px }
+  #rolling .qr-narrow tr>:last-child { padding-right:10px }
+  #rolling .qr-narrow td, #rolling .qr-narrow th { padding:9px 3px; font-size:12px }
+  #rolling .qr-narrow td { font-size:13px }
+  #rolling .qr-files a { font-size:12px; gap:4px }
+}
+@media(max-width:390px) {
+  #rolling .qr-toggle { flex:1 1 100% }
+  #rolling .qr-toggle button { flex:1 }
+  #rolling .qr-narrow td { font-size:12px }
+  #rolling .qr-narrow tr>:first-child { padding-left:6px }
+  #rolling .qr-narrow tr>:last-child { padding-right:6px }
+  #rolling .qr-proof p { font-size:12px }
+  #rolling dl div { grid-template-columns:4.5em 1fr }
+}

@@ -82,11 +82,12 @@
        '<p class="intro">暂未提供策略笔记。</p>';
     $('#fileScope').textContent = model.name + ' · 全期数据';
     $('#downloads').innerHTML = [
-      [who+'-daily.csv','每日权益'], [who+'-weeks.csv','周序列'], [who+'-trades.csv','交易明细'], [who+'-test-trades.csv','留出期交易'], [who+'-trials.csv','参数实验'], ['sensitivity.csv','仓位压力测试'], ['gaps.csv','缺失分时'], ['method.md','回测方法']
+      [who+'-daily.csv','每日权益'], [who+'-weeks.csv','周序列'], [who+'-trades.csv','交易明细'], [who+'-test-trades.csv','留出期交易'], [who+'-trials.csv','参数实验'], ['sensitivity.csv','仓位压力测试'], ['rolling/coverage.csv','分时覆盖'], ['method.md','回测方法']
     ].map(([name,title]) =>
       `<a download href="./${name}">${svg('download')}${title} <small>${name.split('.').pop().toUpperCase()}</small></a>`).join('');
     $('#notes').innerHTML = [...(data.notes || []), ...(Array.isArray(model.notes) ? model.notes : [])]
       .map(item => '<li>' + esc(item) + '</li>').join('');
+    window.renderRolling?.(who,model.rolling);
     switchPeriod(period);
   }
   function gap(actual, goal, isRisk) {
@@ -275,7 +276,7 @@
     $('#retry').hidden=true;
     $('#notice').textContent='正在核对策略与时间范围…';
     try {
-      const response = await fetch('./results.json',{cache:'no-cache',signal:AbortSignal.timeout(30000)});
+      const response = await fetch('./results.json?v=rolling1',{cache:'no-cache',signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error('HTTP '+response.status);
       const result = await response.json();
       if (!ids.some(k=>result.models?.[k]?.stats?.full)) throw new Error('Missing models');
@@ -285,7 +286,7 @@
       $('#content').hidden=false;
       choose(currentID());
       $('#loading').hidden=true;
-      if (['#files','#rules','#ledger'].includes(location.hash)) $(location.hash).scrollIntoView();
+      if (['#files','#rules','#ledger','#rolling'].includes(location.hash)) $(location.hash).scrollIntoView();
     } catch (error) {
       console.error(error);
       $('#coverage').textContent='回测数据暂不可用';
