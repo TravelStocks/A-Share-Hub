@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'none'">
+  <title>高手策略回测 · TravelStocks</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M12 4l8 8-8 8"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="brand" viewBox="0 0 24 24"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="11" width="5" height="4" rx="1"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap flex">
+    <a href="../#masters" class="brand"><svg><use href="#brand"/></svg>TravelStocks</a>
+    <a href="../#masters" class="back"><svg class="left"><use href="#arrow"/></svg>高手策略研究</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>高手策略回测</h1><p id="coverage" class="muted">正在读取历史数据</p></div>
+    <nav aria-label="页面导航">
+      <a href="#rules">策略拆解</a>
+      <a href="#ledger">交易明细</a>
+      <a href="#files" class="action"><svg><use href="#download"/></svg>下载数据</a>
+    </nav>
+  </div>
+  <section id="loading" role="status" class="panel loading">
+    <noscript>请启用 JavaScript 查看回测结果。</noscript>
+    <span id="notice">正在核对策略与时间范围…</span>
+    <button id="retry" type="button" hidden>重新读取</button>
+  </section>
+  <div id="content" hidden>
+    <nav id="people" aria-label="选择策略"></nav>
+    <article class="panel overview" aria-labelledby="model">
+      <div class="flex headline">
+        <div>
+          <h2 id="model"></h2>
+          <p id="scope" class="muted"></p>
+        </div>
+        <div id="period" role="group" aria-label="查看统计区间">
+          <button type="button" data-period="full">全期</button>
+          <button type="button" data-period="test">2026 样本外</button>
+        </div>
+      </div>
+      <div id="metrics" aria-live="polite"></div>
+      <p id="insight" class="muted"></p>
+      <div class="chart-header flex">
+        <h3>净值与回撤</h3>
+        <output id="point" for="scrub"></output>
+      </div>
+      <div id="chart">
+        <svg id="plot" role="img" aria-label="净值折线与回撤面积图"></svg>
+        <input type="range" id="scrub" min="0" max="0" aria-label="逐日查看净值与回撤">
+        <p id="emptyPlot" hidden>这个区间暂无净值数据。</p>
+      </div>
+      <div class="flex caption">
+        <span>曲线以全期初始净值 1 为基准，回撤按此前净值高点计算。</span>
+        <span id="zone">阴影表示 2026 年样本外区间</span>
+      </div>
+    </article>
+    <section class="panel" aria-labelledby="statsTitle">
+      <div class="sectionhead flex">
+        <h2 id="statsTitle">分期与压力测试</h2>
+        <span id="tested" class="muted"></span>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="分期指标对照，可横向滚动">
+        <table id="stats">
+          <thead><tr><th scope="col">区间</th><th scope="col">周数</th><th scope="col">周均收益</th><th scope="col">周均回撤</th><th scope="col">最差周内回撤</th><th scope="col">最大回撤</th><th scope="col">累计收益</th><th scope="col">平仓笔数</th><th scope="col">胜率</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="footnote">周均回撤取每周最大回撤的平均值。即使均值达到目标，单周和全期仍可能出现更大损失。双倍滑点和默认参数均按全期统计。</p>
+    </section>
+    <section class="panel" id="rules" aria-labelledby="rulesTitle">
+      <div class="sectionhead flex">
+        <h2 id="rulesTitle">策略拆解</h2>
+        <a href="./method.md" class="link"><svg><use href="#book"/></svg>回测方法</a>
+      </div>
+      <p class="intro">研究笔记整理公开资料中的做法。模拟结果仅对应量化替代规则，无法还原本人账户表现。</p>
+      <div class="ruleHead"><span>研究维度</span><span>原版研究笔记</span><span>量化替代规则</span></div>
+      <div id="dimensions"></div>
+    </section>
+    <section class="panel" id="ledger" aria-labelledby="ledgerTitle">
+      <div class="sectionhead flex">
+        <div>
+          <h2 id="ledgerTitle">模拟交易明细</h2>
+          <p id="filterScope" class="muted"></p>
+        </div>
+        <div class="filters">
+          <label class="search"><svg><use href="#find"/></svg><input type="search" id="query" placeholder="股票名称或代码" aria-label="按股票名称或代码搜索"></label>
+          <select id="sort" aria-label="明细排序">
+            <option value="latest">最近平仓</option>
+            <option value="earliest">最早平仓</option>
+            <option value="best">收益从高到低</option>
+            <option value="worst">收益从低到高</option>
+          </select>
+        </div>
+      </div>
+      <div id="trades"></div>
+      <div class="pagination flex">
+        <span id="range" role="status"></span>
+        <div>
+          <button id="prev" aria-label="上一页"><svg class="left"><use href="#chevron"/></svg></button>
+          <span id="page"></span>
+          <button id="next" aria-label="下一页"><svg><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="files" aria-labelledby="filesTitle">
+      <div class="sectionhead flex"><h2 id="filesTitle">数据与局限</h2><span id="fileScope" class="muted"></span></div>
+      <div id="downloads"></div>
+      <ul id="notes"></ul>
+    </section>
+    <footer class="flex"><span>历史模拟仅供研究，实际成交和未来表现可能不同。</span><a href="#" class="link">返回顶部 ↑</a></footer>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "dataset": "qinglengfengbao/ashare-market-base",
+  "revision": "9000debd4042a5438a97e1b3a323156407213b55",
+  "last_modified": "2026-12-11T10:39:39.000Z",
+  "files": [
+    {
+      "path": "base/daily.parquet",
+      "name": "daily.parquet",
+      "size": 288733817,
+      "sha256": "2cb5bdafc18f7c690e1fdb1bcfcf4d342a6dbc73d5c42df64dd21e2ad5f4a363"
+    },
+    {
+      "path": "base/valuation.parquet",
+      "name": "valuation.parquet",
+      "size": 315908654,
+      "sha256": "e94d2590d8d408d99b20cac2add32422325bd459cf553e192a9ba12bbc7c9e63"
+    },
+    {
+      "path": "base/stock_basic.parquet",
+      "name": "stock_basic.parquet",
+      "size": 88722,
+      "sha256": "01c7faf3660dd5cf696d428919e3ddcfaab597e3890fd40a7aeefcae2cee4036"
+    },
+    {
+      "path": "base/adj_factor.parquet",
+      "name": "adj_factor.parquet",
+      "size": 737338,
+      "sha256": "021a6c8ae9f044881f8ff0f70bad4a3f6464f23d04fc3df7aadae55963ef08b8"
+    },
+    {
+      "path": "base/index_daily.parquet",
+      "name": "index_daily.parquet",
+      "size": 511008,
+      "sha256": "ce113c9efaddb8289411841d803ff81cab819ef9f707cf04d460fc3ac9091218"
+    },
+    {
+      "path": "base/5min_clean/year=2024/part-0.parquet",
+      "name": "5min_clean_year=2024_part-0.parquet",
+      "size": 789776520,
+      "sha256": "dd16f018cc60331afa174ce27a3b0ca0f0f7b3c236c02b180e213d3247d68c58"
+    },
+    {
+      "path": "base/5min_clean/year=2025/part-0.parquet",
+      "name": "5min_clean_year=2025_part-0.parquet",
+      "size": 797955250,
+      "sha256": "baeed6b924c818c3eda31a6994d1dd33e3ed2dd5acd0d38f64573d20c185fe51"
+    },
+    {
+      "path": "base/5min_clean/year=2026/part-0.parquet",
+      "name": "5min_clean_year=2026_part-0.parquet",
+      "size": 862185659,
+      "sha256": "397b26f0a2cdbb0e75b316bd44a8adb053d1b4a6e0f3854998a0848d5e847a08"
+    },
+    {
+      "name": "trade_calendar.parquet",
+      "size": 21347,
+      "sha256": "8d1a2869c3ae41ee6b690794c267dd7e7e55bdf688052530a6b4a72290d05a06"
+    }
+  ],
+  "patches": {
+    "raw/all-industry.csv": "e286ef5ad848c093c311852656235f33e8fea13e2c91e9d1aff455eb6f88b0de",
+    "raw/new.csv": "89ebb5ced34f87816b4b79823374a4c16ac9d65181309f4fd71ed0185e08019b",
+    "raw/dividends/ex.csv": "4ac71889bee43ea6170100e562831fabc3e4944bed39b1822b87c5a1c473074e",
+    "raw/daily-extension.parquet": "cae21dbea657633fe3b222a68bf520e52f3cb4fc9749d29b1ac0264941200ef2",
+    "raw/index_daily-extension.parquet": "c807d0f3653da417c6300a73cea9cd852f32f3e1c21221ef2475e283c68cf389",
+    "raw/valuation-extension.parquet": "892b89eb02167ac75a95381d9f97433c1e6243c975e6cbd64ae5e2f134d46405",
+    "raw/additional.parquet": "8fa206d2b6392a2ee1c5a2c86b84c4b2b5e165bb10fd7312cfdd7d12f09bb545",
+    "raw/ipo.parquet": "6db673a09129e6d65e9d1484dc976904e1cc3f075f6806b1f8f9153e08b49637",
+    "laiqu/dec/st.csv": "74c17ec9f75d3a97c1d9d5c707c69738cfd4fccc1a1fc20c2bd95c48fd301cf4",
+    "laiqu/dec/delist.csv": "3847bd5ecb90a8e3a1e6c6aa2dddf9475572bee33f35d749a505891340beb735",
+    "laiqu/extra/minutes.parquet": "ca2c66ea708371dabbf68c2108085e2fb44b2db03089880ebbc89866a3ddd752",
+    "bibabu/extra/daily.csv": "b18282557abdda57c54b7ab09f53ee7b42056c2a48fb59d702c8cb1020a5e13b"
+  },
+  "december_bundle": "770a7f7314ee1bcecd52b7b5fd531ab40f384c143d5e0a0f9300c7c945f7a0da"
+}

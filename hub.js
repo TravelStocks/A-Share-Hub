@@ -56,6 +56,25 @@
   const home = $('#home');
   const workspace = $('#workspace');
   const direct = $('#direct');
+  const backtest = $('#frontier');
+  const researchers = ['moon','bibabu','laiqu'];
+  function researchLink(key, who) {
+    backtest.hidden = ![...researchers, 'masters', 'frontier'].includes(key);
+    backtest.href = key === 'frontier' ? '#' + who : '#frontier/' + who;
+    backtest.textContent = key === 'frontier' ? '原版策略' : '策略回测';
+  }
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
+        e.data?.type !== 'frontier:who' || location.hash.split('/')[0] !== '#frontier' ||
+        !researchers.includes(e.data.who)) return;
+    const who = e.data.who;
+    researchLink('frontier',who);
+    const url = new URL(views.get('frontier').href);
+    url.searchParams.set('who',who);
+    direct.href = $('#backup').href = url.href;
+    active = 'frontier' + who;
+    history.replaceState(null,'','#frontier/' + who);
+  });
   const bridge = window.BoardBridge;
   const links = bridge.toolbar(marketTabs);
   let detach, context;
@@ -145,6 +164,7 @@
     const day = isDay(e.data.day) ? e.data.day : '';
     const strategy = board==='masters' && ['bibabu','laiqu'].includes(e.data.strategy) ? e.data.strategy : '';
     active = board + day + strategy;
+    if(board === 'masters') researchLink(board,strategy || 'moon');
     const href = new URL(views.get(board).href);
     if (day) href.searchParams.set('date', day);
     if (strategy) href.searchParams.set('strategy',strategy);
@@ -218,8 +238,9 @@
     const standalone = key === 'home';
     const archiveDay = ['radar','monitor','masters'].includes(key) && isDay(day) ? day : '';
     const strategy = key==='masters' && ['bibabu','laiqu'].includes(choice||day) ? choice||day : '';
+    const who = researchers.includes(key) ? key : key === 'frontier' && researchers.includes(day) ? day : strategy || 'moon';
     const incoming = bridge.parse(location.hash);
-    const next = incoming?bridge.route(key,incoming).slice(1):key + archiveDay + strategy;
+    const next = incoming?bridge.route(key,incoming).slice(1):key + archiveDay + strategy + (key === 'frontier' ? who : '');
     if (switcher.open) switcher.close();
     if (next === active && !force) return;
     const initial = active === null;
@@ -248,6 +269,7 @@
     else browse.setAttribute('aria-haspopup','dialog');
     home.hidden = !standalone;
     workspace.hidden = direct.hidden = standalone;
+    researchLink(key,who);
     document.body.classList.toggle('inside',!standalone);
     if (standalone) {
       if (query.value) { query.value = ''; filter(); }
@@ -261,6 +283,7 @@
       return;
     }
     const url = incoming?bridge.target(selected.href,key,context):new URL(selected.href);
+    if (key === 'frontier') url.searchParams.set('who',who);
     if (archiveDay) url.searchParams.set('date',archiveDay);
     if (strategy) url.searchParams.set('strategy',strategy);
     direct.href = $('#backup').href = url.href;

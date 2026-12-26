@@ -379,3 +379,13 @@ footer { margin-top:12px }
   .market-links{flex-wrap:wrap}
   #boardContext{width:100%;text-align:center;line-height:1.4;font-size:11px}
 }
+
+#frontier { color:var(--red); font-weight:650 }
+@media(max-width:1100px) {
+  .inside .actions:has(#frontier:not([hidden])) #direct { font-size:0; gap:0; width:32px }
+  .inside .actions:has(#frontier:not([hidden])) #browse svg { display:none }
+}
+@media(max-width:425px) {
+  .inside .topbar:has(#frontier:not([hidden])) .brand { font-size:0; gap:0 }
+  .inside .actions:has(#frontier:not([hidden])) .action:not(#direct) { font-size:12px }
+}
