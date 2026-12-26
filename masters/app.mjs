@@ -1,14 +1,16 @@
 import {builtIn,desc,isDay,readProfile,sample} from './model.mjs';
 import {MoonStore,cn} from './source.mjs';
-import * as view from './views.mjs';
-import {verifyDay} from './outcomes.mjs';
+import * as view from './views.mjs?v=2';
+import {partners,reserved,syncPartners} from './partners.mjs';
+import {watchQuotes} from './quotes.mjs';
+import {verifyDay} from './outcomes.mjs?v=2';
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],esc=view.esc;
 const moon=new MoonStore(),storageKey='travelstocks:masters:v1';
 const dialog=$('#dialog');
 const params=new URL(location.href).searchParams;
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(storageKey))||[]}catch{return []}};
-let inputs=[],profiles=[builtIn],noticeTimer,official=[];
+let inputs=[],profiles=[builtIn,...partners],noticeTimer,official=[];
 async function loadCatalog(){
   try {
     const files=await fetch('./catalog.json',{cache:'no-cache',signal:AbortSignal.timeout(5000)}).then(r=>r.json());
@@ -26,13 +28,14 @@ function note(message){
 }
 function applyProfiles(files,persist){
   const list=[...official,...files.map(raw=>readProfile(raw,cn().day))];
+  if(list.some(reserved))throw Error("请勿使用已接入策略的名称或编号");
   if(files.length>12||new Set(list.map(p=>p.id)).size!==list.length||new Set(list.map(p=>p.name)).size!==list.length)
     throw Error('请使用不同的策略名称和编号，本机最多导入 12 套');
   if(persist)localStorage.setItem(storageKey,JSON.stringify(files));
-  inputs=files;profiles=[builtIn,...list];
+  inputs=files;profiles=[builtIn,...partners,...list];
 }
 try{applyProfiles(readLocal(),false)}catch{note('本机资料读取失败，保留内置模型')}
-let profile=builtIn,tab=['compare','review','library'].includes(params.get('view'))?params.get('view'):'desk',day=isDay(params.get('date'))?params.get('date'):'',pinned=!!day;
+let profile=partners.find(p=>p.id===params.get('strategy'))||builtIn,tab=['compare','review','library'].includes(params.get('view'))?params.get('view'):'desk',day=isDay(params.get('date'))?params.get('date'):'',pinned=!!day;
 let mode='',filter='all',query='',selected='',onlyPlans=false,pair=false;
 let busy=false,renderToken=0,nextAt=0,ready=false,readError='',lastLive='';
 const dates=p=>p===builtIn?moon.dates:desc([...p.days.keys()]);
@@ -68,17 +71,18 @@ dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect(
 function statusHeader(d){
   if(window===top){
     const u=new URL(location.href);
+    if(partners.includes(profile))u.searchParams.set('strategy',profile.id);else u.searchParams.delete('strategy');
     if(pinned&&day)u.searchParams.set('date',day);else u.searchParams.delete('date');
     if(tab==='desk')u.searchParams.delete('view');else u.searchParams.set('view',tab);
     if(u.href!==location.href)history.replaceState(null,'',u);
   }else{
-    parent.postMessage({type:'masters:date',day:pinned?day:''},location.origin);
+    parent.postMessage({type:'masters:date',day:pinned?day:'',strategy:partners.includes(profile)?profile.id:''},location.origin);
   }
   const list=chosenDays(),ix=list.indexOf(day);
   $('#state').textContent=tab==='library'?profiles.length+' 套策略':status(d);
   $('#state').classList.toggle('live',!!d?.live);
   const stamp=d?.stamp?d.stamp.slice(0,2)+':'+d.stamp.slice(2)+' 北京时间':'';
-  const stampText=[pinned?'日期已固定':'',stamp,d?.live?'约 30 秒轮询':d?.archive&&!pinned?'按交易日查看模型决策':''].filter(Boolean).join(' · ');
+  const stampText=tab==='compare'&&!pair?'按同一基准日对照，另列预案适用日':d?.target?d.day.slice(5)+' 收盘 → '+d.target+' 预案'+(d.target<cn().day?' · 历史只读':d.target===cn().day?' · 今日适用':' · 尚未到期'):[pinned?'日期已固定':'',stamp,d?.live?'约 30 秒轮询':d?.archive&&!pinned?'按交易日查看模型决策':''].filter(Boolean).join(' · ');
   $('#sub').textContent=tab==='library'?'按策略查阅逻辑、数据来源与可用记录':'已接入 '+profiles.length+' 套策略'+(stampText?'　/　'+stampText:'');
   $('#day').innerHTML=(!list.includes(day)&&day?'<option selected>'+day+'</option>':'')+list.map(k=>'<option '+(k===day?'selected':'')+'>'+k+'</option>').join('');
   $('#prev').disabled=ix<0||ix>=list.length-1;
@@ -93,7 +97,8 @@ function statusHeader(d){
   $('#switcher').innerHTML=showSwitch?'<select aria-label="选择策略" id="master">'+profiles.map(p=>'<option value="'+p.id+'" '+(p===profile?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select>':
       tab==='library'?'':'<button class="simple link" data-do="library">'+(profiles.length===1?'管理策略':'已接入 '+profiles.length+' 套')+' ↗</button>';
   if(showSwitch)$('#master').onchange=e=>{profile=profiles.find(p=>p.id===e.target.value);resetList();if(!dates(profile).includes(day))pinned=false;update()};
-  const messages=[readError||moon.error];
+  const messages=[readError||moon.error,...partners.map(p=>p.notice)];
+  if(d?.target&&d.target<cn().day&&tab==='desk'&&dates(profile)[0]===d.day)messages.push('原站最新预案适用日已过，等待后续发布。');
   if(tab!=='library'&&profile===builtIn&&d?.warnings.length)messages.push(...d.warnings);
   if(tab!=='library'&&d&&d.phase==='行情延迟')messages.push('行情时标过期，已停止分配模拟仓位');
   if(tab!=='library'&&moon.missing.size)messages.push('部分交易日归档缺失，缺失值不按零仓统计。');
@@ -102,7 +107,7 @@ function statusHeader(d){
 }
 function refreshList(d){
   if(!$('#stocks')||!d)return;
-  const list=d.rows.filter(q=>(!mode||q.mode===mode)&&(filter==='all'||q.plan===(filter==='plan'))
+  const list=d.rows.filter(q=>(!mode||(q.variants||[q]).some(v=>v.mode===mode))&&(filter==='all'||q.plan===(filter==='plan'))
     &&[q.name,q.code,q.group].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const q=list.find(q=>q.code===selected)||list[0];
   selected=q?.code||'';
@@ -113,18 +118,19 @@ function refreshList(d){
 }
 let priorPrices=null;
 async function check(d,next){
-  if(d.key==='moon'&&next){
-    const cache=await (priorPrices??=fetch('./prices.json').then(r=>r.json()).catch(()=>({})));
+  if((d.key==='moon'||d.key==='laiqu')&&next){
+    const cache=await (priorPrices??=fetch('./prices.json?v=2').then(r=>r.json()).catch(()=>({})));
     const saved=cache[d.day];
     if(saved?.next===next&&d.rows.every(q=>saved.prices[q.code]?.[0]===q.close)){
       return d.rows.map(q=>{
         const [from,low,high,close]=saved.prices[q.code],symbol=(q.code[0]==='6'?'sh':'sz')+q.code;
-        return {code:q.code,low,high,close,change:100*(close/from-1),overlap:low<=q.hi&&high>=q.lo,
+        return {code:q.code,low,high,close,change:100*(close/from-1),overlap:(q.variants||[q]).some(v=>low<=v.hi&&high>=v.lo),
           url:'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get?param='+symbol+',day,'+d.day+','+next+',3,'};
       });
     }
   }
-  return verifyDay(d.day,next,d.rows);
+  const verified=await verifyDay(d.day,next,d.rows);
+  return verified.map((r,i)=>r.overlap==null||!d.rows[i].variants?r:{...r,overlap:d.rows[i].variants.some(v=>r.low<=v.hi&&r.high>=v.lo)});
 }
 function draw(){
   const d=read(profile,day),root=$('#surface'),token=++renderToken;
@@ -136,18 +142,20 @@ function draw(){
     root.innerHTML=view.comparison(profiles,profile,day,dates(profile)[dates(profile).indexOf(day)+1],read,onlyPlans,pair);
     $('#onlyPlans').onchange=e=>{onlyPlans=e.target.checked;draw()};return;
   }
-  if(!d){root.innerHTML=view.noDay(profile,day||'暂无数据');return}
+  if(!d){root.innerHTML=view.lineup(profiles,profile,day,read)+view.noDay(profile,day||'暂无数据');return}
   if(tab==='review'){
     root.innerHTML=view.review(profile,history,day);
     const next=dates(profile)[dates(profile).indexOf(day)-1];
-    const verifiedNext=next&&read(profile,next)?.archive&&!read(profile,next)?.temporary?next:null;
+    const now=cn();
+    const verifiedNext=d.target?(d.target<now.day||d.target===now.day&&now.hm>='1500'?d.target:null):
+      next&&read(profile,next)?.archive&&!read(profile,next)?.temporary?next:null;
     $('#audit').innerHTML=view.audit(d,verifiedNext,null);
     if(verifiedNext&&d.archive&&d.rows.length)check(d,verifiedNext).then(results=>{
       if(token===renderToken)$('#audit').innerHTML=view.audit(d,verifiedNext,results);
     }).catch(()=>{if(token===renderToken)$('#audit').textContent='暂时无法核验次日行情。'});
     return;
   }
-  if(!d.rows.some(q=>q.mode===mode))mode='';
+  if(!d.rows.some(q=>(q.variants||[q]).some(v=>v.mode===mode)))mode='';
   root.innerHTML=view.lineup(profiles,profile,day,read)+view.daily(profile,d,history.slice().reverse(),mode);
   $('#query').value=query;
   if(focus){$('#query').focus({preventScroll:true});$('#query').setSelectionRange(pos,pos)}
@@ -170,8 +178,16 @@ async function sync(force=false){
  if(busy)return;
  busy=true;readError='';$('#refresh').disabled=true;
  try{
-   await moon.refresh(force);
- }catch{readError='归档服务暂不可用，已停止实时判断。';moon.current=null}
+   const updatePlans=syncPartners(cn().day,force).then(async()=>{
+     if(!ready&&partners.includes(profile)&&profile.days.size)await update();
+     const records=partners.flatMap(p=>[...p.days.values()]).filter(r=>r.target===cn().day);
+     const quotes=await watchQuotes(records);
+     for(const r of records)for(const q of r.rows)q.quote=quotes.get(q.code);
+   });
+   const [origin,plans]=await Promise.allSettled([moon.refresh(force),updatePlans]);
+   if(plans.status==='rejected')note('盘后预案同步暂不可用');
+   if(origin.status==='rejected')throw origin.reason;
+ }catch{readError='乌江望月的行情暂不可用，已暂停该策略的实时判断。';moon.current=null}
  finally{
    busy=false;ready=true;nextAt=Date.now()+(cn().poll?30000:240000);$('#refresh').disabled=false;
    await update();
@@ -183,13 +199,13 @@ function download(name,data,type){
 }
 function csv(){
  const src=tab==='compare'?(profiles.length>1&&!pair?profiles.map(p=>[p,day]):[[profile,day],[profile,dates(profile)[dates(profile).indexOf(day)+1]]]):[[profile,day]];
- const rows=[['策略','数据类型','交易日','时标','择时','总仓上限%','择时依据','证券代码','名称','方向','评分','模式','条件计划','单票模拟上限%','本轮新增股数','观察下沿','观察上沿','失效价','减仓参考','退出参考','决策依据']];
+ const rows=[['策略','数据类型','基准日','预案日','时标','择时','仓位口径','上限','择时依据','证券代码','名称','方向','评分','模式','条件计划','单票独立模拟比例%','本轮新增股数','观察下沿','观察上沿','失效价','减仓参考','退出参考或120日高点','决策依据','测算口径']];
  for(const [p,key] of src){
   const d=read(p,key);
   if(!d){if(key)rows.push([p.name,'无该日记录',key]);continue}
-  const prefix=[p.name,status(d),d.day,d.stamp,d.label,d.cap,d.reason];
+  const prefix=[p.name,status(d),d.day,d.target,d.stamp,d.label,d.capLabel||'总仓上限',d.capDisplay||d.cap+'%',d.reason];
   if(!d.rows.length)rows.push(prefix);
-  for(const q of d.rows)rows.push([...prefix,q.code,q.name,q.group,q.score,q.mode,q.plan?'是':'否',q.size,q.actual,q.lo,q.hi,q.stop,q.sell1,q.sell2,q.reason+' '+q.detail.join('')]);
+  for(const q of d.rows.flatMap(r=>r.variants||[r]))rows.push([...prefix,q.code,q.name,q.group,q.score,q.mode,q.plan?'是':'否',q.size,q.actual,q.lo,q.hi,q.stop,q.sell1,q.sell2,q.reason+' '+q.detail.join(''),d.key==='laiqu'?'10万空仓，按区间下沿和最低市场分试算，未确认':d.key==='bibabu'?'原站观察清单，待人工确认':'研究模拟']);
  }
  const field=x=>{
     const value=String(x??'');
@@ -217,8 +233,11 @@ $('#import').onchange=async e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const a=b.dataset;
- if(a.tab){tab=a.tab;update();return}
- if(a.same){switchTo(profiles.find(p=>p.id===a.same),day);return}
+ if(a.tab){tab=a.tab;if(tab==='compare'&&!pair&&partners.includes(profile)&&profile.days.has(day)&&day!==allDays()[0])pinned=true;update();return}
+ if(a.same){
+   const p=profiles.find(p=>p.id===a.same);
+   switchTo(p,!pinned&&dates(p)[0]===day?'':day);return
+ }
  if(a.profile){switchTo(profiles.find(p=>p.id===a.profile));return}
  if(a.jump){const [id,k,code]=a.jump.split('|');switchTo(profiles.find(p=>p.id===id),k,code);return}
  if(a.day){setDate(a.day);return}
@@ -247,12 +266,22 @@ document.addEventListener('click',e=>{
 function tick(){
  if(!ready||document.hidden)return;
  const activeDate=moon.current?.day===day;
+ for(const p of partners){
+   for(const d of p.days.values()){
+     let clear=false;
+     for(const q of d.rows)if(q.quote&&(!cn().poll||d.target!==cn().day||
+       Date.now()-Date.parse(d.target+'T'+q.quote.time+'+08:00')>150000)){
+       delete q.quote;clear=true;
+     }
+     if(clear&&p===profile&&d.day===day&&tab==='desk')refreshList(d);
+   }
+ }
  if(activeDate&&tab!=='library'){
    const d=moon.live;
    const tag=JSON.stringify([d?.phase,d?.rows.map(q=>[q.actual,q.reason])]);
    if(tag!==lastLive){lastLive=tag;draw()}
  }
- if(!busy&&Date.now()>nextAt&&(!pinned||activeDate||day===cn().day)&&tab!=='library')sync();
+ if(!busy&&Date.now()>nextAt&&(!pinned||activeDate||day===cn().day||partners.some(p=>p.days.get(day)?.target===cn().day))&&tab!=='library')sync();
 }
 document.addEventListener('visibilitychange',tick);
 setInterval(tick,3000);

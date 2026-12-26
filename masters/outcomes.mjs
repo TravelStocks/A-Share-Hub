@@ -69,15 +69,16 @@ export async function verifyDay(day,nextDay,rows){
   const index='sh000001';
   try{await readPair(index,day,nextDay,today)}
   catch(e){return unavailable('交易日核对失败 · '+e.message,urlFor(index,day,nextDay))}
-  return Promise.all(rows.map(async({code,close,lo,hi})=>{
+  return Promise.all(rows.map(async({code,close,lo,hi,boards})=>{
     if(typeof code!=='string'||!/^(60[0135]|688|00[0123]|30[01])\d{3}$/.test(code))return failed(code,'仅支持沪深 A 股');
     if(!positive(close))return failed(code,'缺少归档收盘价');
-    if(!positive(lo)||!positive(hi)||lo>hi)return failed(code,'缺少有效观察区间');
+    const unpriced=positive(boards)&&lo==null&&hi==null;
+    if(!unpriced&&(!positive(lo)||!positive(hi)||lo>hi))return failed(code,'缺少有效观察区间');
     const symbol=(code[0]==='6'?'sh':'sz')+code,url=urlFor(symbol,day,nextDay);
     try{
       const [from,to]=await readPair(symbol,day,nextDay,today);
       if(!samePrice(from.close,close))return failed(code,'归档收盘价不符',url);
-      return {code,change:100*(to.close/from.close-1),overlap:to.low<=hi&&to.high>=lo,
+      return {code,change:100*(to.close/from.close-1),overlap:unpriced?null:to.low<=hi&&to.high>=lo,
         high:to.high,low:to.low,close:to.close,reason:'',url};
     }catch(e){return failed(code,e.message,url)}
   }));

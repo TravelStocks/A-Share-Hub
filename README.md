@@ -10,7 +10,7 @@
 | 盘中监测 | [盘面雷达](https://travelstocks.github.io/A-Share-Hub/#radar) | 全市场涨跌停、炸板回封与板块强度 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/) |
 | 盘中监测 | [题材共振雷达](https://travelstocks.github.io/A-Share-Hub/#resonance) | 同题材分时叠加、同涨同跌与异动回放 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/resonance/) |
 | 盘中监测 | [ETF 异动](https://travelstocks.github.io/A-Share-Hub/#etf) | 宽基 ETF 放量、指数贡献与买卖线索 | [原站](https://travelstocks.github.io/ETF-Flow-Monitor/) |
-| 策略研究 | [高手策略研究](https://travelstocks.github.io/A-Share-Hub/#masters) | 每日择时和选股、同日与跨日对照、次日行情核验 · [数据口径](masters/README.md) | [独立看板](https://travelstocks.github.io/A-Share-Hub/masters/) |
+| 策略研究 | [高手策略研究](https://travelstocks.github.io/A-Share-Hub/#masters) | 乌江望月、比巴卜作手、来去由心的择时和选股对照 · [数据口径](masters/README.md) | [独立看板](https://travelstocks.github.io/A-Share-Hub/masters/) |
 | 策略研究 | [乌江望月](https://travelstocks.github.io/A-Share-Hub/#moon) | 分时监测、模拟仓位与交易计划 | [原站](https://travelstocks.github.io/Wujiang-Moon/) |
 | 策略研究 | [连板模型验证](https://travelstocks.github.io/A-Share-Hub/#model) | 开盘约束、振幅阈值与止盈模型 | [原站](https://travelstocks.github.io/Dragon-Performance-model-dashboard/) |
 | 策略研究 | [热门股价值分析](https://travelstocks.github.io/A-Share-Hub/#value) | 热门股、涨停股和连板候选的历史报告 | [原站](https://travelstocks.github.io/Daily-Top-Stocks-Value-Analysis/) |

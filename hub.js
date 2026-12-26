@@ -80,11 +80,13 @@
     const board = e.data.type.split(':')[0];
     if (location.hash.slice(1).split('/')[0] !== board) return;
     const day = isDay(e.data.day) ? e.data.day : '';
-    active = board + day;
+    const strategy = board==='masters' && ['bibabu','laiqu'].includes(e.data.strategy) ? e.data.strategy : '';
+    active = board + day + strategy;
     const href = new URL(views.get(board).href);
     if (day) href.searchParams.set('date', day);
+    if (strategy) href.searchParams.set('strategy',strategy);
     direct.href = $('#backup').href = href.href;
-    history.replaceState(null,'', '#' + board + (day ? '/' + day : ''));
+    history.replaceState(null,'', '#' + board + (day ? '/' + day : '') + (strategy ? '/' + strategy : ''));
   });
 
   const dateFormat = new Intl.DateTimeFormat('zh-CN', {
@@ -148,11 +150,12 @@
   let previousLink = null;
   let yBefore = 0;
   function render(force = false) {
-    const [id, day] = location.hash.slice(1).split('/');
+    const [id, day, choice] = location.hash.slice(1).split('/');
     const key = views.has(id) ? id : 'home';
     const standalone = key === 'home';
     const archiveDay = ['radar','monitor','masters'].includes(key) && isDay(day) ? day : '';
-    const next = key + archiveDay;
+    const strategy = key==='masters' && ['bibabu','laiqu'].includes(choice||day) ? choice||day : '';
+    const next = key + archiveDay + strategy;
     if (switcher.open) switcher.close();
     if (next === active && !force) return;
     const initial = active === null;
@@ -190,6 +193,7 @@
     }
     const url = new URL(selected.href);
     if (archiveDay) url.searchParams.set('date',archiveDay);
+    if (strategy) url.searchParams.set('strategy',strategy);
     direct.href = $('#backup').href = url.href;
     direct.title = '在新标签页打开' + selected.title;
     problem.hidden = true;
