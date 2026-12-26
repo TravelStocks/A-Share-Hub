@@ -44,13 +44,38 @@
    }
    return changed;
  }
+ // 11:30 and 13:00 have different raw observations but share one
+ // exchange-minute index. The 13:00 observation cannot be seen at 11:30.
+ function windowAt(alerts,stamp,scope='log',rule='all'){
+   const end=idx(stamp),ready=({loss:15,cool:10,split:5,heal:5})[rule]||0;
+   const start=Math.max(ready,scope==='now'?end-4:0);
+   const seen=new Set();
+   let through='';
+   for(const [t,fields] of Object.entries(alerts?.byMinute||{})){
+     const i=idx(t);
+     if(t>stamp||i<start||i>end||typeof fields!=='string')continue;
+     if(!fields.split(',').some(k=>Object.hasOwn(rules,k)&&(rule==='all'||k===rule)))continue;
+     seen.add(i);
+     if(t>through)through=t;
+   }
+   const total=Math.max(0,end-start+1),gaps=[];
+   for(let i=start;i<=end;i++){
+     if(seen.has(i))continue;
+     const first=i;
+     while(i<end&&i!==120&&!seen.has(i+1))i++;
+     const show=j=>j===120&&stamp>='1300'&&first===120?'1300':times[j];
+     gaps.push(first===i?clock(show(i)):clock(show(first))+'–'+clock(show(i)));
+   }
+   return {minutes:seen.size,total,through,gaps,missing:total-seen.size};
+ }
  function asOf(doc,stamp){
-   if(!doc||idx(stamp)<0)return {log:[],now:[],coverage:{},minutes:0};
+   if(!doc||idx(stamp)<0)return {log:[],now:[],coverage:{},minutes:0,byMinute:{}};
    const log=doc.records.filter(a=>a.stamp<=stamp&&a.observed.slice(11,16).replace(':','')<=stamp)
      .map(a=>({...a,i:idx(a.stamp),time:clock(a.stamp),label:rules[a.k][0]}));
-   const ticks=Object.keys(doc.minutes).filter(t=>t<=stamp).sort();
+   const ticks=Object.keys(doc.minutes).filter(t=>idx(t)>=0&&t<=stamp).sort();
+   const byMinute=Object.fromEntries(ticks.map(t=>[t,doc.minutes[t]]));
    const coverage=Object.fromEntries(ticks.flatMap(t=>doc.minutes[t].split(',')).map(k=>[k,true]));
-   return {log,now:log.filter(a=>a.i>idx(stamp)-5),coverage,minutes:ticks.length,through:ticks.at(-1)};
+   return {log,now:log.filter(a=>a.i>idx(stamp)-5),coverage,byMinute,minutes:ticks.length,through:ticks.at(-1)};
  }
  // At 15:00 the board switches to official close rows. Derive alert events
  // from the same minute price/tape evidence used at 14:59, not final pool counts.
@@ -63,7 +88,7 @@
    const rebuilt={...d,...stocks.at(d,lines,d.stamp,frames,bundle,false),replay:true};
    return pulse.events(rebuilt,quality.analyze(rebuilt,lines),null,[],ctx.tape?.events||[]);
  }
- const api={blank,merge,capture,asOf,realDay,closeEvents};
+ const api={blank,merge,capture,asOf,realDay,closeEvents,windowAt};
  if(node){module.exports=api;return}
  const prefix='hub:alerts:v1:';
  let local,cloud,until=0,pending,failed=false,status='',key='';
@@ -98,5 +123,5 @@
      }).catch(e=>{if(day===local?.day)status=e.message==='该日尚无云端记录'?e.message:'暂时无法读取云端记录'});
    return pending;
  }
- window.AlertJournal={record,load,closeEvents};
+ window.AlertJournal={record,load,closeEvents,windowAt};
 })();

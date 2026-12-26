@@ -8,7 +8,7 @@
    open:['集中炸板','5 分钟内开板家数','家',5,1,100],
    cool:['情绪降温','10 分钟封板率下降','个百分点',10,1,100],
    high:['高标承压','昨日最高板开板或跌停，最低板数','板',2,2,30],
-   loss:['主线分歧','每分钟检查前十板块的 15 分钟回落和连续三段资金流出','点',500,10,50000],
+   loss:['主线分歧','每分钟检查前十板块近 15 分钟回落与连续三段净流出，起点强度覆盖须达 80%','点',500,10,50000],
    split:['指数背离','上证 5 分钟上涨，涨家数连续回落合计','家',200,1,5000],
    heal:['情绪修复','5 分钟内回封家数，且跌停减少','家',3,1,100],
    start:['题材启动','同题材 5 分钟内首封家数','家',3,2,50]
@@ -27,8 +27,10 @@
  }
  function analyze(ctx,options={}){
    const {d,events=[],previousRows=[],benchmark=[]}=ctx,cfg=settings(options);
-   const end=idx(d.stamp),log=[],last=new Map(),track=new Map(),flags={};
-   if(end<0)return {log,flags,coverage:{},now:[]};
+   const end=idx(d.stamp),log=[],last=new Map(),track=new Map(),flags={},byMinute={};
+   const total=Math.max(d.sectors?.length||0,d.sectorTotal||0);
+   let ranking=null;
+   if(end<0)return {log,flags,coverage:{},now:[],byMinute,ranking};
    let afternoon=false;
    const get=(k,i)=>d.trend?.[k]?.[i+15+(i>120||i===120&&afternoon?1:0)];
    const rate=i=>{const a=get('ZT',i),b=get('ZBJS',i);return ok(a)&&ok(b)&&a>=0&&b>=0&&a+b?100*a/(a+b):null};
@@ -92,25 +94,33 @@
        coverage.loss=false;
        const t=times[i-15],endAt=afternoon?'1300':times[i];
        // Rank at the *start* of every rolling window, without sorting the entire market.
-       const top=[];
+       const top=[];let ranked=0;
        for(const s of d.sectors||[]){
-         const v=s.line?.[t];if(!ok(v)||v<=0||top.length===10&&top[9].line[t]>=v)continue;
+         const v=s.line?.[t];if(!ok(v))continue;
+         ranked++;
+         if(v<=0||top.length===10&&top[9].line[t]>=v)continue;
          let n=top.length;
          while(n&&top[n-1].line[t]<v)n--;
          top.splice(n,0,s);if(top.length>10)top.pop();
        }
-       for(const s of top){
+       const enough=total>0&&ranked>=.8*total;
+       if(i===end)ranking={t,ranked,total,enough,leaders:top.length,valid:0};
+       if(enough)for(const s of top){
          const m=[0,5,10,15].map(j=>s.money?.[j===15?endAt:times[i-15+j]]);
          if(!m.every(ok)||!ok(s.line[endAt]))continue;
+         if(i===end)ranking.valid++;
          coverage.loss=true;
          const diff=s.line[t]-s.line[endAt];
          if(diff>=cfg.loss.n&&m.slice(1).every((v,j)=>v<m[j]))
            tag('loss',i,s.id,s.name+' · 强度 -'+Math.round(diff)+'，流出 '+((m[0]-m[3])/1e8).toFixed(2)+' 亿',s.name);
        }
      }
+     const tick=afternoon?'1300':times[i];
+     const observed=Object.keys(coverage).filter(k=>cfg[k].on&&coverage[k]);
+     if(observed.length)byMinute[tick]=observed.join(',');
    }
    log.reverse();
-   return {log,flags,coverage,now:log.filter(e=>e.i>end-5)};
+   return {log,flags,coverage,byMinute,ranking,now:log.filter(e=>e.i>end-5)};
  }
  const api={rules,settings,analyze,rates};
  if(node)module.exports=api;else window.AlertModel=api;

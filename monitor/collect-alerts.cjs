@@ -95,7 +95,7 @@ function downs(doc,day,now,leaders){
 
 function build(day){
   const book=new Map(),events=new Map();
-  let before=null;
+  let before=null,sectorTotal=0;
   return function sample(pool,sources,observed){
     const stamp=observed.slice(11,16).replace(':',''),i=idx(stamp);
     if(!Journal.realDay(day)||observed.slice(0,10)!==day||!observed.endsWith('+08:00')||i<0||pool?.day!==day||
@@ -126,7 +126,9 @@ function build(day){
     // board pool is already current. Retain both timestamps, never relabel it.
     const lastTick=observedAt(at-60000).slice(11,16).replace(':','');
     const pendingTick=idx(lastTick)>=0&&!book.has(lastTick);
-    const d={day,stamp,active:true,stocks,trend:market(sources.pm,day,stamp),
+    if(sources.plate?.date===day&&Array.isArray(sources.plate.plates))
+      sectorTotal=Math.max(sectorTotal,sources.plate.plates.length);
+    const d={day,stamp,active:true,stocks,sectorTotal,trend:market(sources.pm,day,stamp),
       sectors:sectors(book,sources.plate,day,stamp)};
     const series=sources.series||[];
     const result=Alert.analyze({d,events:[...events.values()],benchmark:series,
@@ -209,7 +211,9 @@ function collector(day,{now=Date.now,log=console.log,fetchSources=reader(day),pu
         if(i)await sleep(i*1000);
         try{await flush()}catch(e){log('Alert write pending retry',e.message)}
       }
-      log('Alert journal',day,Object.keys(doc.minutes).length,'minutes',doc.records.length,'records',dirty?'pending':'saved');
+      const count=Object.keys(doc.minutes).length;
+      log('Alert journal',day,count,'minutes',doc.records.length,'records',dirty?'pending':count?'saved':'no coverage');
+      return {pending:dirty,minutes:count,doc};
     }
   };
 }

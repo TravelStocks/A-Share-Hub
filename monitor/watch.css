@@ -44,3 +44,16 @@
  #watchRows .watchOn th{background:var(--active)}
  #watchRows small{display:block}
 }
+
+#watchDates{background:var(--paper);color:var(--tone);font:inherit;border:1px solid var(--line);padding:5px 8px;border-radius:6px;max-width:100%}
+#watchNoteBox input{flex:1;min-width:120px}
+#watchArchive{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);border-block:1px solid var(--hair);padding-block:12px}
+#watchCounts,#watchCopyHint{color:var(--muted)}
+#watchArchive details{padding:9px 12px;border-radius:7px;background:var(--hover);font-size:13px;min-width:0}
+#watchArchive summary{color:var(--blue);cursor:pointer;font-weight:600}
+#watchReport{max-height:35vh}
+#watchReport small{display:block;color:var(--tone);font-weight:400}
+#watchReport tbody td:last-child{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;min-width:125px;max-width:210px}
+#watchTrace{font:inherit;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto}
+#watchCopy{width:100%;min-width:0;margin:10px 0;padding:10px;resize:vertical;font:inherit;line-height:1.65;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px}
+@media(max-width:620px){#watchReport tr>:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--hair)}#watchReport thead tr>:first-child{z-index:2;background:var(--pill)}}

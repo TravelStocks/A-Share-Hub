@@ -81,5 +81,9 @@
    }
    return {day,frames:rows};
  }
- window.PulseFeed={history,curves,capture,loadTape,series,framesFor};
+ function coverage(day,stamp){
+   const ticks=rows=>date===day?Object.keys(rows).filter(t=>t<=stamp&&PulseModel.idx(t)>=0&&rows[t]&&Object.keys(rows[t]).length).sort():[];
+   return {cloud:ticks(cloud),local:ticks(frames)};
+ }
+ window.PulseFeed={history,curves,capture,loadTape,series,framesFor,coverage};
 })();

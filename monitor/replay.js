@@ -124,5 +124,22 @@
    const tape=PulseFeed.framesFor(day);
    return prepare(archive,{baseline,prior,replay,funds,tape,prevDay,etfAt:HubETF.at});
  }
- window.Replay={...api,load,history:()=>read('cycle')};
+ // Use the same validated supplements for an archive opened directly at close.
+ async function completeClose(data){
+   const funds=await listed(data.day,'frame-days','frames-',true);
+   if(!funds||!sameGrid(funds)||funds.day!==data.day||!Object.keys(funds.extra||{}).length)return false;
+   const series=new Map(curves(data,funds).map(s=>[s.id,s]));
+   let added=false;
+   for(const s of data.sectors){
+     const src=series.get(s.id);if(!src)continue;
+     for(const k of ['money','line']){
+       s[k]||={};
+       times.forEach((t,i)=>{
+         if(!valid(s[k][t])&&valid(src[k][i])){s[k][t]=src[k][i];added=true}
+       });
+     }
+   }
+   return added;
+ }
+ window.Replay={...api,load,completeClose,history:()=>read('cycle')};
 })();

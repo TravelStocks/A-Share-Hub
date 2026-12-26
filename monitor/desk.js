@@ -97,6 +97,7 @@
    ctx.navigate=navigate;
    ctx.openQueues=code=>PulseUI.openQueues(code);
    DeskWatch.update(ctx);
+   DeskBrief.update(ctx);
    signal();
    const best=ctx.rows.filter(r=>ok(r.b)&&r.b>0).sort((a,b)=>b.b-a.b)[0];
    const a=ctx.alerts;
@@ -183,7 +184,7 @@
    refresh();
  }
  function clear(){
-   DeskWatch.clear();ctx=loaded=null;body.replaceChildren();body.onclick=body.oninput=body.onchange=body.oncompositionend=null;bar.hidden=page.hidden=nav.hidden=true;
+   DeskBrief.clear();DeskWatch.clear();ctx=loaded=null;body.replaceChildren();body.onclick=body.oninput=body.onchange=body.oncompositionend=null;bar.hidden=page.hidden=nav.hidden=true;
    document.documentElement.removeAttribute('data-desk');
  }
  window.MonitorDesk={update,clear,panel:()=>view==='overview'?'':view};
@@ -237,8 +238,9 @@
      '连续三段每段至少 500 万同向为持续，逐段递增为加速。相邻两个 15 分钟区间正负切换且均达 500 万为转入或转出，近 5 日活跃题材转入记为主线回流。15 分钟净额变动至少 500 万、强度变动至少 100 点且方向相反为资金与强度背离。同向走强且由非活跃进入活跃为主线启动。流出至少 3000 万且强度下降至少 300 点为集中撤退。';
    html+='<p class="deskNote">'+note+'</p><div class="rollGrid">'+table+side+'</aside></div><details class="rollRules"><summary>查看判定条件</summary><p class="deskNote">'+detail+'</p></details>';
    const expanded=body.querySelector('.rollRules')?.open;
-   body.innerHTML=html;if(expanded)body.querySelector('.rollRules').open=true;
+   body.innerHTML=(life?'':'<section id="flowPair"></section>')+html;if(expanded)body.querySelector('.rollRules').open=true;
    if(!life){
+     DeskPair.render($('flowPair'),ctx);
      const sector=ctx.sectors.find(s=>String(s.id)===r.id);
      const curve=(k,scale)=>Replay.times.map(t=>t<=ctx.d.stamp&&ok(sector?.[k]?.[t])?sector[k][t]/scale:null);
      ctx.plot('migrationCurve',[{name:r.name,c:'blue',v:curve('money',1e8)}],'',2,true);
@@ -247,6 +249,7 @@
    body.oninput=e=>{if(e.target.id==='themeQuery'&&!e.isComposing){query=e.target.value;drawRotation()}};
    body.oncompositionend=e=>{if(e.target.id==='themeQuery'){query=e.target.value;drawRotation()}};
    body.onclick=e=>{
+     if(e.target.closest('#flowPair'))return;
      const btn=e.target.closest('button,tr[data-choose]');if(!btn)return;
      const ds=btn.dataset;
      if(ds.viewtheme)return inspect(r.name,ds.viewtheme);

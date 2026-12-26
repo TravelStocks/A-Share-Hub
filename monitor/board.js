@@ -413,7 +413,8 @@ function notifyDesk(){
  queueMicrotask(()=>{
    deskPending=false;if(!d)return;
    MonitorDesk.update({d,stocks,sectors,lines,esc,plot,previousRows,etf,archived:!!session,theme:groups?.get(chosen)?.name||sectors.find(s=>key(s.name)===chosen)?.name||'',
-      prevDay:allDays.find(item=>item.day<d.day)?.day,hasQuotes:Object.keys(lines).length>0,
+      isHistory:!!day,latestDay:allDays[0]?.day,nextDay:allDays.filter(item=>item.day>d.day).at(-1)?.day,
+      chooseWatchDay:date=>chooseDay(date,true,''),prevDay:allDays.find(item=>item.day<d.day)?.day,hasQuotes:Object.keys(lines).length>0,
       ...PulseUI.state(d),openStock:openName,pickTheme:name=>switchTheme(key(name)),
       jump:SessionDesk.canJump()?SessionDesk.jump:null,save:()=>links(true)});
  });
@@ -577,7 +578,7 @@ async function sync(force=false){
    PulseUI.refresh(current,lines,pulseActions);
    function redrawCurves(){
      if(d!==current||epoch!==gen)return;
-     buildLists();drawFlow();drawStrength();themeChart();signals();window.HubEffects?.flows(current);PulseUI.calcFlows(current);
+     buildLists();drawFlow();drawStrength();themeChart();signals();window.HubEffects?.flows(current);PulseUI.calcFlows(current);notifyDesk();
    }
    function setEtf(data){
      if(!data||data.day!==current.day||d!==current||epoch!==gen)return;
@@ -588,6 +589,7 @@ async function sync(force=false){
        openFund='';
      }
    }
+   if(archived)Replay.completeClose(current).then(changed=>{if(changed)redrawCurves()}).catch(()=>{});
    const restored=PulseFeed.curves(current).then(saved=>{if(saved!==undefined)redrawCurves();if(saved)setEtf(saved);return saved}).catch(()=>null);
    window.HubEffects?.update(current,read,pickSector,redrawCurves);
    if(window.HubCurves&&(!day||day===latest)){

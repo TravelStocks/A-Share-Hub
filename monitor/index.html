@@ -11,11 +11,13 @@
 <link rel="stylesheet" href="pulse.css?v=2">
 <link rel="stylesheet" href="session.css?v=1">
 <link rel="stylesheet" href="desk.css?v=2">
-<link rel="stylesheet" href="risk.css?v=2">
+<link rel="stylesheet" href="risk.css?v=3">
 <link rel="stylesheet" href="auction.css?v=2">
 <link rel="stylesheet" href="leaders.css?v=1">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="watch.css?v=1">
+<link rel="stylesheet" href="watch.css?v=2">
+<link rel="stylesheet" href="pair.css?v=1">
+<link rel="stylesheet" href="brief.css?v=1">
 <script>try{if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/plates.js?v=9dbc501363fc"></script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/east.js?v=2411b7cda343"></script>
@@ -29,26 +31,30 @@
 <script defer src="ladder.js?v=1"></script>
 <script defer src="reseal.js?v=2"></script>
 <script defer src="pulse-model.js?v=3"></script>
-<script defer src="pulse-feed.js?v=2"></script>
+<script defer src="pulse-feed.js?v=3"></script>
 <script defer src="queues.js?v=1"></script>
 <script defer src="pulse.js?v=4"></script>
 <script defer src="cycle.js?v=2"></script>
 <script defer src="replay-stocks.js?v=2"></script>
-<script defer src="replay.js?v=2"></script>
+<script defer src="replay.js?v=3"></script>
 <script defer src="session.js?v=2"></script>
 <script defer src="rotation.js?v=1"></script>
-<script defer src="alerts.js?v=2"></script>
+<script defer src="alerts.js?v=3"></script>
 <script defer src="leaders.js?v=1"></script>
 <script defer src="auction-follow.js?v=1"></script>
 <script defer src="auction.js?v=2"></script>
 <script defer src="compare.js?v=1"></script>
-<script defer src="journal.js?v=1"></script>
+<script defer src="journal.js?v=2"></script>
 <script defer src="style.js?v=1"></script>
 <script defer src="plan-import.js?v=1"></script>
-<script defer src="watch.js?v=1"></script>
-<script defer src="risk.js?v=2"></script>
-<script defer src="desk.js?v=2"></script>
-<script defer src="board.js?v=7"></script>
+<script defer src="watch-daily.js?v=1"></script>
+<script defer src="watch.js?v=2"></script>
+<script defer src="pair.js?v=1"></script>
+<script defer src="brief.js?v=1"></script>
+<script defer src="follow.js?v=1"></script>
+<script defer src="risk.js?v=3"></script>
+<script defer src="desk.js?v=3"></script>
+<script defer src="board.js?v=8"></script>
 </head>
 <body>
 <main>
@@ -74,6 +80,10 @@
   <a target="_top" id="toRadar" href="../#radar">盘面雷达</a><a target="_top" id="toThemes" href="../#resonance">题材共振雷达</a><a target="_top" id="toETF" href="../#etf" title="监测宽基 ETF 放量，无法确认交易方身份">国家队异动</a>
 </nav>
 <nav id="deskNav" hidden aria-label="盘中监测视图"></nav>
+<div id="briefStrip" hidden>
+  <button id="briefOpen" aria-haspopup="dialog"><b>盘中摘要</b><span id="briefLine"></span><span class="briefMore">展开 ›</span></button>
+  <button id="healthOpen" aria-haspopup="dialog"><i></i>数据状态<span id="healthLine"></span></button>
+</div>
 <div id="deskSignal" hidden role="status"></div>
 <div id="notice" role="status" hidden></div>
 <div id="waiting"><span></span>正在读取盘面…</div>
@@ -131,6 +141,11 @@
 </div>
 <footer id="foot" hidden><b><i data-i="signal"></i>盘面变化</b><div id="signals"></div><span id="updated"></span></footer>
 </main>
+<dialog id="dailyPanel" aria-label="盘中摘要与数据状态">
+  <div class="dialogHead"><div class="deskBar"><button class="deskChip" id="briefTab">盘中摘要</button><button class="deskChip" id="healthTab">数据状态</button></div><span id="briefTime"></span>
+    <button class="tool" id="briefClose" aria-label="关闭摘要"><i data-i="x"></i></button></div>
+  <div id="dailyContent"></div>
+</dialog>
 <dialog id="detail"><div class="dialogHead"><h2 id="detailTitle"></h2><button aria-label="关闭" class="tool" id="close"><i data-i="x"></i></button></div><div id="detailBody"></div></dialog>
 <dialog id="analysis" aria-label="盘中效应与资金切换">
   <div class="impactBar">

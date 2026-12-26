@@ -47,7 +47,7 @@ function validFrames(frames){
 
 // Read the branch immediately before each write. A retry always re-reads its SHA.
 // Existing snapshots win, including any saved by another run during a retry.
-async function save(day,frames,env=process.env,request=fetch,auction=null,alerts=null){
+async function save(day,frames,env=process.env,request=fetch,auction=null,alerts=null,verify=false){
   const repo=env.GITHUB_REPOSITORY,token=env.GH_TOKEN;
   if(!token||!/^[\w.-]+\/[\w.-]+$/.test(repo))throw Error('Missing GitHub workflow settings');
   if(!/^\d{4}-\d\d-\d\d$/.test(day)||!validFrames(frames))throw Error('Invalid tape');
@@ -86,6 +86,18 @@ async function save(day,frames,env=process.env,request=fetch,auction=null,alerts
       if(old.day!==day||!validFrames(old.frames))throw Error('Refusing to overwrite invalid archive');
       prior=old.frames;
     }
+  }
+  if(verify){
+    if(!file)throw Error('Archive absent');
+    if(!alerts){
+      if(!Object.keys(frames).length||Object.keys(frames).some(t=>!Object.hasOwn(prior,t)))throw Error('Missing tape minutes');
+      return;
+    }
+    const seen=new Set(Journal.merge(prior,Journal.blank(day)).records.map(a=>a.id));
+    if(!Object.keys(alerts.minutes).length||Object.entries(alerts.minutes).some(([t,k])=>
+        k.split(',').some(rule=>!prior.minutes[t]?.split(',').includes(rule)))||
+        alerts.records.some(a=>!seen.has(a.id)))throw Error('Missing alert observations');
+    return;
   }
   if(alerts){
     const safe=Journal.merge(prior,Journal.blank(day));
@@ -127,7 +139,7 @@ async function collectAuction(day,start,{now=Date.now,sleep=wait,log=console.log
   log('No pre-open index pair saved',day);
 }
 
-async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log,auction=null,alerts=null}={}){
+async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=console.log,auction=null,alerts=null,audit=null}={}){
   if(mode==='probe'){
     const {day,frame}=await read();
     const values=Object.values(frame);
@@ -145,10 +157,11 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
   }
   if(mode==='am'&&auction&&initial<start)await auction(day,start,{now,sleep,log});
   let observer,writing=Promise.resolve();
+  const collected={};
   if(alerts)try{
     observer=alerts(day,{now,log,publish:async doc=>{
       // Prefer the primary tape write when both files share a checkpoint.
-      await writing;
+      await writing.catch(()=>{});
       await save(day,{},process.env,fetch,null,doc);
     }});
   }catch(e){log('Alert observer unavailable',e.message)}
@@ -180,6 +193,7 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
          received-modified>120000||modified-received>30000)throw Error('Stale or mismatched pool');
       if(!Object.keys(frame).length)continue;
       pending[clock(received).hm]=frame;
+      if(audit)collected[clock(received).hm]=frame;
       count++;
       try{observer?.enqueue(pool,received)}catch(e){log('Alert observer unavailable',e.message)}
     }catch(e){
@@ -199,18 +213,50 @@ async function run(mode,{now=Date.now,sleep=wait,read=readFeed,write=save,log=co
   for(let attempt=0;Object.keys(pending).length;attempt++){
     try{await flush()}
     catch(e){
-      if(attempt>=2)throw e;
+      if(attempt>=2){if(audit)break;throw e}
       await sleep(3000*(attempt+1));
     }
   }
   writing=Promise.resolve();
-  try{await observer?.finish()}catch(e){log('Alert journal unavailable',e.message)}
+  let result;
+  try{result=await observer?.finish()}catch(e){log('Alert journal unavailable',e.message)}
+  if(audit&&count)await audit({day,mode,frames:collected,alerts:result?.doc});
   log('Finished',day,mode,count,'observed minutes');
   if(!count&&oldDays===0)throw Error('No usable observations during this session');
 }
 
-module.exports={clock,decode,validFrames,collectAuction,save,run};
-if(require.main===module)run(process.argv[2]||'probe',{auction:collectAuction,alerts:(...args)=>require('./collect-alerts.cjs').collector(...args)}).catch(e=>{
+// Check immutable observations against the branch, independently for both jobs.
+async function verifySession({day,mode,frames,alerts},{env=process.env,request=fetch,sleep=wait,log=console.log}={}){
+  const failures=[];
+  for(const kind of ['tape','alerts']){
+    for(let i=0;i<3;i++){
+      try{
+        if(kind==='alerts'&&!alerts)throw Error('Alert collector unavailable');
+        await save(day,kind==='alerts'?{}:frames,env,request,null,kind==='alerts'?alerts:null,true);
+        log('Verified',day,mode,kind,Object.keys(kind==='alerts'?alerts.minutes:frames).length,'minutes');
+        break;
+      }catch(e){
+        if(i<2){await sleep(1800*(i+1));continue}
+        failures.push(kind);
+        log('::error::Unable to verify '+kind+' for '+day+' '+mode+': '+e.message);
+      }
+    }
+  }
+  if(!failures.length)return;
+  if(env.RUNNER_TEMP&&env.GITHUB_ACTIONS==='true'){
+    const fs=require('node:fs'),path=require('node:path');
+    const dir=path.join(env.RUNNER_TEMP,'monitor-recovery');
+    fs.mkdirSync(dir,{recursive:true});
+    for(const k of failures){
+      const data=k==='tape'?{day,frames}:alerts;
+      if(data)fs.writeFileSync(path.join(dir,k+'-'+day+'-'+mode+'.json'),JSON.stringify(data)+'\n',{mode:0o600});
+    }
+  }
+  throw Error('Unverified session data: '+failures.join(', '));
+}
+
+module.exports={clock,decode,validFrames,collectAuction,save,run,verifySession};
+if(require.main===module)run(process.argv[2]||'probe',{auction:collectAuction,audit:verifySession,alerts:(...args)=>require('./collect-alerts.cjs').collector(...args)}).catch(e=>{
   console.error(e.message);
   process.exitCode=1;
 });
