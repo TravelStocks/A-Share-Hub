@@ -280,6 +280,20 @@ body.inside { height:100vh; height:100dvh; display:flex; flex-direction:column; 
 .item-link:hover strong,.item-link[aria-current=page] strong,.catalog-end a:hover { color:var(--red) }
 .item-link[aria-current=page] strong::after { content:'当前'; font-size:11px; margin-left:8px; font-weight:500 }
 .code { color:var(--secondary); flex-shrink:0 }
+.collection:has(.researchers) { container-type:inline-size }
+.researchers:not(:has(.item:not([hidden]))) { display:none }
+.researchers { border-block:1px solid var(--muted) }
+@container (min-width:446px) {
+  .researchers { display:flex; padding-block:9px }
+  .researchers .item { flex:1; min-width:0; gap:1px; position:relative }
+  .researchers .item+.item { border-top:0 }
+  .researchers .item:not([hidden])~.item { border-left:1px solid var(--rule); padding-left:clamp(10px,3cqi,19px) }
+  .researchers .item-link,#switcher .researchers .item-link { padding:3px 0 }
+  .researchers .item-link span { font-size:12px }
+  .researchers .code { width:32px; height:36px; margin-right:3px }
+  .researchers .code svg { width:17px }
+  .researchers .item-link[aria-current=page] strong::after { content:''; display:inline-block; width:6px; height:6px; vertical-align:middle; background:var(--red); border-radius:50%; margin-left:5px }
+}
 .catalog-end { justify-content:space-between; margin-top:11px; color:var(--text) }
 .catalog-end .action { font-size:13px; font-weight:500 }
 .catalog-end a:last-child svg { transform:rotate(-90deg) }

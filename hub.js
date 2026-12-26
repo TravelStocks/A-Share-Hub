@@ -65,11 +65,12 @@
   const query = $('#query');
   const groups = [...catalog.querySelectorAll('.collection')];
   const normalize = value => value.toLowerCase().replace(/[\s./_-]+/g,'');
-  const items = [...catalog.querySelectorAll('.item')].map(row => ({
-    row, keywords:normalize([row.parentElement.querySelector('h3').textContent,
-      sections.get(row.querySelector('.item-link').dataset.view)?.textContent,
-      row.textContent, row.querySelector('.item-link').dataset.view==='etf'?'ETF 异动':'', row.querySelector('.code').title, row.querySelector('.item-link').dataset.view].join(' '))
-  }));
+  const items = [...catalog.querySelectorAll('.item')].map(row => {
+    const key = row.querySelector('.item-link').dataset.view;
+    const keywords = normalize([row.closest('.collection').querySelector('h3').textContent,
+      sections.get(key)?.textContent, row.textContent, row.dataset.aliases, row.querySelector('.code').title, key].join(' '));
+    return {row, keywords};
+  });
 
   function filter() {
     const needle = normalize(query.value);

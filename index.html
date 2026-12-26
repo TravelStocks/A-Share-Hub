@@ -7,9 +7,9 @@
   <title>A 股交易工作台 · TravelStocks</title>
   <meta name="description" content="盘中监测看板、资金对流、全市场盘面雷达、题材共振雷达、国家队异动、策略研究、交易复盘与交易体系学习。">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hub.css?v=7">
+  <link rel="stylesheet" href="hub.css?v=8">
   <script>try { if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
-  <script defer src="hub.js?v=7"></script>
+  <script defer src="hub.js?v=8"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
@@ -36,7 +36,7 @@
         <a href="./monitor/" data-view="monitor" data-related="radar resonance etf" aria-controls="marketTabs" aria-expanded="false">盘中监测</a>
         <a href="https://travelstocks.github.io/daily-trading-workbench/" data-view="review" data-related="daily">盘后复盘</a>
         <a href="https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/" data-view="period">交割复盘</a>
-        <a href="./masters/" data-view="masters" data-related="moon model value">高手策略</a>
+        <a href="./masters/" data-view="masters" data-related="moon bibabu laiqu model value">高手策略</a>
         <a href="https://travelstocks.github.io/MESSI-10-Trading-System/" data-view="manual" data-related="library auction">交易系统</a>
       </nav>
       <div class="actions">
@@ -166,7 +166,7 @@
                 </a>
                 <a class="icon-btn code" href="https://github.com/TravelStocks/A-Share-Market-Radar" target="_blank" rel="noopener" aria-label="查看题材共振雷达的 GitHub 仓库" title="A-Share-Market-Radar"><svg><use href="#source"/></svg></a>
               </div>
-              <div class="item">
+              <div class="item" data-aliases="ETF 异动">
                 <a class="item-link" data-view="etf" href="https://travelstocks.github.io/ETF-Flow-Monitor/">
                   <strong>国家队异动</strong>
                   <span>宽基 ETF 放量与指数贡献，无法确认交易方身份</span>
@@ -179,16 +179,32 @@
               <div class="item">
                 <a class="item-link" data-view="masters" href="./masters/">
                   <strong>高手策略研究</strong>
-                  <span>乌江望月、比巴卜作手、来去由心的每日择时与选股</span>
+                  <span>对照三套策略的择时、选股与仓位，逐日复盘</span>
                 </a>
                 <a class="icon-btn code" href="https://github.com/TravelStocks/A-Share-Hub/tree/main/masters" target="_blank" rel="noopener" aria-label="查看高手策略研究的源代码" title="A-Share-Hub / masters"><svg><use href="#source"/></svg></a>
               </div>
-              <div class="item">
-                <a class="item-link" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
-                  <strong>乌江望月</strong>
-                  <span>分时监测、模拟仓位与交易计划</span>
-                </a>
-                <a class="icon-btn code" href="https://github.com/TravelStocks/Wujiang-Moon" target="_blank" rel="noopener" aria-label="查看乌江望月的 GitHub 仓库" title="Wujiang-Moon"><svg><use href="#source"/></svg></a>
+              <div class="researchers" role="group" aria-label="高手独立研究站">
+                <div class="item" data-aliases="分时监测 模拟仓位 交易计划">
+                  <a class="item-link" data-view="moon" href="https://travelstocks.github.io/Wujiang-Moon/">
+                    <strong>乌江望月</strong>
+                    <span>分时监测与仓位</span>
+                  </a>
+                  <a class="icon-btn code" href="https://github.com/TravelStocks/Wujiang-Moon" target="_blank" rel="noopener" aria-label="查看乌江望月的 GitHub 仓库" title="Wujiang-Moon"><svg><use href="#source"/></svg></a>
+                </div>
+                <div class="item" data-aliases="比八部左手 比八部作手 比巴卜左手 交易预案 年度回测">
+                  <a class="item-link" data-view="bibabu" href="https://travelstocks.github.io/bibabu-trading-lab/">
+                    <strong>比巴卜作手</strong>
+                    <span>十种战法与回测</span>
+                  </a>
+                  <a class="icon-btn code" href="https://github.com/TravelStocks/bibabu-trading-lab" target="_blank" rel="noopener" aria-label="查看比巴卜作手的 GitHub 仓库" title="bibabu-trading-lab"><svg><use href="#source"/></svg></a>
+                </div>
+                <div class="item" data-aliases="交易预案 仓位测算 放量突破 缩量回踩 历史回测">
+                  <a class="item-link" data-view="laiqu" href="https://travelstocks.github.io/Laiquyouxin-Plan/">
+                    <strong>来去由心</strong>
+                    <span>突破与回踩预案</span>
+                  </a>
+                  <a class="icon-btn code" href="https://github.com/TravelStocks/Laiquyouxin-Plan" target="_blank" rel="noopener" aria-label="查看来去由心的 GitHub 仓库" title="Laiquyouxin-Plan"><svg><use href="#source"/></svg></a>
+                </div>
               </div>
               <div class="item">
                 <a class="item-link" data-view="model" href="https://travelstocks.github.io/Dragon-Performance-model-dashboard/">

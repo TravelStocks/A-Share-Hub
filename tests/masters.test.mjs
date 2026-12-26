@@ -73,7 +73,7 @@ test('历史核验缓存的时间和价格完整',()=>{
 });
 test('既有工具与新策略看板可分别访问',()=>{
   const html=text('index.html');
-  for(const key of ['masters','moon','monitor','radar']){
+  for(const key of ['masters','moon','bibabu','laiqu','monitor','radar']){
     assert.equal(html.split('class="item-link" data-view="'+key+'"').length,2);
   }
   for(const record of JSON.parse(text('masters/catalog.json')))readProfile(record,cn().day);
