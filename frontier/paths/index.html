@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'none'">
+  <title>三人逐日回放 · 高手策略研究</title>
+  <link rel="icon" href="../../mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="daily.css">
+  <script src="daily.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="brand" viewBox="0 0 24 24"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="11" width="5" height="4" rx="1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M12 4l8 8-8 8"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap flex">
+    <a href="../" class="brand"><svg><use href="#brand"/></svg>TravelStocks</a>
+    <a href="../#study" class="back"><svg class="left"><use href="#arrow"/></svg>返回回测检验</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>三人逐日回放</h1><p class="muted">2024.01.02 — 2026.12.25　沪深 A 股 · 723 个交易日 · 历史模拟</p></div>
+    <div class="switch" id="switch" role="group" aria-label="选择决策方案">
+      <button data-key="forward" aria-pressed="true">年度选参</button>
+      <button data-key="vote2" aria-pressed="false">两票确认</button>
+      <button data-key="vote3" aria-pressed="false">三票确认</button>
+      <button data-key="floor" aria-pressed="false">高分筛选</button>
+      <button data-key="refined" aria-pressed="false">分数细分</button>
+    </div>
+  </div>
+  <div id="notice" class="panel loading" role="status">正在载入三个模拟账户…</div>
+  <div hidden id="stage">
+    <section class="panel timeline" aria-label="选择交易日">
+      <div class="toolbar flex">
+        <div class="daypick">
+          <button id="prevDay" aria-label="上一交易日"><svg class="left"><use href="#next"/></svg></button>
+          <input id="date" type="date" aria-label="回放日期" min="2024-01-02" max="2026-12-25">
+          <button id="nextDay" aria-label="下一交易日"><svg><use href="#next"/></svg></button>
+          <span id="weekday"></span>
+        </div>
+        <div class="filters">
+          <select id="execution" aria-label="模拟成交方式">
+            <option value="cap">限量分批</option>
+            <option value="open">开价整单</option>
+          </select>
+          <select id="event" aria-label="按交易动作筛选日期">
+            <option value="all">全部交易日</option>
+            <option value="buy">有开仓</option>
+            <option value="many">至少两套开仓</option>
+            <option value="sell">有减仓或清仓</option>
+            <option value="pause">有周内暂停</option>
+          </select>
+          <button id="lastBuy">最近开仓日</button><button id="last">最新交易日</button>
+        </div>
+      </div>
+      <div id="track" aria-label="三套模拟策略的收盘净值">
+        <svg id="view" role="img" aria-label="初始净值为一的历史走势"></svg>
+        <input type="range" step="1" min="0" max="722" aria-label="沿图表移动交易日" id="cursor">
+      </div>
+      <div class="flex legend"><div id="keys"></div><span id="count"></span></div>
+    </section>
+    <div id="introduction" class="muted"></div>
+    <div id="decisions" aria-live="polite"></div>
+    <section class="panel" id="statsBlock">
+      <header class="sectionhead flex"><h2>156 周成交检验</h2><span id="verdict"></span></header>
+      <div id="statsTable"></div>
+      <p class="footnote">两项目标为周均收益至少 1.8%、周均回撤不低于 −4%。每人独立使用 10 万元。周内以此前周末权益为起点，持仓时在五分钟内按先高后低计算回撤，周均取 156 周算术平均。压力测试均重新撮合。限量分批按四价平均及该根成交量的 1% 成交，卖出剩余部分顺延。</p>
+    </section>
+    <section class="panel" id="experiments">
+      <header class="sectionhead flex"><h2>单项对照</h2><span class="muted">开价整单 · 柱图仅切换年度规则的确认来源</span></header>
+      <div id="controls"></div>
+      <details><summary>参数筛选与事后最高值</summary><div id="boundary"></div></details>
+      <details><summary>乌江望月 · 周均 1.809% 的旧案例经得起成交检验吗？</summary><div id="oldstress"></div></details>
+      <details><summary>来去由心 · 首次突破和回踩后再突破</summary><div id="second"></div></details>
+    </section>
+    <section class="panel" id="resources">
+      <header class="sectionhead flex"><h2>下载与复核</h2><a href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/method.md" class="link" target="_blank" rel="noopener">回测方法与原始出处 ↗</a></header>
+      <div id="links"></div>
+      <p class="footnote">逐日页面不发送交易指令。以上是公开思路的研究模型，成交与仓位均为模拟。历史快照可能含缺档或修订，五分钟线无法还原委托排队。历史数据已多次用于研究，事后筛选的结果有偏乐观的风险。原版计划保持不变。</p>
+    </section>
+    <footer class="flex"><span>仅用于历史策略研究</span><a href="../#study">返回回测检验</a></footer>
+  </div>
+</main>
+</body>
+</html>

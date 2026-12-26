@@ -1,0 +1,209 @@
+{
+  "shape": [
+    1288,
+    5570
+  ],
+  "first": "2021-09-01",
+  "last": "2026-12-25",
+  "offset": 81,
+  "activeDefinition": "收盘价与成交股数均为正。无成交量的行留空，不以停牌零换手替代。",
+  "sources": {
+    "daily.parquet": {
+      "rows": 14223936,
+      "fields": [
+        "stock_code",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "amount"
+      ],
+      "first": "2010-01-04",
+      "last": "2026-12-10",
+      "matchedActive": 6290379,
+      "notActiveOrMismatch": 8693,
+      "offGrid": 7924864
+    },
+    "valuation.parquet": {
+      "rows": 14223936,
+      "fields": [
+        "stock_code",
+        "date",
+        "turn",
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "is_st",
+        "circ_mv"
+      ],
+      "first": "2010-01-04",
+      "last": "2026-12-10"
+    },
+    "daily-extension.parquet": {
+      "rows": 31339,
+      "fields": [
+        "stock_code",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "amount"
+      ],
+      "first": "2026-12-11",
+      "last": "2026-12-18",
+      "matchedActive": 31311,
+      "notActiveOrMismatch": 28,
+      "offGrid": 0
+    },
+    "valuation-extension.parquet": {
+      "rows": 31339,
+      "fields": [
+        "stock_code",
+        "date",
+        "is_st"
+      ],
+      "first": "2026-12-11",
+      "last": "2026-12-18"
+    }
+  },
+  "capSource": {
+    "0": "缺失",
+    "1": "当日直接流通市值",
+    "2": "当日成交股数与原报换手率反推",
+    "3": "沿用历史直接流通股本",
+    "4": "沿用历史换手反推股本"
+  },
+  "priceSource": {
+    "0": "未成交或缺失",
+    "1": "基础日线",
+    "2": "日线增量",
+    "3": "既有市场缓存里的其他活跃日线"
+  },
+  "sourcePeriods": {
+    "1": [
+      "2021-09-01",
+      "2026-09-30"
+    ],
+    "2": [
+      "2026-10-08",
+      "2026-12-10"
+    ],
+    "3": [],
+    "4": [
+      "2026-12-11",
+      "2026-12-25"
+    ]
+  },
+  "reportedPeriod": [
+    "2021-09-01",
+    "2026-12-10"
+  ],
+  "panelYears": {
+    "2021": {
+      "active": 352018,
+      "direct": 352018,
+      "fromTurn": 0,
+      "carried": 0,
+      "missing": 0,
+      "conflict": 2129,
+      "maxAge": 0,
+      "coveragePct": 100.0
+    },
+    "2022": {
+      "active": 1110854,
+      "direct": 1110854,
+      "fromTurn": 0,
+      "carried": 0,
+      "missing": 0,
+      "conflict": 4190,
+      "maxAge": 0,
+      "coveragePct": 100.0
+    },
+    "2023": {
+      "active": 1184457,
+      "direct": 1184457,
+      "fromTurn": 0,
+      "carried": 0,
+      "missing": 0,
+      "conflict": 2711,
+      "maxAge": 0,
+      "coveragePct": 100.0
+    },
+    "2024": {
+      "active": 1233202,
+      "direct": 1220012,
+      "fromTurn": 0,
+      "carried": 0,
+      "missing": 13190,
+      "conflict": 1752,
+      "maxAge": 0,
+      "coveragePct": 98.930427
+    },
+    "2025": {
+      "active": 1248108,
+      "direct": 1244045,
+      "fromTurn": 0,
+      "carried": 0,
+      "missing": 4063,
+      "conflict": 1430,
+      "maxAge": 0,
+      "coveragePct": 99.674467
+    },
+    "2026": {
+      "active": 1236639,
+      "direct": 939012,
+      "fromTurn": 239981,
+      "carried": 57382,
+      "missing": 264,
+      "conflict": 1681,
+      "maxAge": 11,
+      "coveragePct": 99.978652
+    }
+  },
+  "whole": {
+    "active": 6365278,
+    "direct": 6050398,
+    "fromTurn": 239981,
+    "carried": 57382,
+    "missing": 17517,
+    "conflict": 13893,
+    "maxAge": 11,
+    "coveragePct": 99.724804
+  },
+  "backtest": {
+    "active": 3717949,
+    "direct": 3403069,
+    "fromTurn": 239981,
+    "carried": 57382,
+    "missing": 17517,
+    "conflict": 4863,
+    "maxAge": 11,
+    "coveragePct": 99.528853
+  },
+  "tail": {
+    "active": 57386,
+    "direct": 0,
+    "fromTurn": 0,
+    "carried": 57382,
+    "missing": 4,
+    "conflict": 0,
+    "maxAge": 11,
+    "coveragePct": 99.99303
+  },
+  "missingSymbols": 87,
+  "observedStockDays": 6050398,
+  "disagreement": {
+    "over1Percent": 52462,
+    "over5Percent": 13893,
+    "over25Percent": 3308,
+    "medianAbsRelativeError": 1.1801719665527344e-05
+  },
+  "sourceCheckRows": 57382,
+  "ageIsTradingDays": true,
+  "prefixEnd": "2026-12-16",
+  "bonusEvents": 0
+}

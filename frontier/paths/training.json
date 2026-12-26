@@ -1,0 +1,38 @@
+[
+  {
+    "year": 2023,
+    "featuresBegin": "2022-02-08",
+    "lastSignal": "2022-12-23",
+    "lastTarget": "2022-12-30",
+    "firstTest": "2023-01-03",
+    "train": 428448,
+    "test": 453831
+  },
+  {
+    "year": 2024,
+    "featuresBegin": "2022-02-08",
+    "lastSignal": "2023-12-22",
+    "lastTarget": "2023-12-29",
+    "firstTest": "2024-01-02",
+    "train": 881600,
+    "test": 551213
+  },
+  {
+    "year": 2025,
+    "featuresBegin": "2022-11-25",
+    "lastSignal": "2024-12-24",
+    "lastTarget": "2024-12-31",
+    "firstTest": "2025-01-02",
+    "train": 1038253,
+    "test": 789000
+  },
+  {
+    "year": 2026,
+    "featuresBegin": "2023-11-27",
+    "lastSignal": "2025-12-24",
+    "lastTarget": "2025-12-31",
+    "firstTest": "2026-01-05",
+    "train": 1355921,
+    "test": 722854
+  }
+]
