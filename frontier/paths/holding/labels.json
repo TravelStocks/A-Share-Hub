@@ -1,0 +1,496 @@
+{
+  "passed": true,
+  "errors": {},
+  "examples": [],
+  "seed": 775102,
+  "events": 669861,
+  "shape": [
+    669861,
+    2,
+    4
+  ],
+  "complete": 665804,
+  "sampled": 29623,
+  "replayed": 26163,
+  "bySlot": {
+    "0": 8257,
+    "2": 7860,
+    "11": 10046
+  },
+  "labelsChecked": 236984,
+  "maxAbsError": 7.449141609106036e-09,
+  "entryCheck": [
+    {
+      "delay": 0,
+      "accepted": 662088,
+      "rejected": 4313,
+      "bandFail": 427,
+      "limitOrNoPrice": 96,
+      "belowMinLot": 3813,
+      "noVolume": 0
+    },
+    {
+      "delay": 1,
+      "accepted": 535065,
+      "rejected": 131336,
+      "bandFail": 127275,
+      "limitOrNoPrice": 5096,
+      "belowMinLot": 3682,
+      "noVolume": 0
+    }
+  ],
+  "coverage": {
+    "tailBlank": 3460,
+    "incompleteBeforeTail": 597,
+    "factorChangeWithin7": 16650,
+    "dailyVolumeMissingWithin7": 1711
+  },
+  "strata": [
+    {
+      "year": 2022,
+      "slot": 0,
+      "population": 32158,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2022,
+      "slot": 2,
+      "population": 33823,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2022,
+      "slot": 11,
+      "population": 47862,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2023,
+      "slot": 0,
+      "population": 27851,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2023,
+      "slot": 2,
+      "population": 29582,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2023,
+      "slot": 11,
+      "population": 39502,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2024,
+      "slot": 0,
+      "population": 37102,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2024,
+      "slot": 2,
+      "population": 34192,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2024,
+      "slot": 11,
+      "population": 57236,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2025,
+      "slot": 0,
+      "population": 48865,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2025,
+      "slot": 2,
+      "population": 46446,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2025,
+      "slot": 11,
+      "population": 60085,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2026,
+      "slot": 0,
+      "population": 54485,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2026,
+      "slot": 2,
+      "population": 50365,
+      "ordinary": 300,
+      "star": 120
+    },
+    {
+      "year": 2026,
+      "slot": 11,
+      "population": 66847,
+      "ordinary": 300,
+      "star": 120
+    }
+  ],
+  "buys": [
+    {
+      "filled": 25243,
+      "fees": 1912382.0296297474,
+      "minCommission": 1313,
+      "vwapBeyondBand": 2767,
+      "aboveNotional": 431,
+      "maxParticipation": 0.01,
+      "rejected": 920,
+      "vwapClipped": 20
+    },
+    {
+      "filled": 19867,
+      "fees": 1431344.8038615407,
+      "minCommission": 1244,
+      "vwapBeyondBand": 2134,
+      "aboveNotional": 205,
+      "maxParticipation": 0.01,
+      "rejected": 6296,
+      "vwapClipped": 21
+    }
+  ],
+  "sales": [
+    [
+      {
+        "fees": 2634043.5810577706,
+        "minCommission": 1591,
+        "maxParticipation": 0.01,
+        "adjusted": 2226,
+        "noVolume": 385,
+        "limitDown": 121,
+        "insufficientLot": 0,
+        "multiFill": 337,
+        "fills": 25504,
+        "clipped": 161,
+        "closed": 25111,
+        "vwapClipped": 154,
+        "unclosed": 132
+      },
+      {
+        "fees": 2678880.95762411,
+        "minCommission": 17593,
+        "maxParticipation": 0.01,
+        "adjusted": 2260,
+        "noVolume": 403,
+        "limitDown": 229,
+        "insufficientLot": 368,
+        "multiFill": 12522,
+        "fills": 47338,
+        "clipped": 302,
+        "closed": 25103,
+        "vwapClipped": 3662,
+        "unclosed": 140
+      },
+      {
+        "fees": 2674721.8982926994,
+        "minCommission": 18843,
+        "maxParticipation": 0.01,
+        "adjusted": 4674,
+        "noVolume": 631,
+        "limitDown": 299,
+        "insufficientLot": 387,
+        "multiFill": 12870,
+        "fills": 48492,
+        "clipped": 521,
+        "closed": 24974,
+        "vwapClipped": 3357,
+        "unclosed": 269
+      },
+      {
+        "fees": 2645749.1688284776,
+        "minCommission": 20536,
+        "maxParticipation": 0.01,
+        "adjusted": 9605,
+        "noVolume": 911,
+        "limitDown": 355,
+        "insufficientLot": 412,
+        "multiFill": 13205,
+        "fills": 49689,
+        "clipped": 755,
+        "closed": 24649,
+        "vwapClipped": 2671,
+        "unclosed": 594
+      }
+    ],
+    [
+      {
+        "fees": 1973565.513808829,
+        "minCommission": 2253,
+        "maxParticipation": 0.01,
+        "adjusted": 1783,
+        "noVolume": 301,
+        "limitDown": 82,
+        "insufficientLot": 7,
+        "multiFill": 1134,
+        "fills": 21147,
+        "clipped": 101,
+        "closed": 19762,
+        "vwapClipped": 284,
+        "unclosed": 105
+      },
+      {
+        "fees": 2001964.9485421968,
+        "minCommission": 12640,
+        "maxParticipation": 0.01,
+        "adjusted": 1811,
+        "noVolume": 310,
+        "limitDown": 154,
+        "insufficientLot": 229,
+        "multiFill": 9998,
+        "fills": 35188,
+        "clipped": 180,
+        "closed": 19758,
+        "vwapClipped": 2227,
+        "unclosed": 109
+      },
+      {
+        "fees": 2000274.1631679256,
+        "minCommission": 13671,
+        "maxParticipation": 0.01,
+        "adjusted": 3800,
+        "noVolume": 473,
+        "limitDown": 211,
+        "insufficientLot": 261,
+        "multiFill": 10224,
+        "fills": 36096,
+        "clipped": 334,
+        "closed": 19663,
+        "vwapClipped": 2134,
+        "unclosed": 204
+      },
+      {
+        "fees": 1978176.259980168,
+        "minCommission": 14654,
+        "maxParticipation": 0.01,
+        "adjusted": 7803,
+        "noVolume": 705,
+        "limitDown": 255,
+        "insufficientLot": 278,
+        "multiFill": 10398,
+        "fills": 36759,
+        "clipped": 497,
+        "closed": 19392,
+        "vwapClipped": 1701,
+        "unclosed": 475
+      }
+    ]
+  ],
+  "quarters": [
+    {
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2022-12-21",
+      "lastLabel": "2022-12-30",
+      "first": "2023-01-03",
+      "end": "2023-03-31",
+      "sample": 111683,
+      "live": 26096
+    },
+    {
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-03-22",
+      "lastLabel": "2023-03-31",
+      "first": "2023-04-03",
+      "end": "2023-06-30",
+      "sample": 136869,
+      "live": 27290
+    },
+    {
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-06-19",
+      "lastLabel": "2023-06-30",
+      "first": "2023-07-03",
+      "end": "2023-09-28",
+      "sample": 163965,
+      "live": 21293
+    },
+    {
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-09-19",
+      "lastLabel": "2023-09-28",
+      "first": "2023-10-09",
+      "end": "2023-12-29",
+      "sample": 186678,
+      "live": 22256
+    },
+    {
+      "firstTrain": "2022-02-08",
+      "lastTrain": "2023-12-20",
+      "lastLabel": "2023-12-29",
+      "first": "2024-01-02",
+      "end": "2024-03-29",
+      "sample": 208292,
+      "live": 31352
+    },
+    {
+      "firstTrain": "2022-03-10",
+      "lastTrain": "2024-03-20",
+      "lastLabel": "2024-03-29",
+      "first": "2024-04-01",
+      "end": "2024-06-28",
+      "sample": 228251,
+      "live": 24198
+    },
+    {
+      "firstTrain": "2022-06-09",
+      "lastTrain": "2024-06-19",
+      "lastLabel": "2024-06-28",
+      "first": "2024-07-01",
+      "end": "2024-09-30",
+      "sample": 224016,
+      "live": 24788
+    },
+    {
+      "firstTrain": "2022-09-07",
+      "lastTrain": "2024-09-19",
+      "lastLabel": "2024-09-30",
+      "first": "2024-10-08",
+      "end": "2024-12-31",
+      "sample": 202573,
+      "live": 48192
+    },
+    {
+      "firstTrain": "2022-12-09",
+      "lastTrain": "2024-12-20",
+      "lastLabel": "2024-12-31",
+      "first": "2025-01-02",
+      "end": "2025-03-31",
+      "sample": 227320,
+      "live": 34977
+    },
+    {
+      "firstTrain": "2023-03-08",
+      "lastTrain": "2025-03-20",
+      "lastLabel": "2025-03-31",
+      "first": "2025-04-01",
+      "end": "2025-06-30",
+      "sample": 237879,
+      "live": 33489
+    },
+    {
+      "firstTrain": "2023-06-06",
+      "lastTrain": "2025-06-19",
+      "lastLabel": "2025-06-30",
+      "first": "2025-07-01",
+      "end": "2025-09-30",
+      "sample": 244005,
+      "live": 47735
+    },
+    {
+      "firstTrain": "2023-09-08",
+      "lastTrain": "2025-09-19",
+      "lastLabel": "2025-09-30",
+      "first": "2025-10-09",
+      "end": "2025-12-31",
+      "sample": 265772,
+      "live": 39195
+    },
+    {
+      "firstTrain": "2023-12-11",
+      "lastTrain": "2025-12-22",
+      "lastLabel": "2025-12-31",
+      "first": "2026-01-05",
+      "end": "2026-03-31",
+      "sample": 283586,
+      "live": 44240
+    },
+    {
+      "firstTrain": "2024-03-07",
+      "lastTrain": "2026-03-20",
+      "lastLabel": "2026-03-31",
+      "first": "2026-04-01",
+      "end": "2026-06-30",
+      "sample": 301696,
+      "live": 50303
+    },
+    {
+      "firstTrain": "2024-06-06",
+      "lastTrain": "2026-06-18",
+      "lastLabel": "2026-06-30",
+      "first": "2026-07-01",
+      "end": "2026-09-30",
+      "sample": 319678,
+      "live": 46909
+    },
+    {
+      "firstTrain": "2024-09-06",
+      "lastTrain": "2026-09-18",
+      "lastLabel": "2026-09-30",
+      "first": "2026-10-08",
+      "end": "2026-12-25",
+      "sample": 351361,
+      "live": 33705
+    }
+  ],
+  "policy": {
+    "signalTime": [
+      "09:35",
+      "09:45",
+      "14:45"
+    ],
+    "lags": [
+      0,
+      1
+    ],
+    "sellDayAndBar": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        42
+      ],
+      [
+        4,
+        42
+      ]
+    ],
+    "notional": 70000,
+    "participation": 0.01,
+    "feeFloor": 5,
+    "clip": 0.25,
+    "rejection": "zero",
+    "unclosed": "missing",
+    "lastDaysExcluded": 7
+  },
+  "notes": [
+    "每个交易年和信号时段按是否科创板抽样，另覆盖全部七日内复权变更、日线无量、末尾与其余缺标签事件。",
+    "按买入日等效股数结算分批卖出，收益以七万元为分母。每个退出标签都单独扣费，不能将各退出情形的费用相加作为账户费用。",
+    "无成交和无报价的分时空档统一顺延，无法据此区分停牌与数据缺失。未成交的入场记零，七日内未清仓记缺失。",
+    "成交均价越过开价带仍成交，七万元是下单基数，实际成本可超过此值。"
+  ],
+  "hashes": {
+    "ids.i32": "75222a8152883ddb6003900c82c545f49efb917a34702996d50f5d2a5fdef4b9",
+    "outcomes.npy": "cc7868213565eb4e7224d6377fbb91340f0d446e8611fd6064cb7bcc992b9de4",
+    "training.json": "d348449ce1017338ee6e9a9b7617ccc12dad5d6e2aed7dfb59ac02fd3aaeeb08"
+  }
+}

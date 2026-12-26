@@ -1,0 +1,128 @@
+.heading nav { flex-wrap:wrap }
+h1,h2 { letter-spacing:.02em }
+.link, .mode label, #quarters b { color:var(--accent) }
+.mode { justify-content:flex-start; gap:18px; margin-bottom:14px }
+.mode p { flex:1 1 270px; font-size:14px; color:var(--body) }
+label { display:flex; align-items:center; gap:12px; font-size:14px }
+select { min-height:42px; font-weight:550 }
+#systems { display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+#systems button { display:block; padding:16px 18px; text-align:left; border-radius:12px }
+#systems button[aria-pressed=true] { box-shadow:inset 3px 0 var(--accent); border-color:var(--accent); background:color-mix(in srgb,var(--accent) 5%,var(--surface)) }
+#systems strong { font:700 19px/1.5 var(--serif) }
+#systems button[aria-pressed=true] strong { color:var(--accent) }
+#systems .flex { gap:4px }
+#systems small b { font-weight:600; color:var(--body) }
+.primary { display:flex; align-items:baseline; gap:12px; margin:5px 0 }
+.primary b { font-size:26px; letter-spacing:-.02em }
+.aim { font-size:13px; color:var(--gold); margin:4px 0 -12px }
+.toggles { display:flex; gap:4px; padding:3px; border-radius:9px; border:1px solid var(--line); background:var(--pale) }
+.toggles button { padding:6px 12px; min-height:34px; border-color:transparent; background:none; color:var(--minor); font-size:14px }
+.toggles [aria-pressed=true] { background:var(--surface); border-color:var(--line); color:var(--accent); font-weight:600 }
+#contribution,#checks,#orderControls,#position,#quarters,#files,#movement { margin-inline:var(--pad) }
+#contribution,#checks,#quarters,#files { padding-bottom:20px }
+.axis { display:grid; grid-template-columns:100px 1fr 135px 135px; gap:14px; align-items:center; min-height:39px; font-size:15px; text-align:right }
+.axis>span:first-child { text-align:left }
+.axis>span:last-child,.hint { color:var(--minor) }
+.hint { font-size:13px; min-height:32px; background:var(--pale); padding:0 12px; margin:0 -12px; border-radius:6px }
+.hint>span:nth-child(2) { text-align:center }
+.axis svg { width:100%; height:35px; stroke:none; fill:currentColor }
+.axis path { stroke:var(--line); stroke-width:.25 }
+.axis .previous { color:var(--minor); opacity:.42 }
+.axis:nth-child(6) { font-weight:700; border-top:1px solid var(--line) }
+.band { display:flex; align-items:center; gap:6px 24px; flex-wrap:wrap; padding:11px 14px; background:var(--pale); border-radius:8px; font-size:14px; margin-top:14px }
+.band span { white-space:nowrap }
+#matrix { overflow:auto }
+#matrix table { min-width:0 }
+#matrix td,#matrix th { padding-block:0 }
+#matrix th:last-child, #matrix td:last-child { padding-right:var(--pad) }
+#matrix .group th { padding-block:7px; font-size:13px; color:var(--minor); background:var(--pale); font-weight:500 }
+#matrix thead th { padding-block:9px }
+#matrix button { padding:4px 0; border:0; background:none }
+#matrix button:hover { text-decoration:underline; text-underline-offset:4px }
+#matrix td button { min-width:75px; justify-content:flex-end }
+#checks { padding-top:18px; border-top:1px solid var(--line) }
+.stress { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:12px 0 }
+.stress b { font-size:17px }
+.stress small,#quarters small { display:block }
+#checks p,#position p,#movement p { line-height:1.8; color:var(--body); font-size:14px; margin:7px 0 }
+details { padding:10px 14px; margin-top:14px; background:var(--pale); border-radius:8px; font-size:14px }
+summary { cursor:pointer; font-weight:600 }
+#movement p { margin-top:0 }
+#orderControls { display:flex; align-items:center; gap:8px; margin-block:14px 18px }
+#orderControls button { font-size:22px; min-width:44px; padding:4px }
+#orderControls select { min-height:44px }
+#position .band { margin-bottom:10px }
+.order { display:grid; grid-template-columns:1.1fr .7fr 1.45fr 1fr; gap:6px; padding:10px 0; border-top:1px solid var(--hair); font-size:14px }
+.order small { text-align:right }
+#quarters details>div { margin-top:10px; padding-top:10px; border-top:1px solid var(--line) }
+#files div { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; font-size:14px }
+#files b { min-width:250px }
+@media(max-width:980px){
+ #systems button { padding:12px }
+ #systems small { font-size:12px }
+ .stress { grid-template-columns:repeat(3,1fr) }
+ .axis { grid-template-columns:78px 1fr 106px 106px }
+ .aim { margin:10px 0 -10px; gap:2px }
+ .order { grid-template-columns:1fr .55fr 1.3fr .85fr; font-size:13px }
+ .order small { font-size:12px }
+}
+@media(max-width:720px){
+ .heading,.mode { gap:6px }
+ .heading nav { gap:10px; width:100%; justify-content:space-between; font-size:14px }
+ .mode label { width:100%; justify-content:space-between }
+ #systems { gap:7px; grid-template-columns:1fr }
+ #systems button { display:grid; grid-template-columns:32% 30% 38%; align-items:center; padding:9px 10px; gap:0 }
+ #systems .flex, #systems .primary { display:block; margin:0 }
+ #systems .flex:last-child { text-align:right }
+ #systems strong { font-size:16px }
+ #systems small { display:block; white-space:nowrap }
+ .primary b { font-size:17px }
+ .aim { margin-bottom:-15px }
+ .sectionhead.flex { gap:8px }
+ h2 { font-size:19px }
+ .axis { grid-template-columns:56px 1fr 86px 86px; gap:3px; font-size:12px; min-height:36px }
+ .hint { padding-inline:5px; margin:0 -5px }
+ .hint>span:nth-child(2) { visibility:hidden }
+ .band { padding:9px; gap:5px 12px; font-size:13px }
+ #matrix :is(td,th,button) { padding-inline:3px; font-size:12px }
+ #matrix td button { min-width:0 }
+ #matrix tr th:first-child { padding-left:7px }
+ #matrix tr :last-child { padding-right:5px }
+ #matrix tr.group th { padding-left:8px }
+ .stress b { font-size:15px }
+ .order { grid-template-columns:1.2fr .8fr }
+ .order b { text-align:right }
+ #orderControls { gap:5px }
+ #orderControls select { flex:1; font-size:13px; padding-inline:4px }
+ #files div { gap:0 14px }
+ #files b { width:100% }
+ #files a { font-size:13px }
+ #position .flex { gap:3px; font-size:14px }
+}
+@media(max-width:385px){
+ .axis { grid-template-columns:50px 1fr 75px 75px; font-size:11px }
+ #systems button { grid-template-columns:29% 28% 43%; padding-inline:6px }
+ #systems strong,.primary b { font-size:14px }
+ #systems small { font-size:11px }
+ .order { font-size:12px }
+}
+
+.tileRow { display:grid; grid-template-columns:76px repeat(8,minmax(0,1fr)); gap:5px; align-items:center; padding:3px 0; font-size:13px; text-align:center; color:var(--minor) }
+.tileRow button { padding:5px 0; min-height:38px; color:var(--ink); border-color:transparent; border-radius:5px }
+.tileRow button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:1px; font-weight:700 }
+.tileRow span:first-child { text-align:left }
+.up1 { background:color-mix(in srgb,var(--red) 10%,var(--surface)) }
+.up2 { background:color-mix(in srgb,var(--red) 23%,var(--surface)) }
+.up3 { background:color-mix(in srgb,var(--red) 40%,var(--surface)) }
+.down1 { background:color-mix(in srgb,var(--green) 10%,var(--surface)) }
+.down2 { background:color-mix(in srgb,var(--green) 23%,var(--surface)) }
+.down3 { background:color-mix(in srgb,var(--green) 40%,var(--surface)) }
+.tileRow .missing { background:var(--pale); color:var(--minor) }
+#gridView { overflow-x:auto; margin-inline:var(--pad); padding:3px }
+#tiles { min-width:668px }
+#cellData { margin:14px var(--pad) 20px; font-size:14px; line-height:1.75; color:var(--body) }
+#cellData p+p { margin-top:8px }
+@media(max-width:800px){
+ .tileRow span:first-child { position:sticky; left:0; z-index:1; background:var(--surface); display:grid; align-items:center; height:100% }
+ #gridView::after { content:"左右滑动查看其余列"; font-size:12px; color:var(--minor); display:block; position:sticky; left:0; margin-top:6px }
+}

@@ -95,7 +95,7 @@ summary span { color:var(--minor); font-size:13px; font-weight:400; margin-left:
   .heading { padding:18px 0 10px; gap:2px }
   .switchline { gap:8px }
   .switchline label, .tools { width:100%; justify-content:space-between }
-  .tools { gap:8px; border-bottom:1px solid var(--line) }
+  .tools { gap:5px; font-size:13px; border-bottom:1px solid var(--line) }
   #accounts { gap:7px; grid-template-columns:1fr }
   #accounts button { display:grid; grid-template-columns:32% 30% 38%; align-items:center; padding:9px 10px; gap:0 }
   #accounts .flex, #accounts .focus { display:block; margin:0 }

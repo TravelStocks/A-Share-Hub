@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>持仓与卖点 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="./holding.css">
+  <script src="./holding.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a href="../../" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a href="../events/" class="back">← 入场时机检验</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>持仓与卖点</h1><p class="muted">2024.01.02 — 2026.12.25　沪深 A 股 · 156 周历史模拟</p></div>
+    <nav aria-label="页面导航"><a href="#mix">盈亏来源</a><a href="#variants">方案对比</a><a href="#logbook">逐笔回放</a><a href="#environment">环境测试</a></nav>
+  </div>
+  <section id="status" class="loading panel" role="status">正在对齐持仓和成交记录…</section>
+  <div id="body" hidden>
+    <div class="flex mode"><label>卖出方案 <select id="mode" aria-label="卖出方案"></select></label><p id="basis"></p></div>
+    <div id="systems" role="group" aria-label="交易系统选择"></div>
+    <div class="flex aim"><p id="aim"></p><a class="link" id="rules" href="../events/#logic">上轮七项规则 →</a></div>
+    <section id="mix" class="panel">
+      <div class="flex sectionhead"><div><h2>盈利来自哪段持仓？</h2><p id="subtitle" class="muted"></p></div>
+        <div class="toggles" role="group" aria-label="贡献口径"><button data-unit="amounts" aria-pressed="true">累计金额</button><button data-unit="mean" aria-pressed="false">平均每笔</button></div>
+      </div>
+      <div id="contribution"></div>
+      <p class="footnote">买入日从成交均价计至收盘。隔夜从前收计至下一交易日首个可见开价，跨日累计。其余为后续交易日开盘至卖出或收盘。费用含滑点。平均每笔按开仓前账户权益计算。</p>
+    </section>
+    <section id="variants" class="panel">
+      <div class="flex sectionhead"><div><h2>13 种方案对照</h2><p class="muted">点击方案查看这三个账户的周均收益、风险和交易记录。</p></div>
+        <label>表中指标 <select id="measure" aria-label="表中指标"><option value="ret">周均收益</option><option value="dd">周均回撤</option><option value="mdd">全程最大回撤</option><option value="worst">最深周内回撤</option><option value="total">累计收益</option><option value="delay">晚五分钟成交</option><option value="cost">双倍滑点</option></select></label>
+      </div>
+      <div id="matrix"></div>
+      <div id="checks"></div>
+    </section>
+    <section id="logbook" class="panel">
+      <div class="sectionhead flex"><div><h2>逐笔持仓回放</h2><p class="muted" id="ledgerTitle"></p></div>
+        <label>交易排序 <select id="sort" aria-label="交易排序"><option value="new">最近开仓</option><option value="loss">亏损最大</option><option value="win">盈利最大</option><option value="held">持仓最长</option></select></label>
+      </div>
+      <div id="movement"></div>
+      <div id="orderControls"><button id="prev" aria-label="上一笔">‹</button><select id="trade" aria-label="选择一笔交易"></select><button id="next" aria-label="下一笔">›</button></div>
+      <div id="position" aria-live="polite"></div>
+      <div id="quarters"></div>
+    </section>
+    <section id="environment" class="panel">
+      <div class="sectionhead flex"><div><h2>环境门槛变动后，结果还好吗？</h2><p class="muted" id="surfaceTitle"></p></div>
+        <label>周均收益 <select id="surfaceType"><option value="0">基础模拟中位数</option><option value="2">延迟五分钟中位数</option><option value="1">双倍滑点中位数</option><option value="peak">回撤合格的最高值</option><option value="robust">五种条件下的保守值</option></select></label>
+      </div>
+      <p class="footnote">行是上涨占比下限，列是市场平均涨幅上限。点击色块比较。中位数要求筛选前后都至少清仓 72 次。最高值和保守值另要求周均回撤不低于 −4%。保守值按五种条件中最低的周均收益排名。每格最多 144 组，样本不足时不显示数值。此项为事后探索，独立于所选卖出方案。</p>
+      <div id="gridView"><div id="tiles"></div></div>
+      <div id="cellData" aria-live="polite"></div>
+    </section>
+    <section id="download" class="panel">
+      <div class="flex sectionhead"><h2>数据与核验</h2><a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/holding/method.md" target="_blank" rel="noopener">查看方法与源码 ↗</a></div>
+      <div id="files"></div>
+      <p class="footnote">按五分钟均价估算，买卖各限时段成交股数的 1%。历史数据有缺档，未还原真实排队。人物名称用于区分研究思路，模拟记录无法证明本人交易或预期收益。反复使用同一段历史有选择偏差。</p>
+    </section>
+    <footer class="flex"><span>TravelStocks · 历史研究</span><a href="../">返回三人逐日回放 →</a></footer>
+  </div>
+</main>
+</body>
+</html>

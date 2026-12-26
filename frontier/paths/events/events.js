@@ -58,6 +58,8 @@
    }).join('');
    $('#target').textContent='目标为周均收益 ≥ 1.8%，周均回撤 ≥ −4%。平均回撤不能代表单周的最大风险。';
    $('.brand').href='../../?who='+id;
+   const holding=$('#holding');
+   if(holding)holding.href='../holding/?id='+id;
  }
  function intensity(v){
    if(!v)return 'flat';
@@ -165,7 +167,11 @@
      id=nextId;mode=nextMode;
      cards();heat();show(reset?-1:w);paired();details();
      $('#content').hidden=false;$('#notice').hidden=true;
-     if(scroll)$('.switchline').scrollIntoView({block:'start'});
+     if(location.hash==='#logic'&&!scroll){
+     $('#logic').open=true;
+     requestAnimationFrame(()=>$('#logic').scrollIntoView({block:'start'}));
+   }
+   if(scroll)$('.switchline').scrollIntoView({block:'start'});
    }catch(e){
      if(nonce!==counter)return;
      $('#content').hidden=true;$('#notice').hidden=false;
