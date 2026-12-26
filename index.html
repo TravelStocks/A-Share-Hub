@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f7f3">
   <title>A 股交易工作台 · TravelStocks</title>
-  <meta name="description" content="盘中监测看板、资金对流、全市场盘面雷达、题材共振雷达、ETF 异动、策略研究、交易复盘与交易体系学习。">
+  <meta name="description" content="盘中监测看板、资金对流、全市场盘面雷达、题材共振雷达、国家队异动、策略研究、交易复盘与交易体系学习。">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="hub.css?v=6">
+  <link rel="stylesheet" href="hub.css?v=7">
   <script>try { if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
-  <script defer src="hub.js?v=6"></script>
+  <script defer src="hub.js?v=7"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
@@ -21,6 +21,7 @@
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
     <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m4.8-.8A8.3 8.3 0 1 0 20 14"/></symbol>
+    <symbol id="funds" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
     <symbol id="market" viewBox="0 0 24 24"><path d="M5 4v4m0 9v3m7-17v2m0 10v3m7-10v2m0 8v3"/><rect x="3" y="8" width="4" height="9" rx=".7"/><rect x="10" y="5" width="4" height="10" rx=".7"/><rect x="17" y="10" width="4" height="8" rx=".7"/></symbol>
     <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-9 2 2h3"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/></symbol>
@@ -32,7 +33,7 @@
     <div class="wrap topbar">
       <a id="brand" class="brand" href="./" data-view="home" aria-label="TravelStocks 总览" title="返回总览"><img src="mark.svg" width="36" height="36" alt="">TravelStocks</a>
       <nav aria-label="主导航">
-        <a href="./monitor/" data-view="monitor" data-related="radar resonance etf">盘中监测</a>
+        <a href="./monitor/" data-view="monitor" data-related="radar resonance etf" aria-controls="marketTabs" aria-expanded="false">盘中监测</a>
         <a href="https://travelstocks.github.io/daily-trading-workbench/" data-view="review" data-related="daily">盘后复盘</a>
         <a href="https://travelstocks.github.io/weekly-monthly-quarterly-yearly-trading-review/" data-view="period">交割复盘</a>
         <a href="./masters/" data-view="masters" data-related="moon model value">高手策略</a>
@@ -42,6 +43,14 @@
         <a class="action" id="browse" href="#apps"><svg><use href="#tiles"/></svg>全部应用</a>
         <a id="direct" class="action" target="_blank" rel="noopener" hidden><svg><use href="#out"/></svg>打开原站</a>
         <button id="theme" class="icon-btn" type="button" aria-label="切换深色模式" title="切换深色模式" hidden><svg><use href="#moon"/></svg></button>
+      </div>
+    </div>
+    <div id="marketTabs" role="navigation" aria-label="盘中监测工具" hidden>
+      <div class="market-links">
+        <a href="#monitor" data-view="monitor"><svg aria-hidden="true"><use href="#tiles"/></svg>综合看板</a>
+        <a href="#radar" data-view="radar"><svg aria-hidden="true"><use href="#market"/></svg>盘面雷达</a>
+        <a href="#resonance" data-view="resonance"><svg aria-hidden="true"><use href="#pulse"/></svg>题材共振雷达</a>
+        <a href="#etf" data-view="etf" title="观察宽基 ETF 放量，无法确认交易方身份"><svg aria-hidden="true"><use href="#funds"/></svg>国家队异动</a>
       </div>
     </div>
   </header>
@@ -96,11 +105,11 @@
           <a class="entry" data-view="etf" href="https://travelstocks.github.io/ETF-Flow-Monitor/">
             <span class="label">03 <i></i> 资金观察</span>
             <img alt="" src="etf.svg" width="222" height="140">
-            <h2>ETF 异动</h2>
-            <p>追踪宽基 ETF 分钟放量，查看各指数的贡献与买卖线索。</p>
+            <h2>国家队异动</h2>
+            <p>观察宽基 ETF 分钟放量与指数贡献，交易方身份无法确认。</p>
             <span class="go">查看异动<svg><use href="#next"/></svg></span>
           </a>
-          <a class="icon-btn pop" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" aria-label="在新标签页打开 ETF 异动原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
+          <a class="icon-btn pop" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" aria-label="在新标签页打开国家队异动原站" title="新标签页打开原站"><svg><use href="#out"/></svg></a>
         </article>
         <article class="card moon">
           <a class="entry" data-view="masters" href="./masters/">
@@ -159,10 +168,10 @@
               </div>
               <div class="item">
                 <a class="item-link" data-view="etf" href="https://travelstocks.github.io/ETF-Flow-Monitor/">
-                  <strong>ETF 异动</strong>
-                  <span>宽基 ETF 放量、指数贡献与买卖线索</span>
+                  <strong>国家队异动</strong>
+                  <span>宽基 ETF 放量与指数贡献，无法确认交易方身份</span>
                 </a>
-                <a class="icon-btn code" href="https://github.com/TravelStocks/ETF-Flow-Monitor" target="_blank" rel="noopener" aria-label="查看ETF 异动的 GitHub 仓库" title="ETF-Flow-Monitor"><svg><use href="#source"/></svg></a>
+                <a class="icon-btn code" href="https://github.com/TravelStocks/ETF-Flow-Monitor" target="_blank" rel="noopener" aria-label="查看国家队异动的 GitHub 仓库" title="ETF-Flow-Monitor"><svg><use href="#source"/></svg></a>
               </div>
             </section>
             <section class="collection">

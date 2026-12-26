@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f8f7f3">
 <title>盘中监测 · TravelStocks</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="board.css?v=1">
+<link rel="stylesheet" href="board.css?v=2">
 <link rel="stylesheet" href="effects.css?v=1">
 <script>try{if(localStorage.getItem('ashare-hub:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script defer src="https://travelstocks.github.io/A-Share-Market-Radar/online/plates.js?v=9dbc501363fc"></script>
@@ -18,7 +18,7 @@
 <script defer src="effect-model.js?v=1"></script>
 <script defer src="effect-feed.js?v=1"></script>
 <script defer src="effects.js?v=1"></script>
-<script defer src="board.js?v=2"></script>
+<script defer src="board.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -33,6 +33,9 @@
     <button class="tool" id="wide" title="切换全屏" aria-label="切换全屏"><i data-i="expand"></i></button>
   </div>
 </header>
+<nav id="toolLinks" aria-label="盘中监测工具" hidden>
+  <a href="../#radar">盘面雷达</a><a href="../#resonance">题材共振雷达</a><a href="../#etf" title="监测宽基 ETF 放量，无法确认交易方身份">国家队异动</a>
+</nav>
 <div id="notice" role="status" hidden></div>
 <div id="waiting"><span></span>正在读取盘面…</div>
 <section id="stats" hidden aria-label="市场概览"></section>
@@ -63,7 +66,7 @@
     <div class="cols names" id="poolHead"></div><div class="scroll" id="stocks"></div>
   </section>
   <section class="box funds">
-    <div class="heading"><h2><i data-i="layers"></i>宽基 ETF</h2><span id="etfTime" class="hint"></span><a id="etfLink" class="external" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" title="打开 ETF 异动原站" aria-label="打开 ETF 异动原站"><i data-i="out"></i></a></div>
+    <div class="heading"><h2><i data-i="layers"></i>国家队异动</h2><span id="etfTime" class="hint"></span><a id="etfLink" class="external" href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener" title="打开国家队异动原站" aria-label="打开国家队异动原站"><i data-i="out"></i></a></div>
     <div class="cols etfs" id="etfHead"><button data-etf="name">样本</button><button data-etf="pct">涨幅</button><button data-etf="amount5">5 分额</button><button data-etf="ratio5" title="近 5 分成交额与前四日同期中位数之比">同期倍数</button><button data-etf="events">异动</button></div>
     <div class="scroll" id="etfs"></div>
   </section>

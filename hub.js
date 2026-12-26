@@ -7,6 +7,45 @@
     const related = link.dataset.related?.split(' ') || [];
     for (const key of [link.dataset.view, ...related]) sections.set(key, link);
   }
+  const marketHome = sections.get('monitor');
+  const marketTabs = $('#marketTabs');
+  const tools = [...marketTabs.querySelectorAll('a[data-view]')];
+  let inMarket = false, closeTimer;
+  function showTools(open) {
+    clearTimeout(closeTimer);
+    marketTabs.hidden = !open && !inMarket;
+    marketTabs.classList.toggle('floating', !inMarket);
+    marketHome.setAttribute('aria-expanded',String(!marketTabs.hidden));
+    if (!marketTabs.hidden && !inMarket) {
+      marketTabs.style.setProperty('--left',Math.max(8, marketHome.getBoundingClientRect().left - 14)+'px');
+    }
+  }
+  function dismissTools() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!marketTabs.contains(document.activeElement)) showTools(false);
+    },140);
+  }
+  marketHome.addEventListener('pointerenter',e => { if(e.pointerType==='mouse') showTools(true); });
+  marketHome.addEventListener('pointerleave',dismissTools);
+  marketTabs.addEventListener('pointerenter',()=>clearTimeout(closeTimer));
+  marketTabs.addEventListener('pointerleave',dismissTools);
+  marketTabs.addEventListener('focusout',dismissTools);
+  marketHome.addEventListener('keydown',e => {
+    if(e.key!=='ArrowDown')return;
+    e.preventDefault();
+    showTools(true);
+    (marketTabs.querySelector('[aria-current]')||tools[0]).focus();
+  });
+  document.addEventListener('keydown',e => {
+    if(e.key==='Escape'&&!marketTabs.hidden&&!inMarket){
+      if(marketTabs.contains(document.activeElement))marketHome.focus();
+      showTools(false);
+    }
+  });
+  document.addEventListener('pointerdown',e => {
+    if(!inMarket&&!marketTabs.contains(e.target)&&!marketHome.contains(e.target))showTools(false);
+  });
   const entries = [...document.querySelectorAll('.item-link[data-view]')];
   const views = new Map(entries.map(a => [a.dataset.view, {
     href:a.href, title:a.querySelector('strong').textContent.trim()
@@ -29,7 +68,7 @@
   const items = [...catalog.querySelectorAll('.item')].map(row => ({
     row, keywords:normalize([row.parentElement.querySelector('h3').textContent,
       sections.get(row.querySelector('.item-link').dataset.view)?.textContent,
-      row.textContent, row.querySelector('.code').title, row.querySelector('.item-link').dataset.view].join(' '))
+      row.textContent, row.querySelector('.item-link').dataset.view==='etf'?'ETF 异动':'', row.querySelector('.code').title, row.querySelector('.item-link').dataset.view].join(' '))
   }));
 
   function filter() {
@@ -172,7 +211,9 @@
     frame = null;
     const selected = views.get(key);
     const shortcut = standalone ? $('#brand') : sections.get(key);
-    for(const link of [$('#brand'),...nav,...entries]) {
+    inMarket = shortcut === marketHome;
+    showTools(false);
+    for(const link of [$('#brand'),...nav,...entries,...tools]) {
       if (link.dataset.view === key) link.setAttribute('aria-current','page');
       else if (link === shortcut) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -228,7 +269,8 @@
     app.addEventListener('load',ready);
     app.addEventListener('error',failed);
     workspace.prepend(app);
-    if (!initial) (shortcut?.getClientRects().length ? shortcut : browse).focus({preventScroll:true});
+    const activeTool = tools.find(a=>a.dataset.view===key);
+    if (!initial) (activeTool || (shortcut?.getClientRects().length ? shortcut : browse)).focus({preventScroll:true});
   }
 
   document.addEventListener('click',e => {

@@ -139,3 +139,7 @@ dialog::backdrop{background:#111c2480}
 @media(max-width:510px){.stat:nth-child(5) p{font-size:0}.stat:nth-child(5) p:after{content:"涨停 / 触板";font-size:11px}}
 @media(min-width:1081px) and (max-width:1310px){.stat .spark{width:23%}}
 @media(min-width:1440px){.stat strong{font-size:26px}}
+
+#toolLinks:not([hidden]){display:flex;align-items:center;gap:clamp(8px,2vw,22px);margin-bottom:var(--gap);padding:4px 0}
+#toolLinks a{display:inline-flex;align-items:center;min-height:34px;color:var(--tone);font-size:clamp(12px,3.4vw,14px);font-weight:600;text-decoration:none}
+#toolLinks a:hover,#toolLinks a:focus-visible{color:var(--red);text-decoration:underline}

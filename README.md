@@ -4,6 +4,8 @@
 
 顶部主导航依次为[盘中监测](https://travelstocks.github.io/A-Share-Hub/#monitor)、[盘后复盘](https://travelstocks.github.io/A-Share-Hub/#review)、[交割复盘](https://travelstocks.github.io/A-Share-Hub/#period)、[高手策略](https://travelstocks.github.io/A-Share-Hub/#masters)和[交易系统](https://travelstocks.github.io/A-Share-Hub/#manual)。点击左上角 TravelStocks 标志返回总览。
 
+打开「盘中监测」即可在综合看板、盘面雷达、题材共振雷达和国家队异动之间切换。国家队异动监测宽基 ETF 分钟放量，公开行情无法确认交易方身份。原有 #etf 链接继续可用。
+
 首页保留五个常用工具入口。点击「全部应用」可按名称、功能或仓库名搜索，点击右侧代码图标可访问对应的 GitHub 仓库。盘面雷达展示全市场，题材共振雷达聚焦同一题材内的个股联动，两者可分别收藏。
 
 | 分类 | 分支 | 主要用途 | 独立站点 |
@@ -11,7 +13,7 @@
 | 盘中监测 | [盘中监测看板](https://travelstocks.github.io/A-Share-Hub/#monitor) | 资金对流、板块强度、共振、市场情绪、封板、宽基 ETF | [独立看板](https://travelstocks.github.io/A-Share-Hub/monitor/) |
 | 盘中监测 | [盘面雷达](https://travelstocks.github.io/A-Share-Hub/#radar) | 全市场涨跌停、炸板回封与板块强度 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/) |
 | 盘中监测 | [题材共振雷达](https://travelstocks.github.io/A-Share-Hub/#resonance) | 同题材分时叠加、同涨同跌与异动回放 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/resonance/) |
-| 盘中监测 | [ETF 异动](https://travelstocks.github.io/A-Share-Hub/#etf) | 宽基 ETF 放量、指数贡献与买卖线索 | [原站](https://travelstocks.github.io/ETF-Flow-Monitor/) |
+| 盘中监测 | [国家队异动](https://travelstocks.github.io/A-Share-Hub/#etf) | 宽基 ETF 放量、指数贡献与买卖线索 | [原站](https://travelstocks.github.io/ETF-Flow-Monitor/) |
 | 策略研究 | [高手策略研究](https://travelstocks.github.io/A-Share-Hub/#masters) | 乌江望月、比巴卜作手、来去由心的择时和选股对照 · [数据口径](masters/README.md) | [独立看板](https://travelstocks.github.io/A-Share-Hub/masters/) |
 | 策略研究 | [乌江望月](https://travelstocks.github.io/A-Share-Hub/#moon) | 分时监测、模拟仓位与交易计划 | [原站](https://travelstocks.github.io/Wujiang-Moon/) |
 | 策略研究 | [连板模型验证](https://travelstocks.github.io/A-Share-Hub/#model) | 开盘约束、振幅阈值与止盈模型 | [原站](https://travelstocks.github.io/Dragon-Performance-model-dashboard/) |
@@ -31,7 +33,7 @@
 
 - 资金对流按全天、近 5 分、近 15 分的板块主力净额排序，红绿两侧各自排名。板块成分重合，不能据此推断同一笔资金的来源和去向。区间比较跳过午休，缺少起点的板块不参与该次排名。
 - 点击资金榜、强度榜或选择题材，同步查看同一主概念下的代表性个股。市场情绪可切换家数、封板和主力资金。点击封板明细可看分时、封单额、成交额和市值。
-- 8 只宽基 ETF 来自 ETF 异动原站的样本。同期倍数对照前 4 个交易日同一时段成交额中位数。异动统计沿用原站分钟量额规则。腾讯分时历史有限，较早的日期可能没有样本或对照。
+- 8 只宽基 ETF 来自 国家队异动原站的样本。同期倍数对照前 4 个交易日同一时段成交额中位数。异动统计沿用原站分钟量额规则。腾讯分时历史有限，较早的日期可能没有样本或对照。
 - 交易时段在页面可见时约每 10 秒请求最新行情，个股分时约 30 秒，ETF 约 1 分钟。交易日、时点和取数状态以页面为准。板块补充分时需与带日期的三条曲线和已有数据核对，缺项保留为空。已归档的历史日期只使用该日记录。
 - 新页面位于 `monitor/`。其中 `data.js` 改编自盘面雷达的 `online/market.js`，实时行情同时复用该站的板块、东方财富、腾讯行情模块和历史 JSON 档案。网站无需单独服务或密钥。具体口径见看板右上角说明。
 

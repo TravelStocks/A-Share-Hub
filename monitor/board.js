@@ -318,8 +318,8 @@ function help(){
  '<p><strong>资金切换</strong>　相邻两段主力净额方向相反才算切换。默认每段 15 分钟，两段绝对值均不少于 500 万元。点板块可看题材联动。</p>'+
  '<p><strong>资金对流</strong>　左右为独立的净流入和净流出排名，条长按同一尺度绘制。概念成分有重叠，不能相加或据此推断同一笔资金从哪个板块流向哪里。区间值取累计主力净额之差，跳过午休。板块强度沿用短线侠原值。“涨 / 炸”按涨停股、未回封股的主概念计数。</p>'+
  '<p><strong>题材共振</strong>　点榜单切换板块。按主概念聚合触板股，优先对比高连板或早封股、最近回封股和未封股，最多 3 只，以昨收为基准。板块无触板样本时显示可用的板块强度曲线。5 分钟前已触及涨停且两端价格可比的样本至少 3 只，其中至少三分之二同向，平均涨幅变化达到 0.5 个百分点时标记同步走强或回落。</p>'+
- '<p><strong>宽基 ETF</strong>　选取 8 只代表性产品。同期倍数为近 5 分钟成交额除以前四个交易日同期中位数，盘面变化提示阈值为 1.5 倍。异动次数按单分钟量达同期 5 倍且成交额至少 3000 万元统计。腾讯财经只提供近期分时，历史基准不足时留空。点击每行可查看详情。</p>'+
- '<p><a href="'+radar+'" target="_blank" rel="noopener">盘面雷达 ↗</a>　<a href="'+radar+'resonance/?view=market" target="_blank" rel="noopener">题材共振雷达 ↗</a>　<a href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener">ETF 异动 ↗</a></p>');
+ '<p><strong>国家队异动</strong>　监测 8 只宽基 ETF 的放量线索，无法确认交易方身份。同期倍数为近 5 分钟成交额除以前四个交易日同期中位数，盘面变化提示阈值为 1.5 倍。异动次数按单分钟量达同期 5 倍且成交额至少 3000 万元统计。腾讯财经只提供近期分时，历史基准不足时留空。点击每行可查看详情。</p>'+
+ '<p><a href="'+radar+'" target="_blank" rel="noopener">盘面雷达 ↗</a>　<a href="'+radar+'resonance/?view=market" target="_blank" rel="noopener">题材共振雷达 ↗</a>　<a href="https://travelstocks.github.io/ETF-Flow-Monitor/" target="_blank" rel="noopener">国家队异动 ↗</a></p>');
 }
 function wantLines(){
  if(!d||session||!window.RadarTencent)return;
@@ -487,6 +487,7 @@ function scheme(dark,save=false){
  document.querySelector('meta[name=theme-color]').content=dark?'#10171a':'#f5f5f1';
  if(save)try{localStorage.setItem('ashare-hub:theme',dark?'dark':'light')}catch{}
 }
+$('toolLinks').hidden=parent!==window;
 if(parent!==window){
   $('hub').hidden=true;
   try{
