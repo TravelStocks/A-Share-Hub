@@ -266,6 +266,9 @@
   };
   new ResizeObserver(plot).observe($('#track'));
   load().then(()=>{
+    if(params.searchParams.get('case')==='vwap'&&!$('#stage').hidden){
+      requestAnimationFrame(()=>$('#weighted').scrollIntoView({block:'start'}));
+    }
     if(params.searchParams.get('case')==='moon85'&&!$('#stage').hidden){
       const d=$('#oldstress').closest('details');
       d.open=true;

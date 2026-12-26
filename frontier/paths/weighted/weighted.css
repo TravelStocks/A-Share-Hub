@@ -1,0 +1,31 @@
+#weighted { scroll-margin-top:12px }
+#weighted .sectionhead p { margin-top:5px }
+.costTable { overflow-x:auto }
+.costTable :is(td,th) { padding-block:9px }
+.costTable tr>*:last-child { padding-right:var(--pad) }
+.costTable [data-row] th { padding-block:0 }
+.costTable button { border:0; border-radius:0; padding:4px 0; background:transparent; color:var(--blue); font-weight:600; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:4px }
+.costTable button[aria-pressed=true] { text-decoration:none }
+.costTable button[aria-pressed=true]::after { content:"✓"; margin-left:4px }
+#costNote>p { margin:0; padding:14px var(--pad); font-size:14px; border-top:1px solid var(--line); color:var(--body) }
+#costNote>p b { color:var(--blue) }
+.costDetail { border-top:1px solid var(--hair); padding:3px var(--pad) }
+.costDetail p { color:var(--body); font-size:14px; padding:4px 0 9px }
+.costDetail .costTable { margin:6px 0 12px }
+.costLog { border-top:1px solid var(--hair); padding:12px 0 4px }
+.costLog h3 { color:var(--accent); margin-bottom:5px }
+.costLog p { padding:2px 0 }
+.costLinks { display:flex; gap:0 20px; flex-wrap:wrap }
+@media(max-width:660px){
+  .costTable :is(td,th),.costTable tr>*:last-child { padding:9px 5px; font-size:12px }
+  .costTable tr th:first-child { max-width:90px; white-space:normal; padding-left:9px }
+  .costTable tr>*:last-child { padding-right:9px }
+  .costTable button { font-size:13px }
+  .costDetail .costTable { margin-inline:calc(-1 * var(--pad)) }
+  .costLog p { font-size:13px }
+  .costLinks { gap:0 15px }
+}
+.costJump { padding-inline:var(--pad); border-top:1px solid var(--hair) }
+.costTable table{table-layout:fixed;min-width:315px}
+.costTable th:first-child{width:29%}
+.costDetail .costTable th:first-child{width:29%}

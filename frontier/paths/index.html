@@ -10,7 +10,9 @@
   <link rel="icon" href="../../mark.svg">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="daily.css">
-  <script src="daily.js" defer></script>
+  <link rel="stylesheet" href="./weighted/weighted.css">
+  <script src="daily.js?v=weighted1" defer></script>
+  <script src="./weighted/weighted.js" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -72,8 +74,11 @@
     <section class="panel" id="statsBlock">
       <header class="sectionhead flex"><h2>156 周成交检验</h2><span id="verdict"></span></header>
       <div id="statsTable"></div>
+      <div class="costJump"><a class="link" href="#weighted" id="compareCosts">比较按成交均价重训的结果 ↓</a></div>
+      <div class="costJump"><a class="link" href="?case=vwap" id="compareCosts">比较按成交均价重训的结果 ↓</a></div>
       <p class="footnote">两项目标为周均收益至少 1.8%、周均回撤不低于 −4%。每人独立使用 10 万元。周内以此前周末权益为起点，持仓时在五分钟内按先高后低计算回撤，周均取 156 周算术平均。压力测试均重新撮合。限量分批按四价平均及该根成交量的 1% 成交，卖出剩余部分顺延。</p>
     </section>
+    <section class="panel" id="weighted" aria-label="按成交均价重训"><div class="sectionhead"><h2>按成交均价重训</h2><p class="muted">正在载入年度检验…</p></div></section>
     <section class="panel" id="experiments">
       <header class="sectionhead flex"><h2>单项对照</h2><span class="muted">开价整单 · 柱图仅切换年度规则的确认来源</span></header>
       <div id="controls"></div>
