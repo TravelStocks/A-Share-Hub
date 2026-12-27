@@ -1,0 +1,62 @@
+#day .inset>h3{margin:18px 0 10px}#day .inset p,#sensitivity .inset p,#compare .inset p{line-height:1.8;font-size:14px;margin:10px 0 14px}
+.inset .scroll{padding-inline:0}
+#compareRule{max-width:min(68vw,330px)}
+#examples{max-height:480px}
+#recent{padding:8px;color:var(--accent)}
+#signal{margin:10px 0 15px;background:var(--pale);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.9}
+#decision{color:var(--accent)}
+#outcome{line-height:1.9}
+#guide p,#reading{font-size:14px}
+#day #lineup{margin:12px 0}
+#seasons table{font-size:13px}
+#compare table button,#day table button,#files a,#fills button,#outcome button{color:var(--accent);font-weight:600}
+@media(max-width:660px){#day .inset p,#sensitivity .inset p,#compare .inset p{font-size:13px}#signal{padding:10px;font-size:13px}.sectionhead .dateNav{width:100%}}
+
+@media (max-width:680px) {
+ .scroll table tr>*:first-child{white-space:normal;max-width:146px}
+ .scroll table tr>*:first-child button{white-space:normal;max-width:119px;line-height:1.6;text-align:left;padding:5px}
+ #compare #compareed tr>*:first-child{min-width:128px}
+ #compare #compareed td{padding:7px 9px}
+ #compare #compareed th{padding:7px}
+ #day #lineup b{font-size:11px}
+ #examples{max-height:340px}
+}
+#history{padding-bottom:12px}
+#origin {line-height:1.6}
+#path svg{display:block;width:min(100%,720px);min-width:320px;margin:10px auto 0}
+#path svg text{font:12px system-ui;fill:var(--muted)}
+#sensitivity .inset p,#compare .inset p{font-size:14px;line-height:1.8;margin:10px 0}
+#compare table button{color:var(--accent);font-weight:650}
+#sensitivity label{font-size:14px}
+#track{max-height:253px}
+#compare .inset,#sensitivity .inset{padding-block:6px}
+#track thead{position:sticky;top:0}
+#positions{line-height:1.9}
+@media(max-width:660px){#controls .tabs{display:grid;grid-template-columns:repeat(2,1fr);width:100%}#controls button{padding-inline:5px}#controls label{width:100%}#controls select{max-width:66vw}#path svg{min-width:280px}#trend .sectionhead{gap:10px}}
+@media(max-width:700px){.scroll table tr>:first-child{min-width:98px;white-space:nowrap}.scroll table tr>:first-child button{min-width:94px;white-space:normal;line-height:1.5}#list tr>:first-child,#version tr>:first-child,#contrast tr>:first-child{min-width:128px}#version tr>:first-child button,#list tr>:first-child button{min-width:108px}}
+
+#day #lineup{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+#day #lineup button{padding:6px 0;min-height:42px;font-size:13px}
+#day #lineup button b{font-size:12px}
+#day #lineup button.off{opacity:.65}
+#minute svg,#budgetPlot svg{display:block;max-width:890px;width:100%;margin:12px auto}
+#minute text,#budgetPlot text{fill:var(--muted);font:12px system-ui}
+#budgetPlot rect{fill:var(--accent)}#budgetPlot line{stroke:var(--line)}#budgetPlot line.needle{stroke:var(--ink);stroke-width:1.6}
+#bars{max-height:370px}#bars th{position:sticky;top:0}
+#bars,#track{margin-top:8px}
+#budget,#filterStudy{font-size:14px;line-height:1.8}
+.pairControls{gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}
+.pairControls button{font-size:14px;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:7px 10px}
+.pairControls label{font-size:14px}
+#waitDetail{margin:0}
+#traceText{padding:10px 13px;background:var(--pale);border-radius:7px}
+#budgetReadout{background:var(--pale);padding:10px 15px}
+#budget .scale{margin:10px auto;max-width:840px}
+#filterStudy th:first-child{white-space:normal;min-width:150px;max-width:250px}
+#history summary{margin:14px 0}
+@media(max-width:760px){#day #lineup{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#day #lineup button{padding:3px 0;font-size:11px}#day #lineup button b{font-size:10px}.pairControls select{max-width:62vw}#filterStudy th:first-child{min-width:120px;max-width:126px}#budget .inset{padding:12px}}
+
+#path svg,#minute svg,#budgetPlot svg{height:auto;stroke:none}
+#path svg text,#minute text,#budgetPlot text{fill:var(--minor);stroke:none}
+#budget .scale{gap:9px;white-space:nowrap}
+#budget .scale input{min-width:0}
