@@ -3,7 +3,7 @@
   const $ = selector => document.querySelector(selector);
   const doc = document.documentElement;
   const ids = ['moon', 'bibabu', 'laiqu'];
-  const target = {ret: .018, dd: -.04};
+  const target = {ret: .018, dd: -.03};
   const periods = [
     ['full','全期'], ['train','2024 训练'], ['valid','2025 验证'],
     ['test','2026 样本外'], ['stress','双倍滑点'], ['base','默认参数'], ['cap','原仓位上限对照']
@@ -79,6 +79,8 @@
     if (portfolio) portfolio.href = './paths/portfolio/?id=' + who;
     const trim = $('#trim');
     if (trim) trim.href = './paths/trim/?id=' + who;
+    const industry = $('#industry');
+    if (industry) industry.href = './paths/industry/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;
@@ -133,7 +135,7 @@
       + '按原仓位上限重算，全期周均 ' + fixed(cap.ret) + '。';
     const fields = [
       ['周均收益',percent(s.ret,true),'目标 ≥ 1.80%',gap(s.ret,target.ret,false),tone(s.ret)],
-      ['周均回撤',percent(s.dd),'目标 ≥ −4.00%',gap(s.dd,target.dd,true),''],
+      ['周均回撤',percent(s.dd),'目标 ≥ −3.00%',gap(s.dd,target.dd,true),''],
       ['累计收益',percent(s.total,true),'已平仓 '+int(s.count)+' 笔','胜率 '+percent(s.count ? s.win : null),tone(s.total)],
       ['最大回撤',percent(s.mdd),'最差周内回撤',percent(s.worst),'']
     ];

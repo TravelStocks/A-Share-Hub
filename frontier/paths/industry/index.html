@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>行业选股与仓位 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../holding/holding.css">
+  <link rel="stylesheet" href="../portfolio/portfolio.css">
+  <link rel="stylesheet" href="../trim/trim.css">
+  <link rel="stylesheet" href="./industry.css">
+  <script defer src="./industry.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>行业选股与仓位</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 156 周</p></div>
+    <nav aria-label="页面导航"><a href="#result">净值对照</a><a href="#book">选股回放</a><a href="#stress">压力测试</a><a href="#all">全部方案</a></nav>
+  </div>
+  <div class="panel loading" id="notice" role="status">正在读取早盘选股与模拟成交…</div>
+  <div id="page" hidden>
+    <div class="flex control14">
+      <div class="switch" role="group" aria-label="常用方案">
+        <button data-mode="backup">双参照改选</button><button data-mode="risk">逐季联选</button><button data-mode="leader">事后筛选</button>
+      </div>
+      <label>切换方案 <select id="mode"></select></label>
+    </div>
+    <div id="people" role="group" aria-label="选择系统"></div>
+    <div class="flex hint14"><p id="context"></p><a class="link" href="../selection/" id="rules">七项策略规则 →</a></div>
+    <section class="panel" id="result">
+      <div class="flex sectionhead"><div><h2 id="title">净值对照</h2><p id="note" class="muted"></p></div>
+        <div class="switch" role="group" aria-label="曲线指标"><button data-axis="nav" aria-pressed="true">周末净值</button><button data-axis="dd" aria-pressed="false">周内回撤</button></div>
+      </div>
+      <div class="overview">
+        <div id="metrics"></div>
+        <div class="figure">
+          <div class="graph"><div class="flex plotbar"><span id="legend14"></span><select id="ref" aria-label="选择对照账户"></select></div>
+            <div id="chart14"></div>
+            <label class="scale"><span>2024</span><input id="week" type="range" min="0" max="155" value="155" step="1" aria-label="逐周查看"><span>2026</span></label>
+            <div id="read14" aria-live="polite"></div>
+          </div>
+          <aside><h3>分年检验</h3><div class="flex muted"><span>年份</span><span>周均收益</span><span>周均回撤</span></div><div id="years"></div><p id="minus"></p><p id="earlier"></p></aside>
+        </div>
+        <p id="paired" class="muted"></p><div id="delta16"></div>
+      </div>
+    </section>
+    <section class="panel" id="book">
+      <div class="sectionhead flex">
+        <div><h2>选股回放</h2><p class="muted" id="freq"></p></div>
+        <div class="flex dates"><select id="filter" aria-label="筛选交易日"></select><div class="datebar"><button id="prev" aria-label="上一日">←</button><select id="date" aria-label="选择交易日"></select><button id="next" aria-label="下一日">→</button></div></div>
+      </div>
+      <div class="inside">
+        <div id="choice"></div><div id="daily" aria-live="polite"></div>
+        <div class="flex"><h3>当日开仓规则</h3><a id="csv" class="link" download>下载模拟交割单 ↓</a></div>
+        <div id="plan"></div><details><summary>行业信号与原项目</summary><p class="evidence" id="source"></p></details>
+        <details><summary>12 个季度如何选择规则</summary><div id="quarters"></div></details>
+      </div>
+    </section>
+    <section class="panel" id="stress">
+      <div class="flex sectionhead"><div><h2>换一种成交条件还能达标吗？</h2><p id="pass" class="muted"></p></div><a class="link" id="execution" href="../execution/">成交与仓位 →</a></div>
+      <div class="scroll" id="matrix" tabindex="0" aria-label="不同成交条件的表现"></div>
+      <p class="caption inside">前五项为主要对照。延迟按交易时段顺移，重算表示按刚刚收完的行情更新买价参照与可下单数量。每种情形从同一笔 10 万元重新启动，主动减仓和受成交量限制的分批卖出分别记录。</p>
+    </section>
+    <section class="panel" id="all">
+      <div class="flex sectionhead"><div><h2>方案对比</h2><p class="muted" id="sample"></p></div>
+        <select id="category" aria-label="方案类别"></select></div>
+      <div id="list" class="scroll" tabindex="0" aria-label="持仓方案对比"></div>
+      <p id="selection" class="caption inside"></p>
+    </section>
+    <section class="panel" id="compare">
+      <div class="flex sectionhead"><div><h2>选股和仓位各带来多少变化？</h2><p class="muted" id="difference"></p></div><a class="link" id="rescan" href="../trim/">减仓与退出 →</a></div>
+      <div class="scroll" id="offTable" tabindex="0" aria-label="选股与仓位分项检验"></div>
+      <p class="caption inside">四个账户各从 10 万元起步，单独重算现金与持仓。换股会影响后面的交易，两项收益变化不能直接相加。</p>
+    </section>
+    <section class="panel" id="data"><div class="sectionhead"><h2>复算与下载</h2><p id="audit" class="muted"></p></div>
+      <div class="inside flex" id="links"></div></section>
+    <footer>历史模拟基于公开策略线索和研究假设。未还原三人的真实账户，不代表本人收益。全段历史多次参与研究，事后筛选存在偏差，行业变更记录截至 2026 年 10 月 22 日，后续沿用最后已知分类。周均回撤不等于每周损失上限。</footer>
+  </div>
+</main>
+</body>
+</html>

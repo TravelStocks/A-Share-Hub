@@ -1,0 +1,15 @@
+.heat16{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.heat16 div{border:1px solid var(--hair);border-radius:7px;background:var(--pale);padding:8px 3px;text-align:center}
+.heat16 small,#choice small{color:var(--body);font-size:12px;display:block;font-weight:400}
+.heat16 b{font-size:14px;font-variant-numeric:tabular-nums}
+#delta16{padding-top:18px;margin-top:14px;border-top:1px solid var(--line)}
+#delta16 p,#delta16 span{color:var(--minor);font-size:13px}
+#choice{padding-bottom:18px}
+#choice p{font-size:14px;margin-block:8px}
+#choice th,#choice td{padding-inline:11px;font-size:13px}
+.match16{display:flex;align-items:center;justify-content:flex-start;gap:24px;background:var(--pale);padding:14px 18px;border-radius:8px;margin:10px 0}
+.match16 div{min-width:185px}
+.match16 b,.match16 div:last-child strong{color:var(--accent)}
+#choice .scroll{border:1px solid var(--line);border-radius:8px}
+@media(max-width:950px){.heat16{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:690px){.heat16{grid-template-columns:repeat(4,minmax(0,1fr))}.heat16 small{font-size:11px}.heat16 b{font-size:13px}.match16{gap:10px;padding:11px;justify-content:space-between}.match16 div{min-width:0;flex:1}.match16 strong{font-size:14px;display:block}.plotbar select{max-width:100%}#choice tr th:first-child{min-width:118px}.dates #filter{max-width:100%}}
