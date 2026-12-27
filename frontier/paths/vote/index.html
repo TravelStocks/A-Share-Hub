@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+<title>盈利集中度与规则投票 · 高手策略研究</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="./vote.css">
+<script defer src="./vote.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex"><a class="brand" href="../../../#masters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18m7-20v22m7-19v17M2 7h6v10H2zM9 5h6v7H9zm7 5h6v7h-6z"/></svg>TravelStocks</a><a class="back" href="../../">← 三套策略回测</a></div></header>
+<main class="wrap">
+<div class="heading flex"><div><small>高手策略研究　/　第 31 轮</small><h1>多条规则选中同一只股，表现会更好吗？</h1>
+<p>沪深 A 股　2024-01-02 至 2026-12-25　·　723 个交易日　·　历史模拟</p></div>
+<nav><a href="#study">跨期验证</a><a href="#risk">盈利集中度</a><a href="#day">逐日选股</a><a href="#hypothesis">人物研究</a><a href="#accountBook">方案对照</a><a href="#files">下载</a></nav></div>
+<div id="wait" class="panel loading" role="status">正在读取模拟账户…</div>
+<div id="book" hidden>
+<div id="people" aria-label="选择研究对象"></div>
+<section id="overview" class="panel">
+<div class="flex"><div><h2 id="title"></h2><p id="caption"></p></div><label>查看方案 <select id="mode"></select></label></div>
+<div class="shortcuts" id="quick"></div><div id="stats" class="tiles"></div>
+<div class="flex keys"><div id="keys"></div><small>起始资金各 10 万元 · 周末权益（万元）</small></div>
+<div id="curve"></div>
+<div class="flex bar"><label>第 <b id="wn"></b> 周 <input id="week" aria-label="周序号" type="range" min="0" max="155" value="155"></label><span id="value"></span></div>
+<div class="strip" id="ledger"></div><div class="note" id="contrast"></div></section>
+
+<section class="panel" id="pairs"><h2>单条规则和多票确认，哪种更好？</h2>
+<p id="pairedText"></p><div class="scroll" id="paired"></div>
+<p>用五种有单条规则账户的选法分别配对，正值表示改善。三票看当根和此前三根，六票看当根和此前六根。两者的规则数量和回看时间也有差异。各组使用相同历史，不能视为独立实验。</p></section>
+<section id="study" class="panel">
+<div class="flex"><h2>前 104 周选出的方案，后 52 周还有效吗？</h2><small>每组筛选 73,440 种配置</small></div>
+<p>目标为周均净收益至少 1.8%，周均回撤不深于 −3%。先用前 104 周挑规则，锁定投票与仓位配置，再用新账户回放后 52 周。最后两行仅用于事后比较。</p>
+<div id="paths" class="scroll"></div><p id="holdNote" class="note"></p>
+<details><summary>查看两种筛选方式与各自最高值</summary><div class="scroll" id="leaders"></div><p>固定名单在筛选期内选出规则并保持不变。逐季更新名单每季只用此前的数据重选规则，表内的投票与仓位配置按标注的筛选期选出。「仅看全期」看过所有结果。不同配置可能产生完全相同的交易。</p></details>
+</section>
+<section id="risk" class="panel">
+<div class="flex"><h2>收益有多依赖少数交易？</h2><small id="riskLabel"></small></div>
+<div class="scroll" id="omit"></div>
+<p id="lost" class="note"></p><div id="winners" class="buttons"></div>
+<details><summary>每 52 周的收益来源</summary><div id="parts" class="scroll"></div><p>沿用连续账户，跨段持仓不清零。前三股占比按期间周贡献为正的股票合计计算。上方移除测试按平仓净利占开仓前权益的比例排名，两者分母不同。</p></details>
+<div class="flex heading2"><h3>模拟成交变化</h3><label>成交假设 <select id="scene"></select></label></div>
+<div id="scenario" class="tiles"></div>
+<details><summary>对照全部 15 种成交情况</summary><div id="scenarios" class="scroll"></div></details>
+</section>
+<section id="day" class="panel">
+<div class="flex"><h2>逐日选股与交割</h2><div class="buttons"><button id="prev" aria-label="上一交易日">←</button><select id="date" aria-label="交易日"></select><button id="next" aria-label="下一交易日">→</button><button id="signal">下次信号</button><button id="entry">下次开仓</button></div></div>
+<p id="messageDay" role="status"></p>
+<div id="fact"></div>
+<div class="note" id="vote"></div>
+<div class="scroll" id="noms"></div>
+<details id="members"><summary>本期参与投票的规则与训练表现</summary><div id="rules" class="scroll"></div></details>
+<div class="flex heading2"><h3>连续账户 · 模拟交割</h3><small id="cash"></small></div>
+<div class="scroll" id="trades"></div>
+<details><summary>持仓和卖出判断</summary><div class="scroll" id="holds"></div><div class="scroll" id="reviews"></div></details>
+<details open><summary>理念、模式和执行条件</summary><div class="guide" id="guide"></div></details>
+</section>
+<section id="hypothesis" class="panel"><h2 id="question"></h2><p id="rule"></p><div class="scroll" id="test"></div><div class="note" id="reading"></div></section>
+<section class="panel" id="accountBook">
+<div class="flex"><h2>75 个模拟账户</h2><label>筛选范围 <select id="scope"></select></label></div>
+<p id="bounds"></p><div class="scroll tall" id="accounts"></div>
+<details><summary>本方案各期参数</summary><div id="plan" class="scroll"></div></details>
+</section>
+<section class="panel" id="files"><h2>数据和复算</h2><div id="downloads"></div><small id="message" role="status"></small>
+<div class="buttons"><a class="linkish" href="./method.md">方法和限制 ↗</a><a class="linkish" href="./evidence.md">人物资料 ↗</a><a class="linkish" href="../gap/">上轮隔夜风险与仓位 ↗</a><a class="linkish" href="./verify.json">投票复核 ↗</a><a class="linkish" href="./audit.json">账本复核 ↗</a></div></section>
+<p class="foot">仅供研究。由公开材料衍生的模拟策略无法代表本人实盘。沪深五分钟数据有缺口，未含北交所。周均回撤不限制单周和全程最大损失。原交易信号保持不变。</p>
+</div></main></body></html>
