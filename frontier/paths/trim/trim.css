@@ -1,0 +1,7 @@
+.exit15{background:var(--pale);padding:10px 14px;border-left:3px solid var(--accent);border-radius:4px;color:var(--ink);margin-bottom:10px}
+.evidence{font-size:14px;color:var(--body);padding-bottom:14px}
+.events [data-trim]{color:var(--accent)}
+#note,#example,#paired,.exit15{line-height:1.8}
+#list td,#list th{padding-inline:14px}
+#context{font-size:14px}
+@media(max-width:690px){#metrics b{font-size:22px}#list th:first-child{min-width:114px;padding-left:10px}.events{max-height:250px}.hint14{margin-bottom:4px}}

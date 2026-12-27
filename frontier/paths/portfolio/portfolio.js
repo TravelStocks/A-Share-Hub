@@ -31,6 +31,8 @@
   document.documentElement.dataset.who=id;document.title=people[id]+' · 持仓与盘中补选';
   all('.brand,.back').forEach(x=>x.href='../../?who='+id);
   $('#rescan').href='../rescan/?id='+id;$('#execution').href='../execution/?id='+id;$('#rules').href='../selection/?id='+id;
+  const trim=$('#trim');
+  if(trim)trim.href='../trim/?id='+id;
   $('#mode').value=mode;all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   $('#people').innerHTML=ids.map(k=>{
    const t=a(mode,k).stats;return `<button data-id="${k}" aria-pressed="${k===id}"><span class="identity"><b>${people[k]}</b><small>${t.count} 笔清仓 · 周均回撤 ${pct(t.dd,2)}</small></span><span class="preview"><small>周均收益</small>${val(t.ret)}</span></button>`;

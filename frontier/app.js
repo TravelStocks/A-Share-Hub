@@ -77,6 +77,8 @@
     if (rescan) rescan.href = './paths/rescan/?id=' + who;
     const portfolio = $('#portfolio');
     if (portfolio) portfolio.href = './paths/portfolio/?id=' + who;
+    const trim = $('#trim');
+    if (trim) trim.href = './paths/trim/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;

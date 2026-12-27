@@ -13,7 +13,7 @@
   <script defer src="./rolling/quarters.js"></script>
   <link rel="stylesheet" href="./study/study.css">
   <script defer src="./study/study.js?v=paths1"></script>
-  <script defer src="./app.js?v=portfolio14"></script>
+  <script defer src="./app.js?v=trim15"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,6 +33,7 @@
 <main class="wrap">
   <div class="heading flex">
     <div><h1>高手策略回测</h1><p id="coverage" class="muted">正在读取历史数据</p></div>
+    <a href="#files" class="action"><svg><use href="#download"/></svg>下载数据</a>
     <nav class="flex" aria-label="页面导航">
       <a id="selection" href="./paths/selection/">早盘选股</a>
       <a id="exits" href="./paths/exits/">卖出时机</a>
@@ -40,13 +41,13 @@
       <a id="execution" href="./paths/execution/">成交与仓位</a>
       <a id="rescan" href="./paths/rescan/">盘中重选</a>
       <a id="portfolio" href="./paths/portfolio/">持仓与补选</a>
+      <a id="trim" href="./paths/trim/">减仓与退出</a>
       <a id="timing" href="./paths/events/">入场时机</a>
       <a href="./paths/">逐日回放</a>
       <a href="#study">回测检验</a>
       <a href="#rolling">逐季模拟</a>
       <a href="#rules">策略拆解</a>
       <a href="#ledger">交易明细</a>
-      <a href="#files" class="action"><svg><use href="#download"/></svg>下载数据</a>
     </nav>
   </div>
   <section id="loading" role="status" class="panel loading">
