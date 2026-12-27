@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>分时信号追踪 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../stable/stable.css">
+  <link rel="stylesheet" href="../session/session.css">
+  <link rel="stylesheet" href="./pulse.css">
+  <script defer src="./pulse.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+ <div class="heading flex">
+  <div><h1>分时信号追踪</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 每天 12 个观察时点</p></div>
+  <nav aria-label="页面导航"><a href="#trend">账户</a><a href="#day">逐日信号</a><a href="#hours">时点对照</a><a href="#sweep">仓位</a><a href="#same">同股等待</a><a href="#switch">新旧版</a><a href="#all">全部方案</a></nav>
+ </div>
+ <div class="panel sectionhead" id="notice" role="status">正在读取三套系统的分时记录…</div>
+ <div id="body" hidden>
+  <div class="flex choose" id="controls">
+   <div class="tabs" role="group" aria-label="常用方案">
+    <button data-mode="walk">逐季综合</button><button data-mode="walk3">原三时点</button><button data-mode="fixed">全天扫描</button><button data-mode="defense">先控回撤</button></div>
+   <label>切换方案 <select id="mode"></select></label>
+  </div>
+  <div id="people" role="group" aria-label="选择系统"></div>
+  <div class="flex note"><p id="hint"></p><a href="#guide" class="link" id="guideBtn">本轮七项策略规则 ↓</a></div>
+  <section class="panel" id="trend">
+   <div class="flex sectionhead"><div><h2 id="title"></h2><p class="muted" id="target"></p></div>
+    <div class="tabs" aria-label="图表指标" role="group"><button data-axis="nav" aria-pressed="true">周末净值</button><button data-axis="dd" aria-pressed="false">周内回撤</button></div></div>
+   <div id="summary"></div>
+   <div class="pair">
+    <div class="plot"><div id="legend" class="flex"></div><div id="graph"></div>
+     <label class="scale">2024<input type="range" min="0" max="155" value="155" step="1" id="week" aria-label="逐周查看">2026</label>
+     <div id="readout" aria-live="polite"></div>
+    </div>
+    <aside><h3>收益是否依赖大涨周？</h3><div id="changes"></div><p class="muted" id="tailNote"></p></aside>
+   </div>
+   <div id="version" tabindex="0" class="scroll" aria-label="开仓条件对照"></div>
+   <details><summary>怎样读这份回测？</summary><p>账户从 10 万元现金开始。图中显示每周末的累计净值或周内最深回撤。全期 156 个自然周分为连续三段，每段 52 周。去掉最高周或最佳连续四周只重算周均值，不重排交易。</p><p>净分由当时可用的历史样本估计，计入成本和延迟。正分也可能亏损。逐季方案在季度开始前选择规则，固定方案保持交易条件不变，事后方案用整段历史挑选。各方案的预测模型都按季更新。</p></details>
+  </section>
+    <section id="day" class="panel">
+   <div class="flex sectionhead"><div><h2>逐日信号</h2><p id="freq" class="muted"></p><p class="muted">切换系统可对照同一交易日，日期可随链接分享。</p></div>
+    <div class="flex dateNav"><select aria-label="筛选交易日" id="filter"></select><div class="flex"><button id="prev" aria-label="上一日">←</button><select id="date" aria-label="选择交易日"></select><button id="next" aria-label="下一日">→</button></div></div>
+   </div>
+   <div id="load" role="status"></div>
+   <div id="diary" hidden>
+    <details id="guide"><summary id="guideTitle"></summary><dl id="ruleSet"></dl><p>这些规则是研究假设，与交易者本人账户有别。<a id="rules" href="../selection/" class="link">查看较早版本的规则对照 →</a></p></details>
+    <div class="inset"><div id="lineup" aria-label="当日扫描顺序"></div>
+    <div id="reading"></div><p class="muted" id="explain" hidden>轨迹按同一系统的形态和单根成交额至少 300 万元记录。出现时可能还没通过环境、排序或实际买入条件。</p><div class="scroll" tabindex="0" id="trail" aria-label="同一只股票的出现轨迹"></div></div>
+    <div class="inset"><div id="steps"></div>
+     <details id="rankBox"><summary>查看候选、净分与卖点依据</summary><div id="ranks" tabindex="0" class="scroll" aria-label="首选和备选"></div><p id="rankInfo"></p></details>
+     <div class="flex subhead"><h3>当日成交与持仓</h3><a id="csv" class="link" download>下载本方案模拟交割单 ↓</a></div><div id="fills"></div><div id="positions"></div><div id="deal"></div>
+     <details><summary>逐季选参依据与卖点规则</summary><div id="plans"></div></details>
+    </div>
+   </div>
+  </section>
+  <section class="panel" id="pnl">
+   <div class="flex sectionhead"><div><h2>盈亏来自哪一段？</h2><p class="muted" id="pnlInfo"></p></div>
+    <div class="tabs" role="group" aria-label="盈亏单位"><button data-unit="meanBp" aria-pressed="true">每笔平均</button><button data-unit="yuan" aria-pressed="false">累计金额</button></div></div>
+   <div id="phases"></div><div id="year" class="scroll" tabindex="0" aria-label="分段损益"></div>
+   <p class="hintline" id="pnlNote"></p>
+  </section>
+  <section class="panel" id="hours">
+   <div class="sectionhead flex"><div><h2>哪个时点更有利？</h2><p class="muted">每个时点独立开设一个账户，单笔预算 45%，其他条件同“全天扫描”。点选时点可回看交易。</p></div>
+    <div class="tabs" role="group" aria-label="时点图指标"><button data-metric="ret" aria-pressed="true">周均净收益</button><button data-metric="dd" aria-pressed="false">周均回撤</button></div></div>
+   <div id="heat" class="inset"></div><p id="hourNote" class="hintline"></p>
+  </section>
+  <section class="panel" id="sweep">
+   <div class="flex sectionhead"><div><h2>同一时点，仓位降下来会怎样？</h2><p class="muted">下方只改变每次买入的预算，完整重放 156 周。每组最多同时持有两只股票。</p></div><div class="tabs"><button id="keep35">35%</button><button id="keep45">45%</button></div></div>
+   <div class="inset"><label class="scale">15%<input type="range" min="15" max="95" step="5" value="45" aria-label="单笔预算" id="reserve">95%</label>
+    <p id="limit" aria-live="polite"></p><div class="scroll" id="sizes" tabindex="0"></div>
+    <div class="flex subhead"><h3>固定前 104 周的选择再重跑</h3><a id="laterCSV" download class="link">后段模拟交割 ↓</a></div>
+    <p id="reserveNote"></p><div class="scroll" id="rescore" tabindex="0"></div>
+    <details><summary>评分规则和全期事后重选</summary><p>12 个时点分别测试 17 档预算。前 104 周在五种成交情境中均须至少 48 次清仓，周均回撤不低于 −3%。评分按五种情境中的最低周均收益、最弱 52 周分段和去掉最佳连续四周后的最弱表现，分别赋予 50%、25%、25% 权重。固定所选时点和预算后，后 52 周空仓重启。</p><p id="fullNote"></p><a download id="fullCSV" class="link">事后选择的交割记录 ↓</a></details>
+   </div>
+  </section>
+  <section class="panel" id="pairs">
+   <div class="sectionhead flex"><div><h2>改一条规则，能改善多少？</h2><p class="muted">每周一一配对。正数表示比对照组提高，回撤提高表示亏损收窄。</p></div>
+    <select id="block" aria-label="重抽样块长"><option value="4">连续 4 周</option><option value="8" selected>连续 8 周</option><option value="13">连续 13 周</option></select></div>
+   <div class="scroll" tabindex="0" id="effects" aria-label="各规则的配对差值"></div><p class="hintline" id="bounds"></p>
+   <details><summary>怎样解读比较区间？</summary><p>不同策略会在不同日子开仓。按同一周的账户净收益和最深回撤相减，再按连续若干周抽取，共重复一万次。每次所有系统和方案用同一组周序。联合区间同时考虑三套系统的 36 项比较、两项指标，共 72 个差值。区间跨过零，说明这段历史对改善方向的支持有限。</p><p>区间只描述已发生的周序变化，不能消除反复试参的偏差。原特征线性排序与全天扫描同时改变了特征和模型，比较轨迹特征时请单独对照两种线性排序。</p></details>
+  </section>
+  <section id="same" class="panel">
+   <div class="sectionhead flex"><div><h2>锁定同一只股票，等一等再买</h2><p class="muted">每天按原形态分锁定首只股票。只换买点，不换标的。未等到则放弃。</p></div>
+     <select id="sale" aria-label="同股对照卖点"></select></div>
+   <div class="scroll" id="paired" tabindex="0" aria-label="相同选股下的账户"></div>
+   <div class="inset"><div class="flex subhead"><h3>两种方案都买到的交易</h3><a id="sameFile" class="link" download>同股交割单 ↓</a></div>
+    <div class="scroll" id="common" tabindex="0" aria-label="共同买入的成交与盈亏"></div>
+    <p class="muted" id="sameNote"></p>
+    <details><summary>等待规则和对照范围</summary><p>首次有候选时选当前五分钟成交额至少 800 万元、形态分最高的一只。单笔预算 45%，周内回撤到 3% 后停买，最多两股。“下个时点”只等紧接的下一个观察时点。“后续首次”允许一直等到最后一次观察。两者都要求同股再次符合系统形态和成交额条件。</p><p>“回落再起”要求首选后五分钟收线价曾比首选低至少 1%，随后某一观察时点从最低收线价回升至少 0.5%，并且同股再次符合条件。共同买入仅用于事后解释，不能据此提前识别会再出现的股票。</p></details>
+   </div>
+  </section>
+  <section class="panel" id="switch">
+   <div class="sectionhead flex"><div><h2>应该沿用旧版还是改用新版？</h2><p class="muted">每季根据已结束的周选择一版，用同一笔资金连续模拟。原持仓保留开仓日的退出规则。</p></div><a id="switchFile" class="link" download>换版交割单 ↓</a></div>
+   <div id="versions" class="scroll" tabindex="0" aria-label="新旧两版和动态切换"></div>
+   <div class="inset">
+    <div class="flex subhead"><label>查看规则 <select id="rule" aria-label="换版方法"></select></label><a id="previous" class="link" href="../edge/">上一轮详细账户 →</a></div>
+    <div id="calendar"></div><p id="quarterNote" class="muted" aria-live="polite"></p>
+    <div class="scroll" id="scoreRows" tabindex="0" aria-label="当季选择依据"></div>
+    <details><summary>切换条件与历史偏差</summary><p>不足 12 个完整周时默认沿用旧版。直接比较收益时，选最近 13 或 52 周内基准净收益较高的版本。压力检验要求五种成交情境的周均净收益都为正，分别去掉各自最好一周后仍为正，且周均回撤不低于 −3%。若都不合格，本季暂停新仓。</p><p>压力评分取最差周均净收益的 45%、剔除各自最好一周后最差均值的 35%、各情境均值的 20%，另加最差周均回撤的 6%。含防守方案时另纳入三个收紧条件的账户。换版方法在查看新旧两版结果后加测，仅作探索。</p></details>
+   </div>
+  </section>
+  <section class="panel" id="hold">
+    <div class="sectionhead"><h2>前 104 周选出的规则，后 52 周如何？</h2><p class="muted" id="searchNote"></p></div>
+    <div class="scroll" id="validate" tabindex="0" aria-label="参数前后分段"></div>
+    <p class="hintline">2025 年 12 月 29 日从 10 万元重启，固定前段所选交易条件。预测仍按季重训。多轮研究已经查看过后段，结果并非首次盲测。</p>
+  </section>
+
+  <section id="stress" class="panel"><div class="sectionhead"><h2>成交压力测试</h2><p id="stressHint" class="muted"></p></div><div class="scroll" tabindex="0" aria-label="成交延迟、成本和容量" id="matrix"></div>
+    <p class="hintline">前五项为主要情境。最后一项在事后检查模拟均价相对信号价的偏离，不能在下单前预知。重算指更新下单参照价与数量。14:45 之后再晚十分钟的模拟会覆盖收盘集合竞价，无法还原真实排队和精确成交时间。</p>
+  </section>
+  <section class="panel" id="all"><div class="sectionhead flex"><div><h2>方案对比</h2><p class="muted">点方案名切换。逐季检验只用当季之前数据选规则。全期事后筛选用到了 156 周的完整结果。</p></div><select aria-label="方案类别" id="group"></select></div>
+   <div class="scroll" tabindex="0" id="list" aria-label="全部方案对比"></div><p class="hintline" id="search"></p>
+  </section>
+  <section class="panel sectionhead"><div class="flex"><h2>复算与下载</h2><a class="link" href="https://github.com/TravelStocks/A-Share-Hub/tree/main/frontier/paths/pulse">复算代码 ↗</a></div><div class="files" id="files"></div><p class="hintline">标有 GZ 的 JSON 文件须先解压。交割单为 CSV 格式，可直接查看。</p></section>
+  <footer>沪深样本未覆盖北交所，部分分时数据有缺漏。历史模拟以公开策略线索为基础，参数由研究者设定。多次回测可能高估表现。单周亏损可能远超周均回撤。未还原交易者本人账户，未据此调整盘中信号。</footer>
+ </div>
+</main>
+</body>
+</html>

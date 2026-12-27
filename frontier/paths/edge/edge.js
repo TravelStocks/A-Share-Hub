@@ -61,6 +61,7 @@ const family=t=>Object.keys(data.groups).find(g=>data.groups[g].includes(t));
   document.documentElement.dataset.who=id;document.title=people[id]+' · 开仓与空仓';
   all('.brand,.back').forEach(b=>b.href='../../?who='+id);
   $('#rules').href='../selection/?id='+id;$('#previous').href='../session/?id='+id;
+  $('#pulse').href='../pulse/?id='+id;
   $('#mode').value=mode;all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   $('#people').innerHTML=ids.map(i=>{
    const z=account(mode,i).stats;
