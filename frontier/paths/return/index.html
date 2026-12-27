@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>涨停后的调整与再入场 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../stable/stable.css">
+  <link rel="stylesheet" href="../session/session.css">
+  <link rel="stylesheet" href="../pulse/pulse.css?v=compare21">
+  <link rel="stylesheet" href="./return.css">
+  <script defer src="./return.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+ <div class="heading flex">
+  <div><h1>涨停后的调整与再入场</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 每天 12 个观察时点</p></div>
+  <nav aria-label="页面导航"><a href="#trend">账户</a><a href="#day">逐日交割</a><a href="#compare">突破确认</a><a href="#sensitivity">时段与仓位</a><a href="#hold">前后检验</a><a href="#all">方案</a></nav>
+ </div>
+ <div class="panel sectionhead" id="notice" role="status">正在读取三套系统的分时记录…</div>
+ <div id="body" hidden>
+  <div class="flex choose" id="controls">
+   <div class="tabs" role="group" aria-label="常用方案">
+    <button data-mode="walk">逐季综合</button><button data-mode="c1">突破昨高</button><button data-mode="c2">收复板价</button><button data-mode="sharedBreak">共用突破规则</button></div>
+   <label>切换方案 <select id="mode"></select></label>
+  </div>
+  <div id="people" role="group" aria-label="选择系统"></div>
+  <div class="flex note"><p id="hint"></p><div class="flex"><a href="../hold/" id="previous" class="link">隔夜风险与次日退出 →</a><a href="#guide" class="link" id="guideBtn">本轮七项策略规则 ↓</a></div></div>
+  <section class="panel" id="trend">
+   <div class="flex sectionhead"><div><h2 id="title"></h2><p class="muted" id="target"></p></div>
+    <div class="tabs" aria-label="图表指标" role="group"><button data-axis="nav" aria-pressed="true">周末净值</button><button data-axis="dd" aria-pressed="false">周内回撤</button></div></div>
+   <div id="summary"></div>
+   <div class="pair">
+    <div class="plot"><div id="legend" class="flex"></div><div id="graph"></div>
+     <label class="scale">2024<input type="range" min="0" max="155" value="155" step="1" id="week" aria-label="逐周查看">2026</label>
+     <div id="readout" aria-live="polite"></div>
+    </div>
+    <aside><h3>收益是否依赖大涨周？</h3><div id="changes"></div><p class="muted" id="tailNote"></p></aside>
+   </div>
+   <div id="version" tabindex="0" class="scroll" aria-label="开仓条件对照"></div>
+   <details><summary>怎样读这份回测？</summary><p>账户从 10 万元现金开始。图中显示每周末的累计净值或周内最深回撤。全期 156 个自然周分为连续三段，每段 52 周。去掉最高周或最佳连续四周只重算周均值，不重排交易。</p><p>净分由当时可用的历史样本估计，计入成本和延迟。正分也可能亏损。逐季方案在季度开始前选择规则，固定方案保持交易条件不变，事后方案用整段历史挑选。各方案的预测模型都按季更新。</p></details>
+  </section>
+  <section id="day" class="panel">
+  <div class="flex sectionhead"><div><h2>逐日决策与交割</h2><p id="freq" class="muted"></p></div>
+   <div class="dateNav flex"><button id="recent">最近开仓</button><select id="filter" aria-label="筛选信号"></select><div class="flex"><button id="prev" aria-label="前一天">←</button><select id="date" aria-label="选择交易日"></select><button id="next" aria-label="后一天">→</button></div></div>
+  </div>
+  <div id="load" role="status"></div><div id="diary" hidden>
+   <details id="guide"><summary id="guideTitle">七项规则</summary><dl id="ruleSet"></dl><p>这些是研究设定。<a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/return/sources24.md">原文与交易假设 ↗</a></p></details>
+   <div class="inset">
+    <h3 id="decision"></h3><div id="lineup" aria-label="当日观察时点"></div>
+    <p id="reading" aria-live="polite"></p><div id="signal"></div>
+    <div class="scroll" tabindex="0" id="checklist" aria-label="各时点的首选和买入条件"></div>
+    <div id="history" hidden><h3 id="origin"></h3><div id="path" class="scroll" tabindex="0"></div><div class="scroll" id="track" tabindex="0"></div></div>
+    <h3>当日成交与日末持仓</h3><div id="fills"></div><div id="positions"></div>
+    <details id="later"><summary>查看这笔开仓的卖出记录与盈亏</summary>
+     <p class="muted">以下数据在下单时未知。原定卖出在买入时锁定。跌停、停牌或成交容量不足时，实际卖出会顺延。</p>
+     <div id="outcome"></div>
+    </details>
+    <details><summary>查看各季入选规则</summary><div class="scroll" id="seasons" tabindex="0"></div></details>
+   </div>
+  </div>
+ </section>
+ <section class="panel" id="compare">
+ <div class="sectionhead"><h2>突破昨高，还是收复板价？</h2><p class="muted">下方固定全天扫描，单笔预算 45%。只改变入围条件，比较 156 周的净收益，点击行首可回放对应账户。</p></div>
+ <div id="contrast" class="scroll" tabindex="0"></div>
+ <div class="inset"><p id="readingDiff"></p>
+ <details><summary>怎样理解周均差值和区间？</summary><p>六种方案都要求这一根五分钟线收阳且收盘价不低于日内成交均价。第一行为参照。每种方案各自选股、扣费和管理现金。差值是同一自然周两账户净收益之差的平均值，含空仓周。将 156 周分成 39 个连续四周的组，对这些组有放回抽样 20,000 次，展示均值的 2.5% 和 97.5% 分位数。没有校正多次试验和事后挑选，区间只描述历史波动。</p></details></div>
+ </section>
+ <section class="panel" id="sensitivity">
+ <div class="sectionhead flex"><div><h2>换个时段，突破还有效吗？</h2><p class="muted">比较突破昨高与只要求均价上方收阳。每行只改变这一条买入条件。</p></div>
+ <label>单笔预算 <select id="sizing"><option value="25">25%</option><option value="35">35%</option><option value="45" selected>45%</option></select></label></div>
+ <div id="variations" class="scroll" tabindex="0"></div>
+ <div class="inset"><p id="explanation"></p><p id="jointNote"></p></div>
+ </section>
+
+<section class="panel" id="hold">
+  <div class="sectionhead"><h2>前 104 周定规则，后 52 周再跑</h2><p class="muted" id="searchNote"></p></div>
+  <div id="validate" class="scroll" tabindex="0"></div>
+  <p class="hintline">2025 年 12 月 29 日从 10 万元空仓开始，固定所选条件，预测按季更新。此前已经多次查看同一段历史，结果仍可能受选择偏差影响。</p>
+ </section>
+ <section class="panel" id="stress"><div class="sectionhead"><h2>成交压力测试</h2><p id="stressHint" class="muted"></p></div><div class="scroll" tabindex="0" id="matrix"></div>
+   <p class="hintline">前五项为主要情境。重算会更新下单参照价与数量。最后一项事后检查成交均价是否在允许范围内。最晚时段可能涉及收盘集合竞价，无法复原排队与逐笔成交。</p></section>
+ <section class="panel" id="all"><div class="sectionhead flex"><div><h2>全部方案</h2><p class="muted">固定规则与追加实验均可查看。标注事后搜索的规则看过全期结果。</p></div><select id="group" aria-label="筛选方案类别"></select></div>
+  <div class="scroll" id="list" tabindex="0"></div><p id="search" class="hintline"></p></section>
+ <section class="panel sectionhead">
+  <div class="flex"><h2>复核资料</h2><a class="link" href="https://github.com/TravelStocks/A-Share-Hub/tree/main/frontier/paths/return">查看方法与源码 ↗</a></div>
+  <div class="files" id="files"></div><p class="hintline">GZ 文件先解压查看。模拟交割单与真实账户有别，所有交易均为研究假说。</p>
+ </section>
+ <footer>沪深 A 股历史模拟，未纳入北交所。行业记录在样本末段沿用最后已知值，部分五分钟行情不完整。周均回撤无法限制某一周的亏损。以下单前可见条件为准，未根据本页更改原盘中信号。</footer>
+ </div>
+</main>
+</body>
+</html>

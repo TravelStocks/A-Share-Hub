@@ -93,6 +93,8 @@
     if (relay) relay.href = './paths/relay/?id=' + who;
     const holdStudy = $('#holdStudy');
     if (holdStudy) holdStudy.href = './paths/hold/?id=' + who;
+    const returnStudy = $('#returnStudy');
+    if (returnStudy) returnStudy.href = './paths/return/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;

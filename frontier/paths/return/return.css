@@ -1,0 +1,36 @@
+#day .inset>h3{margin:18px 0 10px}#day .inset p,#sensitivity .inset p,#compare .inset p{line-height:1.8;font-size:14px;margin:10px 0 14px}
+.inset .scroll{padding-inline:0}
+#compareRule{max-width:min(68vw,330px)}
+#examples{max-height:480px}
+#recent{padding:8px;color:var(--accent)}
+#signal{margin:10px 0 15px;background:var(--pale);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.9}
+#decision{color:var(--accent)}
+#outcome{line-height:1.9}
+#guide p,#reading{font-size:14px}
+#day #lineup{margin:12px 0}
+#seasons table{font-size:13px}
+#compare table button,#day table button,#files a,#fills button,#outcome button{color:var(--accent);font-weight:600}
+@media(max-width:660px){#day .inset p,#sensitivity .inset p,#compare .inset p{font-size:13px}#signal{padding:10px;font-size:13px}.sectionhead .dateNav{width:100%}}
+
+@media (max-width:680px) {
+ .scroll table tr>*:first-child{white-space:normal;max-width:146px}
+ .scroll table tr>*:first-child button{white-space:normal;max-width:119px;line-height:1.6;text-align:left;padding:5px}
+ #compare #compareed tr>*:first-child{min-width:128px}
+ #compare #compareed td{padding:7px 9px}
+ #compare #compareed th{padding:7px}
+ #day #lineup b{font-size:11px}
+ #examples{max-height:340px}
+}
+#history{padding-bottom:12px}
+#origin {line-height:1.6}
+#path svg{display:block;width:min(100%,720px);min-width:320px;margin:10px auto 0}
+#path svg text{font:12px system-ui;fill:var(--muted)}
+#sensitivity .inset p,#compare .inset p{font-size:14px;line-height:1.8;margin:10px 0}
+#compare table button{color:var(--accent);font-weight:650}
+#sensitivity label{font-size:14px}
+#track{max-height:253px}
+#compare .inset,#sensitivity .inset{padding-block:6px}
+#track thead{position:sticky;top:0}
+#positions{line-height:1.9}
+@media(max-width:660px){#controls .tabs{display:grid;grid-template-columns:repeat(2,1fr);width:100%}#controls button{padding-inline:5px}#controls label{width:100%}#controls select{max-width:66vw}#path svg{min-width:280px}#trend .sectionhead{gap:10px}}
+@media(max-width:700px){.scroll table tr>:first-child{min-width:98px;white-space:nowrap}.scroll table tr>:first-child button{min-width:94px;white-space:normal;line-height:1.5}#list tr>:first-child,#version tr>:first-child,#contrast tr>:first-child{min-width:128px}#version tr>:first-child button,#list tr>:first-child button{min-width:108px}}
