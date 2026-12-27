@@ -13,3 +13,13 @@
 #choice .scroll{border:1px solid var(--line);border-radius:8px}
 @media(max-width:950px){.heat16{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:690px){.heat16{grid-template-columns:repeat(4,minmax(0,1fr))}.heat16 small{font-size:11px}.heat16 b{font-size:13px}.match16{gap:10px;padding:11px;justify-content:space-between}.match16 div{min-width:0;flex:1}.match16 strong{font-size:14px;display:block}.plotbar select{max-width:100%}#choice tr th:first-child{min-width:118px}.dates #filter{max-width:100%}}
+#recheck,#pick17{padding:15px 17px;margin-block:12px 18px;background:var(--pale);border-radius:10px;border:1px solid var(--line);font-size:14px}
+#recheck p,#pick17 p{font-size:13px;line-height:1.8;margin:7px 0 0}
+#recheck button{cursor:pointer;background:none;padding:5px 0;border:0;color:var(--accent);font:inherit;font-weight:600}
+#recheck button:disabled{opacity:.5;cursor:wait}
+#recheck p+.flex{margin-top:5px}
+#recheck .flex{gap:8px;flex-wrap:wrap}
+.figures17{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;font-size:13px}
+.figures17 b{display:inline-block;font-size:17px;font-variant-numeric:tabular-nums;margin-left:3px}
+@media(max-width:900px){.figures17{grid-template-columns:repeat(2,minmax(0,1fr))}.figures17 b{display:block;margin:3px 0 0}}
+@media(max-width:540px){#recheck,#pick17{padding:12px}#recheck .flex{font-size:13px}}

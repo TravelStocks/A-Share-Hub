@@ -3,7 +3,7 @@
  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],q=new URL(location.href).searchParams;
  const people={moon:'乌江望月',bibabu:'比巴卜作手',laiqu:'来去由心'},ids=Object.keys(people),cache=new Map();
  const cases={normal:'基准成交',buy:'买晚 5 分钟',sell:'卖晚 5 分钟',both:'买卖都晚 5 分钟',reset:'都晚 5 分钟并重算',ten:'都晚 10 分钟',resetTen:'都晚 10 分钟并重算',cost:'滑点翻倍',lateCost:'双晚且滑点翻倍',capacity:'单根成交容量减半',reserve:'按涨停价预留现金'};
- const cmp={base:'上轮原账户',stock:'只调整选股',money:'只调整资金',original:'原排序逐季卖出',backup:'双参照改选',risk:'逐季联选'};
+ const cmp={recheck:'换码后重训',base:'上轮原账户',stock:'只调整选股',money:'只调整资金',original:'原排序逐季卖出',backup:'双参照改选',risk:'逐季联选'};
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const pct=(x,n=3)=>(x>0?'+':'')+(100*x).toFixed(n)+'%',pp=x=>(x>0?'+':'')+(100*x).toFixed(3),wt=x=>(x*100).toFixed(1)+'%';
  const val=(x,n=3)=>`<b class="${x>0?'up':x<0?'down':''}">${pct(x,n)}</b>`;
@@ -20,12 +20,39 @@
   if(self!==top){document.documentElement.classList.add('embedded');const outer=parent.document.documentElement,mirror=()=>theme(outer.dataset.theme);mirror();new MutationObserver(mirror).observe(outer,{attributes:true,attributeFilter:['data-theme']})}
  }catch{}
  addEventListener('storage',e=>{if(e.key==='ashare-hub:theme')theme(e.newValue)});
- let data,checks,rules,book,tags,events=[],id=ids.includes(q.get('id'))?q.get('id'):'moon',mode='risk',axis='nav',ref='',week=155,day=722,dates=[],counter=0;
+ let data,checks,rules,rebuilt,rebuiltNames,book,tags,events=[],id=ids.includes(q.get('id'))?q.get('id'):'moon',mode='risk',axis='nav',ref='',week=155,day=722,dates=[],counter=0;
  const a=(t=mode,k=id)=>data.models[k].accounts[t],s=()=>a().stats,category=t=>Object.keys(data.groups).find(k=>data.groups[k].includes(t));
  const label=t=>data.modes[t],tagKey=()=>id+'-'+mode,pass=s=>s.ret>=.018&&s.dd>=-.03,scenario=t=>t==='normal'?s():a().scenario[t];
- const filterNames={changed:'早盘换股或放弃',switch:'换股日',veto:'放弃原股日',primary:'全部早盘候选日',trim:'主动减仓日',early:'提前退出日',late:'触发后未能提前卖出',open:'开仓日',extra:'旧仓未清时新买',supp:'补选成交日',multi:'日末持有多只',skip:'有买点但没成交',sell:'卖出日',all:'全部交易日'};
+ const filterNames={buy17:'换码后开仓变化日',pick17:'换码后候选变化日',changed:'早盘换股或放弃',switch:'换股日',veto:'放弃原股日',primary:'全部早盘候选日',trim:'主动减仓日',early:'提前退出日',late:'触发后未能提前卖出',open:'开仓日',extra:'旧仓未清时新买',supp:'补选成交日',multi:'日末持有多只',skip:'有买点但没成交',sell:'卖出日',all:'全部交易日'};
  const isAfter=()=>category(mode)==='事后筛选';
  const compact=matchMedia('(max-width:690px)');
+const revision=()=>rebuilt?.[id]?.[mode];
+ function checkPanel(){
+  const r=revision(),el=$('#recheck');
+  const url='https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/industry/recheck/method.md';
+  const link=`<a class="link" target="_blank" rel="noopener" href="${url}">查看核对过程 ↗</a>`;
+  if(!r){
+   el.innerHTML=`<div class="flex"><strong>行业换码复验</strong>${link}</div><p>${rebuilt?'当前方案未复验。已重跑每套系统的 11 个早盘方案。':'复验数据未能载入，请刷新后重试。'}${rebuilt?'<button class="link" data-show="risk">查看逐季联选 →</button>':''}</p>`;
+   return;
+  }
+  const z=r.stats;
+  el.innerHTML=`<div class="flex"><strong>行业换码后重新训练</strong>${link}</div><div class="figures17">
+    <div>复验周均收益 ${val(z.ret)}</div><div>复验周均回撤 ${val(z.dd)}</div>
+    <div>五种最低周均 ${val(r.minimum)}</div><div>全程最大回撤 ${val(z.mdd,2)}</div>
+   </div><p>补入换码前的行业记录，固定每季度交易规则，重训股票排序。与原快照相比，有 ${r.pickChanges} 天候选不同，${r.buyChanges} 天开仓股票不同或有一方未开仓。</p>
+   <div class="flex"><button class="link" id="curve17">在图中对照</button><button class="link" id="days17" disabled>查看开仓变化 →</button></div>`;
+  $('#curve17').onclick=()=>{ref='recheck';$('#ref').value=ref;plot();$('#chart14').scrollIntoView({block:'center'})};
+  $('#days17').onclick=()=>{$('#filter').value='buy17';filters(false);$('#book').scrollIntoView({block:'start'})};
+ }
+ function compare17(){
+  const z=revision(),block=$('#pick17');
+  block.hidden=!z;
+  if(!z){block.textContent='';return}
+  const stock=c=>c?esc(rebuiltNames[c])+' '+esc(c):'无';
+  const old=book.daily[day],entered=old[5]===1?old[6]:'';
+  const same=z.picks[day]===old[6]&&z.buys[day]===entered;
+  block.innerHTML=`<strong>换码复验 · ${same?'候选与开仓股票一致':'当日有变化'}</strong><p>重训后候选为${z.picks[day]?stock(z.picks[day]):'空'}，${z.buys[day]?'模拟开仓 '+stock(z.buys[day]):'未开仓'}。下方交割与持仓沿用原快照。</p>`;
+ }
  function header(){
   const record=checks.accounts[tagKey()];
   const r=s(),study=category(mode);
@@ -59,12 +86,14 @@
 
   $('#context').textContent=study+' · '+warn;$('#context').classList.toggle('warn',isAfter());
   $('#title').textContent=people[id]+' · '+label(mode);
-  $('#note').textContent=`${pass(r)?'基准达到两项数值门槛':'基准未同时达到两项门槛'}。目标为周均收益至少 1.8%，周均回撤不低于 −3%。`;
+  $('#note').textContent=`${pass(r)?'原快照达到两项数值门槛':'原快照未同时达到两项门槛'}。目标为周均收益至少 1.8%，周均回撤不低于 −3%。`;
   const metrics=[['周均收益',val(r.ret),r.hits+' 周收益达到 1.8%'],['周均回撤',val(r.dd),r.breaches+' 周回撤超过 3%'],['全程最大回撤',val(r.mdd,2),'最差周内回撤 '+pct(r.worst,2)],['换股 / 放弃原股','<b>'+record.replaced+' / '+record.omitted+'</b>',record.entryChanged+' 天开仓有变化']];
   const floor=Math.min(r.ret,...['buy','sell','both','reset'].map(t=>a().scenario[t].ret));
   $('#note').textContent+=' 五种主要条件最低周均 '+pct(floor)+'，买卖均晚十分钟为 '+pct(a().scenario.ten.ret)+'。';
   $('#metrics').innerHTML=metrics.map(([key,x,z])=>`<div><span>${key}</span>${x}<small>${z}</small></div>`).join('');
-  const list=Object.keys(cmp).filter(k=>k!==mode||k==='money');
+  checkPanel();
+  const list=Object.keys(cmp).filter(k=>k!=='recheck'&&(k!==mode||k==='money'));
+  if(revision())list.push('recheck');
   $('#ref').innerHTML=list.map(k=>option(k,cmp[k])).join('');ref=list[0];$('#ref').value=ref;
   const z=checks.accounts[tagKey()];
   $('#years').innerHTML=Object.entries(z.annual).map(([key,r],j)=>{
@@ -78,10 +107,10 @@
 
  const total=weeklies=>{let n=1;return weeklies.map(w=>axis==='nav'?(n*=1+w[0]):100*w[1])};
  function plot(){
-  const b=['base','stock','money'].includes(ref)?a()[ref]:a(ref),main=total(a().weekly),side=total(b.weekly);
+  const b=ref==='recheck'?revision():['base','stock','money'].includes(ref)?a()[ref]:a(ref),main=total(a().weekly),side=total(b.weekly);
   const diff=ref==='base'?checks.accounts[tagKey()]:null,gap=s().ret-b.stats.ret;
-  $('#paired').textContent='相对「'+(ref==='base'?a().oldName:cmp[ref])+'」，周均收益变化 '+pp(gap)+' 个百分点，周均回撤变化 '+pp(s().dd-b.stats.dd)+' 个百分点。'+(diff?'收益变化的配对 95% 区间为 '+diff.delta95.map(pp).join(' 至 ')+' 个百分点。':'')+'回撤变化为正表示收窄。';
-  $('#legend14').innerHTML='<span>当前方案</span><span>'+esc(ref==='base'?a().oldName:cmp[ref])+'</span>';
+  $('#paired').textContent=(ref==='recheck'?'原快照':'当前方案')+'相对「'+(ref==='base'?a().oldName:cmp[ref])+'」，周均收益变化 '+pp(gap)+' 个百分点，周均回撤变化 '+pp(s().dd-b.stats.dd)+' 个百分点。'+(diff?'收益变化的配对 95% 区间为 '+diff.delta95.map(pp).join(' 至 ')+' 个百分点。':'')+'回撤变化为正表示收窄。';
+  $('#legend14').innerHTML='<span>原快照</span><span>'+esc(ref==='base'?a().oldName:cmp[ref])+'</span>';
   const base=axis==='nav'?1:0,low=Math.min(...main,...side,base),high=Math.max(...main,...side,base);
   const H=compact.matches?420:270,L=compact.matches?156:84,W=980;
   const x=i=>L+i*(W-L-14)/155,y=t=>18+(high-t)/(high-low||1)*(H-44);
@@ -112,8 +141,8 @@
   $('#list').innerHTML=table(['切换方案','周均收益','周均回撤','全程回撤','五种最低收益','五种最深周均回撤','达标情境','平仓'],v.map(t=>{
    const r=a(t).stats,u=checks.accounts[id+'-'+t];return [`<button data-show="${t}">${label(t)} ↗</button>`,val(r.ret),pct(r.dd),pct(r.mdd,2),val(u.minimum),pct(u.minimumDD),u.metCount+' / 5',r.count];
   }),v.indexOf(mode));
-  $('#audit').textContent=`三套系统共 ${tags.length*ids.length} 个账户。当前账户有 ${a().imputed} 笔模拟成交使用估算金额。已剔除旧代码行业修正后不成立的两条候选，七条新增候选缺旧模型评分，未纳入。`;
-  $('#links').innerHTML=[[tagKey()+'.json','逐日明细'],['report.json','全部账户'],[id+'-search.json','参数筛选'],['paired.json','配对检验'],['sector.json','行业口径'],['core.json','双参照口径'],['coverage.json','换码修正'],['training.json','训练截点'],['ledger.json','独立账本'],['signals.json','卖点核对']].map(([file,title])=>`<a class="link" href="./${file}" download>${title} ↓</a>`).join('')+'<a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/industry/method.md" target="_blank" rel="noopener">方法与局限 ↗</a>';
+  $('#audit').textContent=`三套系统共 ${tags.length*ids.length} 个账户。当前账户有 ${a().imputed} 笔模拟成交使用估算金额。原快照剔除两条失效早盘候选。换码复验另行补入七条早盘候选，重新训练排序，保留原始交割记录。`;
+  $('#links').innerHTML=[['recheck/fixed.json','换码后 33 个账户'],['recheck/universe.json','候选池变化'],[tagKey()+'.json','逐日明细'],['report.json','全部账户'],[id+'-search.json','参数筛选'],['paired.json','配对检验'],['sector.json','行业口径'],['core.json','双参照口径'],['coverage.json','换码修正'],['training.json','训练截点'],['ledger.json','独立账本'],['signals.json','卖点核对']].map(([file,title])=>`<a class="link" href="./${file}" download>${title} ↓</a>`).join('')+'<a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/industry/method.md" target="_blank" rel="noopener">方法与局限 ↗</a>';
  }
  function selection(q){
   const [type,g,r]=q.filter,[m,l]=q.risk;
@@ -165,7 +194,7 @@
   blocks.push(`<div><span>现金</span><strong>${wt(cash/nav)}</strong><small>${money(cash)} 元</small></div>`);
   const strip=[...positions.map(row=>row[3]),cash];let x=0;
   const bar=strip.map((v,i)=>{const left=x;x+=v/nav*1000;return `<rect class="fill${i===positions.length?3:i}" x="${left}" y="0" width="${v/nav*1000}" height="10"/>`}).join('');
-  comparePicks(quarter);
+  comparePicks(quarter);compare17();
   $('#daily').innerHTML=`<div class="split"><strong>${branch} · ${name(pick)}</strong><span>${data.states[state]}</span></div><p>${signal}</p>
   <div class="events">${events[day].length?events[day].join(''):'当日无模拟成交。'}</div>
   <div class="split"><h3>日末持仓 · ${live} 只</h3><span>权益 ${money(nav)} 元</span></div>
@@ -190,10 +219,11 @@
    events.forEach(list=>list.sort((a,b)=>a.slice(5,10).localeCompare(b.slice(5,10))||(Number(b.includes('class="up"'))-Number(a.includes('class="up"')))));
   }
   const matches=(f,i)=>{const r=book.daily[i],buy=r[5]===1;
-   const [x,y,late]=book.compare[i];return f==='all'||(f==='changed'&&x!==y)||(f==='primary'&&x&&!late)||(f==='switch'&&x&&y&&x!==y)||(f==='veto'&&x&&!y)||(f==='trim'&&events[i].some(x=>x.includes('data-trim')))||(f==='late'&&events[i].some(x=>x.includes('data-late')))||(f==='early'&&events[i].some(x=>x.includes('data-early')))||(f==='multi'&&r[3]>1)||(f==='extra'&&buy&&r[8]>0)||(f==='supp'&&buy&&r[10])||(f==='open'&&buy)||(f==='skip'&&r[7]&&!buy)||(f==='sell'&&events[i].some(s=>s.includes('卖出')))};
+   const [x,y,late]=book.compare[i];return (f==='buy17'&&revision()&&revision().buys[i]!== (buy?r[6]:''))||(f==='pick17'&&revision()&&revision().picks[i]!==r[6])||f==='all'||(f==='changed'&&x!==y)||(f==='primary'&&x&&!late)||(f==='switch'&&x&&y&&x!==y)||(f==='veto'&&x&&!y)||(f==='trim'&&events[i].some(x=>x.includes('data-trim')))||(f==='late'&&events[i].some(x=>x.includes('data-late')))||(f==='early'&&events[i].some(x=>x.includes('data-early')))||(f==='multi'&&r[3]>1)||(f==='extra'&&buy&&r[8]>0)||(f==='supp'&&buy&&r[10])||(f==='open'&&buy)||(f==='skip'&&r[7]&&!buy)||(f==='sell'&&events[i].some(s=>s.includes('卖出')))};
   const d=data.days.map((_,i)=>i);
   if(reset){
    const available=Object.keys(filterNames).filter(f=>d.some(i=>matches(f,i)));
+   if($('#days17'))$('#days17').disabled=!available.includes('buy17');
    $('#filter').innerHTML=available.map(f=>option(f,filterNames[f])).join('');
    $('#filter').value=['switch','changed','primary','open','all'].find(f=>available.includes(f));
   }
@@ -206,7 +236,7 @@
   header();plot();results();
   $('#csv').href='./'+key+'-fills.csv';
   $('#freq').textContent=`${a().signals} 个有候选的交易日，模拟开仓 ${a().entries} 次。可按换股、放弃或成交情况筛选。`;
-  $('#choice').textContent='';
+  $('#choice').textContent='';$('#pick17').hidden=true;
   $('#quarters').innerHTML=a().quarters.map(z=>{
    const when=z.cutoffRank?'行业选参截至 '+z.cutoffRank+' · '+z.eligibleRank+' / '+z.testedRank+' 组可选':isAfter()?'全期事后筛选':'固定选股条件';
    return `<p><b>${z.start} — ${z.end} · ${when}</b>${esc(selection(z))}${z.fallbackRank?' 训练期没有组合符合限制，回退至原排序与原预算的 55%。':''}<br>${esc(explain(z))}<br>原方案 · 最多持有 ${z.limit} 只 · ${esc(z.description)}${z.add?'<br>补选 · '+esc(z.add):''}</p>`;
@@ -238,7 +268,11 @@
  }
  async function start(){
   try{
-   [data,checks,rules]=await Promise.all(['report','paired','screen'].map(load));
+   const [primary,review]=await Promise.all([
+    Promise.all(['report','paired','screen'].map(load)),
+    Promise.all(['recheck/fixed','recheck/names'].map(load)).catch(()=>[null,null])
+   ]);
+   [data,checks,rules]=primary;[rebuilt,rebuiltNames]=review;
    tags=Object.keys(data.modes);if(tags.includes(q.get('mode')))mode=q.get('mode');
    $('#mode').innerHTML=Object.entries(data.groups).map(([g,ts])=>`<optgroup label="${g}">${ts.map(t=>option(t,label(t))).join('')}</optgroup>`).join('');
    $('#category').innerHTML=option('all','全部方案')+Object.keys(data.groups).map(k=>option(k,k)).join('');

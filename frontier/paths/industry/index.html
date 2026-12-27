@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="../holding/holding.css">
   <link rel="stylesheet" href="../portfolio/portfolio.css">
   <link rel="stylesheet" href="../trim/trim.css">
-  <link rel="stylesheet" href="./industry.css">
-  <script defer src="./industry.js"></script>
+  <link rel="stylesheet" href="./industry.css?v=repair17">
+  <script defer src="./industry.js?v=repair17"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap flex">
@@ -41,6 +41,7 @@
       </div>
       <div class="overview">
         <div id="metrics"></div>
+        <div id="recheck" aria-live="polite"></div>
         <div class="figure">
           <div class="graph"><div class="flex plotbar"><span id="legend14"></span><select id="ref" aria-label="选择对照账户"></select></div>
             <div id="chart14"></div>
@@ -58,7 +59,7 @@
         <div class="flex dates"><select id="filter" aria-label="筛选交易日"></select><div class="datebar"><button id="prev" aria-label="上一日">←</button><select id="date" aria-label="选择交易日"></select><button id="next" aria-label="下一日">→</button></div></div>
       </div>
       <div class="inside">
-        <div id="choice"></div><div id="daily" aria-live="polite"></div>
+        <div id="choice"></div><div id="pick17" hidden></div><div id="daily" aria-live="polite"></div>
         <div class="flex"><h3>当日开仓规则</h3><a id="csv" class="link" download>下载模拟交割单 ↓</a></div>
         <div id="plan"></div><details><summary>行业信号与原项目</summary><p class="evidence" id="source"></p></details>
         <details><summary>12 个季度如何选择规则</summary><div id="quarters"></div></details>
