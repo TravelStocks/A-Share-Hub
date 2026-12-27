@@ -1,0 +1,842 @@
+{
+  "start": "2024-01-02",
+  "last": "2026-12-25",
+  "days": 723,
+  "symbols": 5570,
+  "lookback": {
+    "first": "2023-10-09",
+    "last": "2026-12-18",
+    "sessions": 778,
+    "activeCodes": 5328,
+    "listedCodes": 5332,
+    "listedStockDays": 4005428,
+    "positiveVolume": 3991146,
+    "added": 267,
+    "withdrawn": 108,
+    "withdrawnWithTrades": 104,
+    "withdrawnWithReturns": 88,
+    "outsideListing": 0,
+    "noTradeOrMissing": 14282,
+    "missingWithPositiveClose": 5816,
+    "noVolumeButPositiveAmount": 0,
+    "returnsOnMissing": 0,
+    "afterGap": 1500,
+    "retainedAfterGap": 0,
+    "resumeNormal": 625,
+    "staleBeforeNormalResumption": 616,
+    "firstFive": 1345,
+    "excludedS": 778,
+    "notNormalStatus": 119113,
+    "preRangeCheck": 3869285,
+    "outOfBand": 3,
+    "usedReturns": 3869282,
+    "changedFactor": 13808,
+    "factorRatioMin": 0.9882111512271733,
+    "factorRatioMax": 3.035762016949234,
+    "adjustmentExceedsFivePoints": 1250,
+    "turnsExtremeToOrdinary": 885,
+    "differFromReferenceByOverTenBp": 2,
+    "maxReferenceDifferenceBp": 16.247253767414094,
+    "clipped": 3687,
+    "excluded22": 0,
+    "limitFormulaMismatch": 0,
+    "maxAbsReturn": 0.20454546378171157,
+    "missingGroup": 65
+  },
+  "daily": {
+    "first": "2024-01-02",
+    "last": "2026-12-25",
+    "sessions": 723,
+    "activeCodes": 5330,
+    "listedCodes": 5333,
+    "listedStockDays": 3726828,
+    "positiveVolume": 3717949,
+    "added": 237,
+    "withdrawn": 107,
+    "withdrawnWithTrades": 104,
+    "withdrawnWithReturns": 88,
+    "outsideListing": 0,
+    "noTradeOrMissing": 8879,
+    "missingWithPositiveClose": 5657,
+    "noVolumeButPositiveAmount": 0,
+    "returnsOnMissing": 0,
+    "afterGap": 1458,
+    "retainedAfterGap": 0,
+    "resumeNormal": 599,
+    "staleBeforeNormalResumption": 586,
+    "firstFive": 1189,
+    "excludedS": 723,
+    "notNormalStatus": 115160,
+    "preRangeCheck": 3600278,
+    "outOfBand": 3,
+    "usedReturns": 3600275,
+    "changedFactor": 13702,
+    "factorRatioMin": 0.9882111512271733,
+    "factorRatioMax": 3.035762016949234,
+    "adjustmentExceedsFivePoints": 1243,
+    "turnsExtremeToOrdinary": 880,
+    "differFromReferenceByOverTenBp": 2,
+    "maxReferenceDifferenceBp": 16.247253767414094,
+    "clipped": 3591,
+    "excluded22": 0,
+    "limitFormulaMismatch": 0,
+    "maxAbsReturn": 0.20454546378171157,
+    "missingGroup": 85
+  },
+  "factorCheck": {
+    "inWindowDirect": 13697,
+    "inWindowExtension": 111,
+    "inWindowNotVerified": 0,
+    "sourceEvents": 14278,
+    "notOnAxis": 0,
+    "duplicateEvents": 0,
+    "changesOnValidDays": 13836,
+    "verified": 13836,
+    "changedButNotVerified": 0,
+    "eventWithoutChange": 221
+  },
+  "calendar": {
+    "source": "东方财富 RPT_SHAREBONUS_DET，沪深已实施分配，按股票及除息日合并",
+    "start": "2023-10-09",
+    "end": "2026-12-25",
+    "rows": 13912,
+    "stockDays": 13905,
+    "matchingDates": 13816,
+    "noChange": 89,
+    "cashAtMostHalfCentAndNoBonus": 79,
+    "unmatchedChangesOnUsableDays": 75,
+    "uniqueNearbyShifts": 9,
+    "issueDates": [
+      {
+        "date": "2026-11-26",
+        "codes": [
+          "001386",
+          "002042",
+          "002749",
+          "003036",
+          "300357",
+          "301449",
+          "601618",
+          "603886",
+          "688370"
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "codes": [
+          "001386",
+          "002042",
+          "002749",
+          "003036",
+          "300357",
+          "301449",
+          "601618",
+          "603886",
+          "688370"
+        ]
+      }
+    ],
+    "noticeDate": "2026-11-25",
+    "sourceURL": "https://stock.10jqka.com.cn/20261125/c682177293.shtml"
+  },
+  "exceptions": [
+    {
+      "date": "2026-11-27",
+      "code": "002042",
+      "changedFactor": true,
+      "highExcessCents": 7,
+      "lowExcessCents": 0,
+      "weeksContaining": 4,
+      "inResidual": false
+    },
+    {
+      "date": "2026-11-27",
+      "code": "003036",
+      "changedFactor": true,
+      "highExcessCents": 3,
+      "lowExcessCents": 0,
+      "weeksContaining": 4,
+      "inResidual": false
+    },
+    {
+      "date": "2026-11-27",
+      "code": "603886",
+      "changedFactor": true,
+      "highExcessCents": 31,
+      "lowExcessCents": 0,
+      "weeksContaining": 4,
+      "inResidual": false
+    }
+  ],
+  "network": {
+    "memberWeeks": 628862,
+    "missingHistory": 2320,
+    "missingLast20": 432,
+    "sinceWithdrawn": 1918,
+    "delistedBeforeUse": 0,
+    "lessThan55": 0,
+    "checkedScores": 14987512,
+    "weeklyUpdates": 154,
+    "firstFreeze": "2024-01-02",
+    "lastFreeze": "2026-12-21",
+    "maxCoefficientError": 5.675992212905712e-07,
+    "affectedWindows": [
+      {
+        "week": "2026-11-30",
+        "windowStarts": "2026-08-28",
+        "windowEnds": "2026-11-27",
+        "affectedMembers": 4,
+        "directedLinksUsingThem": 23
+      },
+      {
+        "week": "2026-12-07",
+        "windowStarts": "2026-09-04",
+        "windowEnds": "2026-12-04",
+        "affectedMembers": 7,
+        "directedLinksUsingThem": 29
+      },
+      {
+        "week": "2026-12-14",
+        "windowStarts": "2026-09-11",
+        "windowEnds": "2026-12-11",
+        "affectedMembers": 7,
+        "directedLinksUsingThem": 34
+      },
+      {
+        "week": "2026-12-21",
+        "windowStarts": "2026-09-18",
+        "windowEnds": "2026-12-18",
+        "affectedMembers": 8,
+        "directedLinksUsingThem": 32
+      }
+    ],
+    "largestShockDates": [
+      {
+        "date": "2025-04-08",
+        "pairs": 2578
+      },
+      {
+        "date": "2025-04-07",
+        "pairs": 2170
+      },
+      {
+        "date": "2024-10-08",
+        "pairs": 1559
+      },
+      {
+        "date": "2024-02-07",
+        "pairs": 1381
+      },
+      {
+        "date": "2024-10-09",
+        "pairs": 1176
+      }
+    ],
+    "nearest": {
+      "pairs": 628862,
+      "commonMin": 53,
+      "incomplete": 3279,
+      "all60": 625583,
+      "differentBy005": 148,
+      "maxDifference": 0.16928554415392405,
+      "median": 0.6672069319194655,
+      "medianOverlap": 0.667268417096179,
+      "drop010": 160739,
+      "drop020": 49631,
+      "maxDrop": 1.0009105537382301,
+      "medianLag": 0.0013449349038230376,
+      "medianReverse": -0.0005921824296034297,
+      "lagNonPositive": 312325
+    },
+    "industry": {
+      "pairs": 628619,
+      "commonMin": 50,
+      "incomplete": 3305,
+      "all60": 625314,
+      "differentBy005": 135,
+      "maxDifference": 0.16658776179618429,
+      "median": 0.5802075713724556,
+      "medianOverlap": 0.5802742789385753,
+      "drop010": 133202,
+      "drop020": 31487,
+      "maxDrop": 0.8567801545321765,
+      "medianLag": 0.0003786691486991712,
+      "medianReverse": -0.0008607990834214514,
+      "lagNonPositive": 313708
+    },
+    "matchedRandom": {
+      "pairs": 628168,
+      "commonMin": 50,
+      "incomplete": 4625,
+      "all60": 623543,
+      "differentBy005": 55,
+      "maxDifference": 0.13802484949520863,
+      "median": 0.07887836711105255,
+      "medianOverlap": 0.07889375135131592,
+      "drop010": 104806,
+      "drop020": 12459,
+      "maxDrop": 0.8394956275672495,
+      "medianLag": 0.005749358690279717,
+      "medianReverse": 0.006085607312603164,
+      "lagNonPositive": 303941
+    }
+  },
+  "bars": {
+    "firstBarChecks": [
+      {
+        "date": "2024-06-06",
+        "code": "000021",
+        "positiveBars": 46,
+        "badBounds": false,
+        "backupRows": 49,
+        "positiveBackupBars": 48,
+        "samePriceBars": 23,
+        "sameSharesBars": 1,
+        "sameAmountBars": 1,
+        "backupOHLC": true,
+        "backupVolume": true,
+        "backupAmount": false,
+        "withinRange": 48,
+        "dailyMatch": false
+      },
+      {
+        "date": "2024-12-10",
+        "code": "302132",
+        "positiveBars": 3,
+        "badBounds": false,
+        "backupRows": 0
+      },
+      {
+        "date": "2025-02-20",
+        "code": "300280",
+        "positiveBars": 7,
+        "badBounds": false,
+        "backupRows": 49,
+        "supplementalDaily": true,
+        "positiveBackupBars": 48,
+        "samePriceBars": 3,
+        "sameSharesBars": 0,
+        "sameAmountBars": 0,
+        "backupOHLC": true,
+        "backupVolume": true,
+        "backupAmount": true,
+        "withinRange": 48,
+        "dailyMatch": true
+      },
+      {
+        "date": "2025-08-11",
+        "code": "300585",
+        "positiveBars": 48,
+        "badBounds": true,
+        "backupRows": 49,
+        "positiveBackupBars": 48,
+        "samePriceBars": 0,
+        "sameSharesBars": 48,
+        "sameAmountBars": 0,
+        "backupOHLC": true,
+        "backupVolume": true,
+        "backupAmount": true,
+        "withinRange": 48,
+        "dailyMatch": true
+      }
+    ],
+    "totals": {
+      "tradeDays": 3717949,
+      "noFirstAll": 132,
+      "noFirstScope": 67,
+      "activeScope": 3586488,
+      "outsideFirst": 1,
+      "zeroAmountFirst": 0,
+      "firstOpeningDiff": 18160,
+      "firstOpeningDiffOver1pct": 1618,
+      "priorStaleExcluded": 585,
+      "allMissing": 0,
+      "staleAsMember": 55,
+      "memberScope": 2944527,
+      "memberMissingFirst": 3,
+      "memberDiffOpen": 6358,
+      "missedThenLaterPrinted": 2,
+      "cutoffAfterOpen": 4615,
+      "notLiveDespiteBar": 0,
+      "activeMissingSlots": 186455,
+      "memberUsable1": 2944523,
+      "memberUsable6": 2944509,
+      "memberUsable24": 2941881,
+      "memberUsable45": 2939908,
+      "events": 870900,
+      "sameFirst": 70965,
+      "follow": 145462,
+      "fade": 25150,
+      "hasPriorMode": 157658,
+      "priorModeAtOpen": 0,
+      "currentTie": 416,
+      "priorModeTie": 55,
+      "currentLeaderOpenDiff": 557,
+      "candidateOpenDiff": 301,
+      "partialPeers": 27940,
+      "priorModeLeaderChanged": 15053,
+      "priorModeHasNoPrior": 0,
+      "leaderMissingDuringBar": 14
+    },
+    "byDate": [
+      {
+        "day": "2024-09-27",
+        "scope": 4922,
+        "missingFirst": 0,
+        "outsideFirst": [],
+        "openDiff": 14,
+        "memberScope": 2553,
+        "memberFirst": 2553,
+        "memberLast": 1508
+      },
+      {
+        "day": "2024-10-08",
+        "scope": 4957,
+        "missingFirst": 0,
+        "outsideFirst": [],
+        "openDiff": 6,
+        "memberScope": 4336,
+        "memberFirst": 4336,
+        "memberLast": 4325
+      },
+      {
+        "day": "2025-08-11",
+        "scope": 4967,
+        "missingFirst": 0,
+        "outsideFirst": [
+          "300585"
+        ],
+        "openDiff": 3,
+        "memberScope": 4622,
+        "memberFirst": 4621,
+        "memberLast": 4620
+      },
+      {
+        "day": "2026-11-26",
+        "scope": 5024,
+        "missingFirst": 0,
+        "outsideFirst": [],
+        "openDiff": 28,
+        "memberScope": 3914,
+        "memberFirst": 3914,
+        "memberLast": 3912
+      },
+      {
+        "day": "2026-11-27",
+        "scope": 5001,
+        "missingFirst": 0,
+        "outsideFirst": [],
+        "openDiff": 39,
+        "memberScope": 3893,
+        "memberFirst": 3893,
+        "memberLast": 3891
+      }
+    ],
+    "affectedEvents": [
+      {
+        "date": "2026-11-26",
+        "events": 503,
+        "affectedStock": 3,
+        "currentLeader": 1,
+        "priorLeader": 1,
+        "includesPeer": 16,
+        "directRows": 19,
+        "priorMode": 6,
+        "byStyle": [
+          13,
+          7,
+          8
+        ]
+      },
+      {
+        "date": "2026-11-27",
+        "events": 721,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 0,
+        "directRows": 0,
+        "priorMode": 0,
+        "byStyle": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "events": 2670,
+        "affectedStock": 2,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 8,
+        "directRows": 10,
+        "priorMode": 4,
+        "byStyle": [
+          8,
+          6,
+          6
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "events": 919,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 2,
+        "directRows": 2,
+        "priorMode": 1,
+        "byStyle": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "events": 2409,
+        "affectedStock": 0,
+        "currentLeader": 1,
+        "priorLeader": 3,
+        "includesPeer": 6,
+        "directRows": 6,
+        "priorMode": 2,
+        "byStyle": [
+          6,
+          1,
+          2
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "events": 1766,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 2,
+        "directRows": 2,
+        "priorMode": 0,
+        "byStyle": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "date": "2026-12-04",
+        "events": 1468,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 0,
+        "directRows": 0,
+        "priorMode": 0,
+        "byStyle": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "events": 1325,
+        "affectedStock": 1,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 7,
+        "directRows": 8,
+        "priorMode": 3,
+        "byStyle": [
+          4,
+          5,
+          4
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "events": 1432,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 1,
+        "directRows": 1,
+        "priorMode": 0,
+        "byStyle": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "events": 623,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 0,
+        "directRows": 0,
+        "priorMode": 0,
+        "byStyle": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "events": 1930,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 9,
+        "directRows": 9,
+        "priorMode": 1,
+        "byStyle": [
+          7,
+          3,
+          5
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "events": 643,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 0,
+        "directRows": 0,
+        "priorMode": 0,
+        "byStyle": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "events": 2043,
+        "affectedStock": 2,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 17,
+        "directRows": 19,
+        "priorMode": 0,
+        "byStyle": [
+          8,
+          0,
+          17
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "events": 1006,
+        "affectedStock": 0,
+        "currentLeader": 2,
+        "priorLeader": 2,
+        "includesPeer": 3,
+        "directRows": 3,
+        "priorMode": 0,
+        "byStyle": [
+          3,
+          0,
+          3
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "events": 1087,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 2,
+        "directRows": 2,
+        "priorMode": 0,
+        "byStyle": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "events": 1388,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 2,
+        "directRows": 2,
+        "priorMode": 0,
+        "byStyle": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "events": 707,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 1,
+        "includesPeer": 1,
+        "directRows": 1,
+        "priorMode": 0,
+        "byStyle": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "events": 1684,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 10,
+        "directRows": 10,
+        "priorMode": 1,
+        "byStyle": [
+          5,
+          1,
+          9
+        ]
+      },
+      {
+        "date": "2026-12-22",
+        "events": 761,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 1,
+        "directRows": 1,
+        "priorMode": 0,
+        "byStyle": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "date": "2026-12-23",
+        "events": 326,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 1,
+        "directRows": 1,
+        "priorMode": 0,
+        "byStyle": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "date": "2026-12-24",
+        "events": 1248,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 5,
+        "directRows": 5,
+        "priorMode": 1,
+        "byStyle": [
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "events": 363,
+        "affectedStock": 0,
+        "currentLeader": 0,
+        "priorLeader": 0,
+        "includesPeer": 0,
+        "directRows": 0,
+        "priorMode": 0,
+        "byStyle": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "previousGapChecks": [
+      {
+        "date": "2024-11-12",
+        "code": "600225",
+        "bars": 41,
+        "first": true,
+        "activeScope": false,
+        "member": false,
+        "usedAtOpen": false
+      },
+      {
+        "date": "2025-03-18",
+        "code": "002336",
+        "bars": 42,
+        "first": true,
+        "activeScope": false,
+        "member": false,
+        "usedAtOpen": false
+      },
+      {
+        "date": "2025-03-18",
+        "code": "002750",
+        "bars": 43,
+        "first": true,
+        "activeScope": false,
+        "member": false,
+        "usedAtOpen": false
+      },
+      {
+        "date": "2025-03-20",
+        "code": "600462",
+        "bars": 30,
+        "first": true,
+        "activeScope": false,
+        "member": false,
+        "usedAtOpen": false
+      },
+      {
+        "date": "2025-09-02",
+        "code": "603388",
+        "bars": 29,
+        "first": true,
+        "activeScope": false,
+        "member": false,
+        "usedAtOpen": false
+      },
+      {
+        "date": "2025-09-30",
+        "code": "000419",
+        "bars": 1,
+        "first": false,
+        "activeScope": true,
+        "member": false,
+        "usedAtOpen": true
+      },
+      {
+        "date": "2025-11-13",
+        "code": "000420",
+        "bars": 32,
+        "first": false,
+        "activeScope": true,
+        "member": true,
+        "usedAtOpen": true
+      },
+      {
+        "date": "2026-01-28",
+        "code": "600355",
+        "bars": 43,
+        "first": true,
+        "activeScope": false,
+        "member": false,
+        "usedAtOpen": false
+      }
+    ]
+  }
+}
