@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>成交延迟与仓位 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../holding/holding.css">
+  <link rel="stylesheet" href="./execution.css">
+  <script defer src="./execution.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>成交延迟与仓位</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 156 周历史模拟</p></div>
+    <nav aria-label="页面导航"><a href="#compare">延迟对照</a><a href="#orders">订单回放</a><a href="#rules">季度规则</a><a href="#matrix">全部方案</a></nav>
+  </div>
+  <div id="notice" class="panel loading" role="status">正在读取三套策略的模拟成交记录…</div>
+  <div id="page" hidden>
+    <div class="flex picker">
+      <div class="toggles" role="group" aria-label="常用对照">
+        <button data-quick="size">逐季选仓位</button><button data-quick="high">事后最高</button><button data-quick="resilient">事后兼顾延迟</button>
+      </div>
+      <label>查看方案<select id="method"></select></label>
+    </div>
+    <p id="note"></p>
+    <div id="systems" role="group" aria-label="选择系统"></div>
+    <div class="flex aim"><span id="target"></span><a class="link" id="opening" href="../selection/">七项策略规则 →</a></div>
+    <section id="compare" class="panel">
+      <div class="sectionhead flex">
+        <div><h2>晚五分钟成交，差别有多大？</h2><p class="muted">冻结每日选股和参数，重新模拟整段持仓、成交和现金变化。点选图中情境可查看详情。</p></div>
+        <div class="toggles" role="group" aria-label="对照指标"><button data-axis="ret" aria-pressed="true">周均收益</button><button data-axis="dd" aria-pressed="false">周均回撤</button></div>
+      </div>
+      <div class="compare">
+        <div class="plot12">
+          <div id="bars12"></div>
+          <div id="legend" class="muted flex"></div>
+          <div id="details12" aria-live="polite"></div>
+        </div>
+        <div id="effect12"></div>
+      </div>
+      <div class="strip" id="risk"></div>
+      <details id="tests"><summary>压力测试与区间估计</summary><div class="scroll" tabindex="0" id="stress"></div><p id="intervals" class="caption"></p></details>
+    </section>
+    <section id="orders" class="panel">
+      <div class="sectionhead flex">
+        <div><h2>同一天的订单会怎样变化？</h2><p class="muted">09:35 确定候选，信号确认后最早于下一根五分钟线模拟成交。</p></div>
+        <div class="inputs"><select id="scope" aria-label="筛选信号"></select><button id="prev" aria-label="上一条">‹</button><select id="day" aria-label="选择交易日"></select><button id="next" aria-label="下一条">›</button></div>
+      </div>
+      <div id="counts" class="strip"></div>
+      <div id="state"></div><div id="plan"></div>
+      <div class="scroll" tabindex="0" id="tape"></div>
+      <p class="caption" id="executionNote"></p>
+      <details id="fills"><summary>查看基准方案分批卖出明细</summary><div class="scroll" tabindex="0" id="legs"></div></details>
+    </section>
+    <section id="rules" class="panel">
+      <div class="sectionhead flex"><div><h2>每季用什么规则？</h2><p id="train" class="muted"></p></div><a class="link" id="quality" href="../quality/">选股与递补 →</a></div>
+      <div class="scroll" tabindex="0" id="quarters12"></div>
+    </section>
+    <section id="matrix" class="panel">
+      <div class="sectionhead flex"><div><h2>18 组方案比较</h2><p id="search" class="muted"></p></div><a class="link" href="./method.md">研究方法与局限 ↗</a></div>
+      <div class="scroll" tabindex="0" id="table12"></div>
+      <p class="caption">选择任意方案查看订单和仓位。周均回撤按每周最大回撤取平均。周内触及 3.5% 回撤即暂停本周后续开仓，已有持仓仍可能继续亏损。</p>
+    </section>
+    <section class="panel" id="source">
+      <div class="sectionhead"><h2>复算与下载</h2></div><div id="downloads"></div>
+      <p class="caption">人物名称表示按公开线索构造的研究假设，无法据此确认本人交易。历史快照未覆盖北交所，有退市遗漏、分时缺失和成交额补估。五分钟线无法复原排队和实际冲击。原始行情和训练缓存需另备。</p>
+    </section>
+    <footer class="flex"><a class="back" href="../../">← 高手策略回测</a><a href="#">回到顶部 ↑</a></footer>
+  </div>
+</main>
+</body>
+</html>

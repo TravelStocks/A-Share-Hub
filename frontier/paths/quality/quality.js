@@ -53,6 +53,8 @@
   for(const x of all('.brand,.back'))x.href='../../?who='+id;
   $('#rules').href='../selection/?id='+id;
   $('#exits').href='../exits/?id='+id;
+  const execution=$('#execution');
+  if(execution)execution.href='../execution/?id='+id;
   $('#method').value=mode;
   const after=groups[2][1].includes(mode);
   $('#note').classList.toggle('warn',after);

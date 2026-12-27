@@ -71,6 +71,8 @@
     if (exits) exits.href = './paths/exits/?id=' + who;
     const quality = $('#quality');
     if (quality) quality.href = './paths/quality/?id=' + who;
+    const execution = $('#execution');
+    if (execution) execution.href = './paths/execution/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;

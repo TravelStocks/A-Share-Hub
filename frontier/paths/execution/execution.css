@@ -1,0 +1,75 @@
+.heading nav{flex-wrap:wrap}
+.picker {gap:12px}
+#note{font-size:14px;color:var(--body);margin:10px 0 16px}
+#note.warn{color:var(--gold)}
+.loading{padding:22px}
+.aim{margin-bottom:-8px}
+.sectionhead .muted{margin-top:6px}
+#page[aria-busy=true]{opacity:.62}
+.compare {display:grid;grid-template-columns:minmax(0,1.76fr) minmax(310px,1fr);gap:24px;padding:0 var(--pad) 20px}
+.plot12{min-width:0}
+#bars12 button{display:grid;width:100%;grid-template-columns:100px minmax(0,1fr) 84px;gap:8px;text-align:left;color:var(--body);font-size:14px;padding:4px 10px;min-height:40px;border-color:transparent}
+#bars12 button:hover{border-color:var(--line)}
+#bars12 button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--surface));font-weight:650}
+#bars12 b{text-align:right;font-size:16px}
+#bars12 svg{width:100%;height:29px;stroke:none}
+.rail{fill:var(--pale)}
+.bar12{fill:color-mix(in srgb,var(--accent) 52%,var(--surface))}
+.bar12.ok{fill:var(--accent)}
+.zero12{stroke:var(--line);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.goal12{stroke:var(--gold);stroke-dasharray:3 3;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#legend{margin:6px 9px;gap:4px}
+#details12{padding:9px 10px;border-top:1px solid var(--hair);font-size:14px}
+#effect12 {padding:20px;border:1px solid var(--hair);border-radius:10px;background:var(--pale);font-size:14px;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.effectValue{font-weight:660;color:var(--accent);font-size:29px;line-height:1.45;margin:2px 0 12px}
+.row12{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:var(--body);line-height:2.1}
+#effect12 .muted{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.strip{border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:color-mix(in srgb,var(--pale) 48%,var(--surface));padding:13px var(--pad)}
+.strip small,.strip strong{display:block}
+.strip strong{font-size:18px}
+details{border-top:1px solid var(--hair)}
+summary{padding:11px var(--pad);color:var(--accent);font-weight:550;cursor:pointer;font-size:14px}
+.inputs{display:flex;gap:5px;align-items:center;max-width:100%}
+.inputs button{padding:3px 12px;font-size:20px;min-width:36px}
+#state{margin:16px var(--pad);font-size:14px;color:var(--body);line-height:1.85}
+#state h3{color:var(--ink)}
+#state strong,#plan small{color:var(--accent)}
+#plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 var(--pad) 16px}
+#plan:empty{display:none}
+#plan div{border:1px solid var(--hair);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--body)}
+#plan small{display:block;font-weight:650;margin-bottom:6px}
+.long{display:block;white-space:normal;min-width:315px;text-align:left}
+#quarters12 th:last-child{text-align:left}
+#quarters12 :is(td,th),#tape :is(td,th){font-size:13px}
+.panel .caption{padding:12px var(--pad) 18px}
+#matrix button.jump{display:block;max-width:212px;white-space:normal;text-align:left}
+#downloads{padding:0 var(--pad);display:flex;flex-wrap:wrap;gap:0 22px}
+#source .sectionhead{padding-bottom:5px}
+@media(max-width:880px){
+ .compare{grid-template-columns:1fr;gap:8px}
+ .strip small{font-size:12px}
+ #effect12 .muted{margin-top:6px;padding-top:6px}
+ .effectValue{margin-bottom:4px}
+ #plan{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .picker label,.picker select{width:100%}
+ .picker label{white-space:nowrap}
+ .picker{gap:8px}
+ .picker .toggles{width:100%}
+ .picker button{padding-inline:4px;flex:1 1 auto;font-size:13px}
+ .aim{gap:0;margin-top:10px}
+ .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .strip strong{font-size:16px}
+ .inputs{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 31px minmax(100px,.85fr) 31px;gap:3px}
+ .inputs :is(button,select){padding:3px;min-width:0}
+ .inputs select{font-size:12px}
+ #effect12{padding:12px}
+ #matrix button.jump{max-width:105px}
+ #bars12 button{grid-template-columns:76px minmax(0,1fr) 66px;gap:2px;padding:4px 5px;font-size:13px}
+ #bars12 b{font-size:14px}
+ .row12,#details12,#downloads a{font-size:13px}
+ #legend{font-size:11px}
+ #orders .scroll:after{content:"左右滑动查看完整订单";font-size:12px;color:var(--minor);position:sticky;left:var(--pad)}
+ #orders .scroll:empty:after{display:none}
+}
