@@ -3,7 +3,7 @@
  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],q=new URL(location.href).searchParams;
  const people={moon:'乌江望月',bibabu:'比巴卜作手',laiqu:'来去由心'},ids=Object.keys(people),cache=new Map();
  const cases={normal:'基准成交',buy:'买晚 5 分钟',sell:'卖晚 5 分钟',both:'买卖都晚 5 分钟',reset:'都晚 5 分钟并重算',ten:'都晚 10 分钟',resetTen:'都晚 10 分钟并重算',cost:'滑点翻倍',lateCost:'双晚且滑点翻倍',capacity:'单根成交容量减半',reserve:'按涨停价预留现金'};
- const cmp={base:'上一轮原卖法',scheduled:'仅按本期卖出时间',full:'减半改为全卖',plain:'原补选按期退出',half:'浮盈 5% 减半',all:'浮盈 5% 全卖',walk:'逐季选卖点'};
+ const cmp={base:'上一轮原卖法',off:'关闭盘中补选',scheduled:'仅按本期卖出时间',full:'减半改为全卖',plain:'原补选按期退出',half:'浮盈 5% 减半',all:'浮盈 5% 全卖',walk:'逐季选卖点'};
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const pct=(x,n=3)=>(x>0?'+':'')+(100*x).toFixed(n)+'%',pp=x=>(x>0?'+':'')+(100*x).toFixed(3),wt=x=>(x*100).toFixed(1)+'%';
  const val=(x,n=3)=>`<b class="${x>0?'up':x<0?'down':''}">${pct(x,n)}</b>`;
@@ -20,7 +20,7 @@
   if(self!==top){document.documentElement.classList.add('embedded');const outer=parent.document.documentElement,mirror=()=>theme(outer.dataset.theme);mirror();new MutationObserver(mirror).observe(outer,{attributes:true,attributeFilter:['data-theme']})}
  }catch{}
  addEventListener('storage',e=>{if(e.key==='ashare-hub:theme')theme(e.newValue)});
- let data,checks,stop,earlier,book,tags,events=[],id=ids.includes(q.get('id'))?q.get('id'):'moon',mode='walk',axis='nav',ref='',week=155,day=722,dates=[],counter=0;
+ let data,checks,stop,earlier,omit,book,tags,events=[],id=ids.includes(q.get('id'))?q.get('id'):'moon',mode='walk',axis='nav',ref='',week=155,day=722,dates=[],counter=0;
  const a=(t=mode,k=id)=>data.models[k].accounts[t],s=()=>a().stats,category=t=>Object.keys(data.groups).find(k=>data.groups[k].includes(t));
  const label=t=>data.modes[t],tagKey=()=>id+'-'+mode,pass=s=>s.ret>=.018&&s.dd>=-.04,scenario=t=>t==='normal'?s():a().scenario[t];
  const filterNames={trim:'主动减仓日',early:'提前退出日',late:'触发后未能提前卖出',open:'开仓日',extra:'旧仓未清时新买',supp:'补选成交日',multi:'日末持有多只',skip:'有买点但没成交',sell:'卖出日',all:'全部交易日'};
@@ -36,7 +36,7 @@
    const t=a(mode,k).stats;return `<button data-id="${k}" aria-pressed="${k===id}"><span class="identity"><b>${people[k]}</b><small>${t.count} 笔清仓 · 周均回撤 ${pct(t.dd,2)}</small></span><span class="preview"><small>周均收益</small>${val(t.ret)}</span></button>`;
   }).join('');
   const hint={
-   plain:'沿用上一轮逐季补选，下单后按原计划退出。图中默认与浮盈 5% 后减半比较。',
+   plain:'沿用上一轮逐季补选，下单后按原计划退出。图中默认与关闭盘中补选比较。',
    half:'可卖日起，首次五分钟收线浮盈达到 5% 后尝试减半，余仓照原计划退出。',
    all:'可卖日起，首次五分钟收线浮盈达到 5% 后尝试全卖。',
    trail:'浮盈曾达 5%，可卖日起从最高收线收益回落 3 个百分点后全卖。',
@@ -58,7 +58,7 @@
   const floor=Math.min(r.ret,...['buy','sell','both','reset'].map(t=>a().scenario[t].ret));
   if(isAfter())$('#note').textContent+=' 五种主要条件最低周均 '+pct(floor)+'，买卖均晚十分钟为 '+pct(a().scenario.ten.ret)+'。';
   $('#metrics').innerHTML=metrics.map(([key,x,z])=>`<div><span>${key}</span>${x}<small>${z}</small></div>`).join('');
-  const list=Object.keys(cmp).filter(k=>k!==mode&&(k!=='full'||a().quarters.some(x=>[2,4].includes(x.point[2])))&&(k!=='scheduled'||a().quarters.some(x=>x.times.some(Boolean)))&&(k!=='plain'||a().origin!=='overlay'));
+  const list=Object.keys(cmp).filter(k=>k!==mode&&(k!=='off'||omit[id][mode])&&(k!=='full'||a().quarters.some(x=>[2,4].includes(x.point[2])))&&(k!=='scheduled'||a().quarters.some(x=>x.times.some(Boolean)))&&(k!=='plain'||a().origin!=='overlay'));
   if(mode==='plain')list.splice(0,1);
   $('#ref').innerHTML=list.map(k=>option(k,cmp[k])).join('');ref=list[0];$('#ref').value=ref;
   const z=checks.accounts[tagKey()];
@@ -71,8 +71,8 @@
  }
  const total=weeklies=>{let n=1;return weeklies.map(w=>axis==='nav'?(n*=1+w[0]):100*w[1])};
  function plot(){
-  const b=['base','scheduled','full'].includes(ref)?a()[ref]:a(ref),main=total(a().weekly),side=total(b.weekly);
-  const diff=ref==='base'?checks.accounts[tagKey()]:null,gap=s().ret-b.stats.ret;
+  const b=ref==='off'?omit[id][mode]:['base','scheduled','full'].includes(ref)?a()[ref]:a(ref),main=total(a().weekly),side=total(b.weekly);
+  const diff=ref==='base'?checks.accounts[tagKey()]:ref==='off'?{delta95:omit[id][mode].ret95}:null,gap=s().ret-b.stats.ret;
   $('#paired').textContent='相对「'+(ref==='base'?a().original:cmp[ref])+'」，周均收益变化 '+pp(gap)+' 个百分点，周均回撤变化 '+pp(s().dd-b.stats.dd)+' 个百分点。'+(diff?'收益变化的配对 95% 区间为 '+diff.delta95.map(pp).join(' 至 ')+' 个百分点。':'')+'回撤变化为正表示收窄。';
   $('#legend14').innerHTML='<span>当前方案</span><span>'+esc(ref==='base'?a().original:cmp[ref])+'</span>';
   const base=axis==='nav'?1:0,low=Math.min(...main,...side,base),high=Math.max(...main,...side,base);
@@ -92,6 +92,11 @@
   $('#matrix').innerHTML=table(['成交条件','周均收益','周均回撤','全程回撤','清仓','回撤超 4% 周数','数值达标'],rows.map(([k,title])=>{
     const z=scenario(k);return [title,val(z.ret),pct(z.dd),pct(z.mdd,2),z.count,z.breaches,pass(z)?'是':'否'];
   }));
+  const variants=['plain','walkMix','clock','leader'];
+  $('#offTable').innerHTML=table(['同一套卖法','补选买入','开启后周均','关闭后周均','收益差（百分点）','收益差 95% 区间','关闭后周均回撤'],variants.map(t=>{
+    const r=a(t),off=omit[id][t];return [`<button data-ablate="${t}">${label(t)} ↗</button>`,r.lateBuys,val(r.stats.ret),val(off.stats.ret),pp(r.stats.ret-off.stats.ret),off.ret95.map(pp).join(' 至 '),pct(off.stats.dd)];
+  }),variants.indexOf(mode));
+
   const b=stop.models[id].accounts.overlay;
   $('#opportunity').textContent=`固定查看上一轮逐季补选。${b.closed} 笔已平仓，其中 ${b.early.withWindow} 笔在首次可卖后、原定退出前还有提前执行的机会。`;
   $('#missed').innerHTML=table(['曾浮盈','达到笔数','最终亏损','回吐 ≥ 3 个百分点','平均最高浮盈','平均净收益'],b.early.levels.map(z=>[wt(z.threshold),z.n,z.loss,z.giveback,z.n?pct(z.meanPeak,2):'—',z.n?val(z.meanNet,2):'—']));
@@ -105,7 +110,7 @@
    const z=a(t),r=z.stats;return [`<button data-show="${t}">${label(t)} ↗</button>`,val(r.ret),pct(r.dd),pct(r.mdd,2),val(Math.min(r.ret,...['buy','sell','both','reset'].map(k=>z.scenario[k].ret))),r.halves,r.accelerated,r.count];
   }),v.indexOf(mode));
   $('#audit').textContent=`三套系统共 ${tags.length*ids.length} 个账户，逐笔复算成交、现金和周内回撤。当前账户有 ${a().imputed} 笔成交使用估算金额。`;
-  $('#links').innerHTML=[[tagKey()+'.json','逐笔回放'],['report.json','全部账户'],[id+'-search.json','参数筛选'],['excursion.json','浮盈与回吐'],['ledger.json','独立账本'],['stability.json','分年与区间'],['signals.json','信号核对'],['earlier.json','2023 年回看']].map(([file,title])=>`<a class="link" href="./${file}" download>${title} ↓</a>`).join('')+'<a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/trim/method.md" target="_blank" rel="noopener">方法与局限 ↗</a>';
+  $('#links').innerHTML=[[tagKey()+'.json','逐笔回放'],['report.json','全部账户'],[id+'-search.json','参数筛选'],['excursion.json','浮盈与回吐'],['ledger.json','独立账本'],['stability.json','分年与区间'],['signals.json','信号核对'],['earlier.json','2023 年回看'],['supplement.json','关闭补选']].map(([file,title])=>`<a class="link" href="./${file}" download>${title} ↓</a>`).join('')+'<a class="link" href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/trim/method.md" target="_blank" rel="noopener">方法与局限 ↗</a>';
  }
  function explain(q){
   const [loss,gain,action,trail,begin,confirm,cut,scope]=q.point;
@@ -206,6 +211,7 @@
   document.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;const t=b.dataset;
    if(t.id){id=t.id;refresh();$('#people [data-id="'+id+'"]').focus({preventScroll:true})}
+   if(t.ablate){mode=t.ablate;refresh();ref='off';$('#ref').value=ref;plot();$('#people').scrollIntoView()}
    if(t.mode||t.show){mode=t.mode||t.show;refresh();if(t.show)$('#people').scrollIntoView()}
    if(t.axis){axis=t.axis;all('[data-axis]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.axis===axis));plot()}
    if(t.retry!==undefined)refresh();
@@ -213,7 +219,7 @@
  }
  async function start(){
   try{
-   [data,checks,stop,earlier]=await Promise.all(['report','stability','excursion','earlier'].map(load));
+   [data,checks,stop,earlier,omit]=await Promise.all(['report','stability','excursion','earlier','supplement'].map(load));
    tags=Object.keys(data.modes);if(tags.includes(q.get('mode')))mode=q.get('mode');
    $('#mode').innerHTML=Object.entries(data.groups).map(([g,ts])=>`<optgroup label="${g}">${ts.map(t=>option(t,label(t))).join('')}</optgroup>`).join('');
    $('#category').innerHTML=option('all','全部方案')+Object.keys(data.groups).map(k=>option(k,k)).join('');

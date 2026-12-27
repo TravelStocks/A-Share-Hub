@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../holding/holding.css">
   <link rel="stylesheet" href="../portfolio/portfolio.css">
   <link rel="stylesheet" href="./trim.css">
-  <script defer src="./trim.js"></script>
+  <script defer src="./trim.js?v=off15"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap flex">
@@ -73,6 +73,11 @@
         <select id="category" aria-label="方案类别"></select></div>
       <div id="list" class="scroll" tabindex="0" aria-label="持仓方案对比"></div>
       <p id="selection" class="caption inside"></p>
+    </section>
+    <section class="panel" id="compare">
+      <div class="sectionhead"><h2>保留卖点，关掉盘中补选会怎样？</h2><p class="muted">只取消早盘没有候选时的补选，重新计算资金、开仓和退出。点方案名称可对照逐周曲线。</p></div>
+      <div class="scroll" id="offTable" tabindex="0" aria-label="盘中补选的净影响"></div>
+      <p class="caption inside">差值为开启减去关闭。区间跨过零，说明样本不足以确定影响方向。最后一行经过全段历史筛选，区间未校正筛选偏差。</p>
     </section>
     <section class="panel" id="blocked">
       <div class="flex sectionhead"><div><h2>浮盈曾经达到多少，最后又留下多少？</h2><p class="muted" id="opportunity"></p></div><a class="link" id="rescan" href="../portfolio/">持仓与补选 →</a></div>

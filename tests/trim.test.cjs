@@ -280,3 +280,20 @@ test('独立重演、分块抽样与跨年对照',()=>{
   }
   assert.deepEqual([entries,halves,early],[signals.total.entries,signals.total.halves,signals.total.accelerated])
 })
+
+
+test('同卖点下关闭补选，对照能复算且区间有序',()=>{
+  const matched=JSON.parse(read('supplement.json'))
+  for(const [id,m] of Object.entries(models)){
+    for(const [tag,a] of Object.entries(m.accounts)){
+      const off=matched[id][tag]
+      assert.equal(Boolean(off),a.quarters.some(x=>Boolean(x.add)))
+      if(!off)continue
+      series(off)
+      assert.equal(off.other.length,4)
+      assert.ok(off.ret95[0]<=off.ret95[1]&&off.dd95[0]<=off.dd95[1])
+      if(tag==='plain')match(off,portfolio.models[id].accounts.overlay.without)
+    }
+    for(const t of ['plain','walkMix','clock','leader'])assert.ok(matched[id][t])
+  }
+})
