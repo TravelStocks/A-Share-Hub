@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+<title>短线环境与入场时机 · 高手策略研究</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="./feedback.css">
+<script defer src="./feedback.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex"><a class="brand" href="../../../#masters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18m7-20v22m7-19v17M2 7h6v10H2zM9 5h6v7H9zm7 5h6v7h-6z"/></svg>TravelStocks</a><a href="../../">← 三套策略回测</a></div></header>
+<main class="wrap">
+<div class="flex intro"><div><small>高手策略研究　/　第 27 轮</small><h1>开盘后，哪些强股还在走强？</h1><p>沪深 A 股 · 2024-01-02 至 2026-12-25 · 723 个交易日 · 模拟账户各 10 万元</p></div>
+<a id="prev" href="../renew/">查看卖点研究 ↗</a></div>
+<p id="status" role="status">正在读取核对过的成交与持仓记录…</p>
+<div id="body" hidden>
+<div class="flex toolbar"><label>对照方案 <select id="mode"></select></label><nav><a href="#day">盘中回放</a><a href="#matched">时段对照</a><a href="#test">压力测试</a><a href="#freeze">达标复查</a><a href="#files">下载</a></nav></div>
+<div id="people" aria-label="选择系统"></div>
+<section id="trend" class="panel">
+<div class="flex"><h2 id="title"></h2><div class="flex key"><span>所选账户</span><span>上轮封板续持</span></div></div>
+<p id="why"></p><div id="nums" class="tiles"></div>
+<div id="curve" aria-label="每周末净值，以期初十万元为一"></div>
+<label class="scrub"><span>第 1 周</span><input id="week" type="range" min="0" max="155" value="155" aria-label="选择周"><span>第 156 周</span></label>
+<p id="weekRead" class="notes" aria-live="polite"></p>
+<details><summary>如何比较这两条净值线</summary><p>默认显示逐季联合选择，每个季度开始前用历史数据确定当季规则，现金和持仓连续。虚线为第 26 轮封板续持。周均净收益为 156 周收益的算术平均，周均回撤是每周内最大回撤的均值，两周整周休市记零。全程最大回撤不按周重置。标有“事后”与“追加”的规则使用了全期结果，不能当作独立验证。</p></details>
+</section>
+<section id="day" class="panel">
+<div class="flex"><h2>盘中回放与交割</h2><div class="buttons"><button id="older" aria-label="上一个交易日">←</button><select id="dates" aria-label="交易日期"></select><button id="newer" aria-label="下一个交易日">→</button></div></div>
+<div class="buttons jumps"><button id="nextReview">下一次续持</button><button id="nextSkip">下一次少买</button><button id="nextOpen">下一次开仓</button><button id="latest">最新交易日</button></div>
+<div id="probeDay">
+<div class="flex"><h3 id="sample"></h3><div class="buttons"><button id="signal">定位首选</button><button id="morning">09:35</button><button id="open30">10:00</button></div></div>
+<div id="breadth"></div><label class="scrub"><span>09:35</span><input type="range" id="clock" aria-label="回看五分钟行情" min="0" max="44" value="0"><span>14:45</span></label>
+<p class="notes" id="gate" aria-live="polite"></p><div id="groups" class="scroll" tabindex="0"></div>
+<p id="gap"></p>
+<details><summary>首板、连板、炸板如何分组</summary><p>只用上一交易日及更早的数据分组。昨封板是昨日收盘仍在涨停价的股票，前日也封住的算连板，其余归首板。昨日盘中触板而收盘未封住的算炸板。各组均按股票等权。出现无有效量价的时段后，该股当日不再参与后续时点的环境统计。午间不算交易时间。</p></details></div>
+
+<div id="today" aria-live="polite"></div><div id="story"></div>
+<h3>当日成交</h3><div id="trades" class="scroll" tabindex="0"></div>
+<details id="rules" open><summary>从环境判断到实际卖点</summary><div id="logic"></div></details>
+</section>
+<section id="matched" class="panel">
+<h2>哪个时段的交易贡献变了？</h2>
+<p>第 26 轮封板续持账户按开仓时点和日期分组，只统计已清仓交易。每笔贡献为包括费用的净损益除以买入前权益，1 个基点等于 0.01%。</p>
+<div class="scroll" id="periods" tabindex="0"></div>
+<div class="flex"><h3>环境不通过时，三种处理会怎样？</h3><label>条件 <select id="match"></select></label></div>
+<p id="requirement"></p><div class="scroll" id="actions" tabindex="0"></div>
+<p class="notes" id="placebo"></p>
+<p id="blocked"></p><div id="removed" class="scroll" tabindex="0"></div>
+<details><summary>三个处理方式的区别</summary><p>再扫描允许等待同一天后面的机会。取消和减半只检查原来选中的股票与时刻，取消后当天不再买，减半按 5 个百分点向下取整。持仓和现金均逐笔重算。上表的被挡原交易仅核对原方案盈亏，不包含替代机会。</p></details>
+</section>
+
+<section id="test" class="panel">
+<div class="flex"><h2>不同成交情境下的表现</h2><strong id="stressHead"></strong></div>
+<p>周均净收益目标至少 1.8%，周均回撤不低于 −3%。后 52 周保留此前现金和持仓。</p>
+<h3>贡献最大的一笔</h3><p id="leader"></p><div class="scroll" id="impact" tabindex="0"></div><h3>12 种成交假设</h3><div id="stress" class="scroll" tabindex="0"></div>
+<h3>策略比较</h3><p>点击方案切换主图。标有“事后”或“追加”的方案用过完整区间的数据，只供分析。</p>
+<div id="all" class="scroll" tabindex="0"></div>
+<details><summary>逐季选择记录</summary><p>方案在季度开始前确定，此后保持不变。延长持仓继续执行买入日约定。没有合格参数的季度暂停开仓。</p><div id="quarter" class="scroll" tabindex="0"></div></details>
+</section>
+<section id="freeze" class="panel">
+<h2>全期筛选的结果能延续吗？</h2>
+<p id="history"></p>
+<div class="flex"><h3>前 104 周选出，后 52 周从 10 万元重新开始</h3><label>选法 <select id="pick"><option value="highest">基准收益优先</option><option value="floor">五种成交的最低收益优先</option><option value="balanced">兼顾分段与回撤</option></select></label></div>
+<p id="choice" class="notes"></p><div id="hold" class="scroll" tabindex="0"></div>
+<p id="cohort"></p>
+<h3>同一套 15 分钟条件放到三人系统里</h3>
+<p>本项来自全期搜索。09:35 至 10:00 期间，要求昨日封板股均涨幅较 15 分钟前提高、上涨股票占比没有下降，且全市场涨幅超过 1 个基点的比例至少 45%。单笔上限 90%，同一周内回撤达 3% 后停买，最多持有 3 只。该预算仅用于历史压力测试。</p>
+<div class="scroll" id="compareThree" tabindex="0"></div>
+<div class="flex"><h3>只改一项条件</h3><label>变动项 <select id="factor"></select></label></div>
+<p id="factorNote"></p><div id="sensitivity" class="scroll" tabindex="0"></div>
+<details><summary>筛选和检验如何分开</summary><p>前段至少 48 笔清仓，完整区间至少 72 笔，基准周均回撤不低于 −3%。按实际成交记录对相同交易路径去重。后 52 周不能用于前 104 周选参。历史区间已经多轮反复检验，仍可能存在研究选择偏差。追加试验均不计入逐季成绩。</p></details>
+</section>
+
+<section class="panel" id="files"><h2>数据、方法与证据</h2>
+<p>三套策略是从公开资料提炼的研究假设，所有买卖均为历史模拟。数据不含北交所，部分五分钟线缺失，最后五日以分钟行情汇总日线，行业分类在 2026 年 10 月 22 日之后沿用最近记录。未修改盘中交易信号。点击下方原始资料与覆盖核查可查看细节。</p>
+<div id="downloads"></div>
+<div class="docs"><a href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/feedback/method.md">研究方法 ↗</a><a href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/feedback/evidence.md">三人案例与出处 ↗</a><a href="https://github.com/TravelStocks/A-Share-Hub/blob/main/frontier/paths/feedback/coverage.md">行情覆盖核查 ↗</a><a href="https://github.com/TravelStocks/A-Share-Hub/tree/main/frontier/paths/feedback/engine">计算代码 ↗</a></div>
+</section></div></main>
+</body></html>
