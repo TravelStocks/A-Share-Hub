@@ -83,6 +83,8 @@
     if (industry) industry.href = './paths/industry/?id=' + who;
     const stable = $('#stable');
     if (stable) stable.href = './paths/stable/?id=' + who;
+    const session = $('#session');
+    if (session) session.href = './paths/session/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;

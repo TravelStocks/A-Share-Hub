@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>早盘与尾盘 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../stable/stable.css">
+  <link rel="stylesheet" href="./session.css">
+  <script defer src="./session.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+ <div class="heading flex">
+  <div><h1>早盘与尾盘</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 156 周</p></div>
+  <nav aria-label="页面导航"><a href="#trend">时点检验</a><a href="#day">交易回放</a><a href="#pnl">盈亏拆解</a><a href="#hold">后 52 周</a><a href="#all">方案对比</a></nav>
+ </div>
+ <div class="panel sectionhead" id="notice" role="status">正在读取三套系统的时点检验…</div>
+ <div id="body" hidden>
+  <div class="flex choose" id="controls">
+   <div class="tabs" role="group" aria-label="常用方案">
+    <button data-mode="walk">逐季选时</button><button data-mode="early">09:35</button><button data-mode="pm">14:15</button><button data-mode="tail">14:45</button></div>
+   <label>切换方案 <select id="mode"></select></label>
+  </div>
+  <div id="people" role="group" aria-label="选择系统"></div>
+  <div class="flex note"><p id="hint"></p><a id="rules" href="../selection/" class="link">七项策略规则 →</a></div>
+  <section class="panel" id="trend">
+   <div class="flex sectionhead"><div><h2 id="title"></h2><p class="muted" id="target"></p></div>
+    <div class="tabs" aria-label="图表指标" role="group"><button data-axis="nav" aria-pressed="true">周末净值</button><button data-axis="dd" aria-pressed="false">周内回撤</button></div></div>
+   <div id="summary"></div>
+   <div class="pair">
+    <div class="plot"><div id="legend" class="flex"></div><div id="graph"></div>
+     <label class="scale">2024<input type="range" min="0" max="155" value="155" step="1" id="week" aria-label="逐周查看">2026</label>
+     <div id="readout" aria-live="polite"></div>
+    </div>
+    <aside><h3>与随机选股相比</h3><div id="changes"></div><p class="muted" id="random"></p></aside>
+   </div>
+   <div id="version" tabindex="0" class="scroll" aria-label="逐季选时对照"></div>
+   <details><summary>怎样比较三个时点和随机选股？</summary><p>逐季方案在季度开始前选参数。表格把只用一个时点、按顺序检查三个时点和自由选时的结果分开。切换到固定规则可以只改变入场时间，比较相同排序与卖点。</p><p>随机对照沿用当前方案每日的选股时点、过滤范围与风险控制，每次从当时合格的股票里等概率抽取一只，再独立撮合整段历史。单一候选日没有选股差异。跑赢比例只描述这批模拟，不能当作未来胜率。</p></details>
+  </section>
+    <section id="day" class="panel">
+   <div class="flex sectionhead"><div><h2>交易回放</h2><p id="freq" class="muted"></p></div>
+    <div class="flex dateNav"><select aria-label="筛选交易日" id="filter"></select><div class="flex"><button id="prev" aria-label="上一日">←</button><select id="date" aria-label="选择交易日"></select><button id="next" aria-label="下一日">→</button></div></div>
+   </div>
+   <div id="load" role="status"></div>
+   <div id="diary" hidden>
+    <div id="tickets"></div>
+    <div class="inset"><div id="steps"></div>
+     <details id="rankBox"><summary>首选与备选的得分</summary><div id="ranks" tabindex="0" class="scroll" aria-label="首选和备选"></div><p id="rankInfo"></p></details>
+     <div class="flex subhead"><h3>当日成交与持仓</h3><a id="csv" class="link" download>下载本方案模拟交割单 ↓</a></div><div id="fills"></div><div id="positions"></div><div id="deal"></div>
+     <details><summary>逐季选参依据与卖点规则</summary><div id="plans"></div></details>
+    </div>
+   </div>
+  </section>
+  <section class="panel" id="pnl">
+   <div class="flex sectionhead"><div><h2>盈亏来自哪一段？</h2><p class="muted" id="pnlInfo"></p></div>
+    <div class="tabs" role="group" aria-label="盈亏单位"><button data-unit="meanBp" aria-pressed="true">每笔平均</button><button data-unit="yuan" aria-pressed="false">累计金额</button></div></div>
+   <div id="phases"></div><div id="year" class="scroll" tabindex="0" aria-label="分段损益"></div>
+   <p class="hintline" id="pnlNote"></p>
+  </section>
+  <section class="panel" id="hold"><div class="sectionhead"><h2>前 104 周选出的规则，后 52 周还有效吗？</h2><p class="muted">每套系统分别挑选兼顾五种成交情境的规则，2025 年 12 月 29 日重新用 10 万元起算。交易规则保持不变，排序模型按季更新。</p></div>
+   <div id="validation" class="scroll" tabindex="0" aria-label="前后两段表现"></div>
+   <details><summary>查看当前系统两种选法及后段表现</summary><div id="frozen"></div><p>周均为各周收益的算术平均，累计按账户净值计算。周均为正时，累计仍可能亏损。历史已用于多轮研究。这里按时间分段检验，不能代替未来实盘验证。</p></details>
+  </section>
+  <section id="same" class="panel">
+   <div class="sectionhead flex"><div><h2>沿用早盘首选，只改买卖时间</h2><p class="muted">沿用上一轮已出现的买点，保留预算和风险控制。固定卖出时刻会替换原有止盈止损。</p></div><select id="prior" aria-label="上一轮对照方案"><option value="joint">三版联合选参</option><option value="roll">各版逐季选参</option></select></div>
+   <div id="pairing" class="scroll" tabindex="0" aria-label="同一批股票九个买卖组合"></div>
+   <p id="pairsNote" class="hintline"></p>
+  </section>
+  <section id="stress" class="panel"><div class="sectionhead"><h2>成交压力测试</h2><p id="stressHint" class="muted"></p></div><div class="scroll" tabindex="0" aria-label="成交延迟、成本和容量" id="matrix"></div>
+    <p class="hintline">前五项为主要情境。重算指更新下单参照价与数量。14:45 之后再晚十分钟的模拟会覆盖收盘集合竞价，无法还原真实排队和精确成交时间。</p>
+  </section>
+  <section class="panel" id="all"><div class="sectionhead flex"><div><h2>方案对比</h2><p class="muted">点方案名切换。固定规则沿用同一仓位、环境和成交门槛，事后筛选用到了完整历史。</p></div><select aria-label="方案类别" id="group"></select></div>
+   <div class="scroll" tabindex="0" id="list" aria-label="全部方案对比"></div><p class="hintline" id="search"></p>
+  </section>
+  <section class="panel sectionhead"><div class="flex"><h2>复算与下载</h2><a id="previous" class="link" href="../stable/">选股稳定性与三版对照 →</a></div><div class="files" id="files"></div></section>
+  <footer>历史模拟以公开策略线索为基础，参数由研究者设定。多次回测可能高估表现。单周亏损可能远超周均回撤。未还原交易者本人账户，未据此调整盘中信号。</footer>
+ </div>
+</main>
+</body>
+</html>

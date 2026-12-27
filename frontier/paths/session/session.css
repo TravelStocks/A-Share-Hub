@@ -1,0 +1,39 @@
+#phases{padding:0 var(--pad) 12px}
+#phases>div{display:grid;grid-template-columns:112px 1fr 144px;align-items:center;gap:12px;font-size:14px;padding:6px 0}
+#phases>div:last-child{padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
+#phases b{text-align:right}
+#phases .rail{height:12px;background:var(--pale);border-radius:4px;position:relative}
+#phases .rail:before{position:absolute;left:50%;top:-6px;bottom:-6px;content:'';border-left:1px solid var(--minor)}
+#phases i{height:100%;display:block;position:absolute;border-radius:3px}
+#changes>div{grid-template-columns:auto 1fr;align-items:center;gap:10px}
+#changes strong{text-align:right}
+#tickets>div:last-child{box-shadow:none}
+#tickets div:last-child strong{color:inherit}
+#tickets>div.chosen{box-shadow:inset 0 0 0 1px var(--accent)}
+#tickets>div.chosen strong{color:var(--accent)}
+#version button{border:0;background:transparent;color:var(--accent);font-weight:600;padding:0}
+#version button:hover{text-decoration:underline}
+#version button,#list button{min-height:36px;text-align:left;max-width:220px;white-space:normal;line-height:1.35}
+#version,#pairing,#validation{padding-bottom:12px}
+#summary>div:last-child b{font-size:clamp(20px,2vw,29px);line-height:1.65}
+#target{margin-top:6px}
+#controls select{max-width:min(310px,65vw)}
+#legend{row-gap:4px}
+@media(max-width:650px){
+ #phases>div{grid-template-columns:82px 1fr 101px;gap:6px;font-size:13px}
+ #phases b{font-size:12px}
+ #version button,#list button{max-width:125px;font-size:13px}
+ #summary>div:last-child b{font-size:18px}
+ #tickets>div{grid-template-columns:86px minmax(0,1fr)}
+ #mode{min-width:0}
+ #legend{column-gap:9px}
+ .heading nav{row-gap:0}
+ #controls button:first-child{flex:1.3}
+ .note{gap:2px}
+}
+
+@media(max-width:650px){
+ .identity .dot{display:none}
+ .identity small .ddtext{display:block;font-size:clamp(10px,2.8vw,12px)}
+ #controls label select{max-width:calc(100% - 72px)}
+}

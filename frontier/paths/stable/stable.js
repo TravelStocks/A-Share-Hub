@@ -34,6 +34,7 @@
   document.documentElement.dataset.who=id;document.title=people[id]+' · 选股稳定性';
   all('.brand,.back').forEach(x=>x.href='../../?who='+id);
   $('#previous').href='../industry/?id='+id;$('#rules').href='../selection/?id='+id;
+  $('#session').href='../session/?id='+id;
   $('#mode').value=mode;all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   $('#people').innerHTML=ids.map(i=>{
    const s=account(mode,i).clean.stats;
