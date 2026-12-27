@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+  <title>盘中重新选股 · 高手策略研究</title>
+  <link rel="icon" href="../../../mark.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../holding/holding.css">
+  <link rel="stylesheet" href="./rescan.css">
+  <script defer src="./rescan.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex">
+  <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m8 14V3m8 14V7"/><rect x="1.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="6" width="5" height="10" rx="1"/><rect x="17.5" y="9" width="5" height="6" rx="1"/></svg>TravelStocks</a>
+  <a class="back" href="../../">← 高手策略回测</a>
+</div></header>
+<main class="wrap">
+  <div class="heading flex">
+    <div><h1>盘中重新选股</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 156 周</p></div>
+    <nav aria-label="页面导航"><a href="#timing">时点对照</a><a href="#diary">逐日回放</a><a href="#compare">全部方案</a><a href="#why">上轮归因</a></nav>
+  </div>
+  <div id="notice" class="panel loading" role="status">正在核对三套策略的历史模拟…</div>
+  <div id="page" hidden>
+    <div class="flex filters">
+      <div class="switch" role="group" aria-label="常用方案">
+        <button data-mode="rotate">逐季选参</button><button data-mode="fresh">10:30 重选</button><button data-mode="high">事后最高</button>
+      </div>
+      <label>查看账户 <select id="mode"></select></label>
+    </div>
+    <div id="people" role="group" aria-label="选择研究对象"></div>
+    <div class="flex context"><p id="status" aria-live="polite"></p><a class="link" id="seven" href="../selection/">七项策略规则 →</a></div>
+    <section class="panel" id="timing">
+      <div class="flex sectionhead">
+        <div><h2>等原票，还是重新选股？</h2><p class="muted">独立对照 · 四种形态合并，50% 预算，第 3 个交易日 14:30 起卖出。点选下方时刻查看结果。</p></div>
+        <div class="switch" role="group" aria-label="时点图指标"><button data-axis="ret" aria-pressed="true">周均收益</button><button data-axis="dd" aria-pressed="false">周均回撤</button></div>
+      </div>
+      <div class="plotgrid">
+        <div class="leftplot">
+          <div class="legend"><span>09:35 选定后等待</span><span>按当时行情重选</span></div>
+          <div id="chart"></div>
+          <div id="times" role="group" aria-label="观察时点"></div>
+        </div>
+        <aside id="reading" aria-live="polite"></aside>
+      </div>
+      <div id="match"></div>
+      <p class="caption inset">两条曲线各自重算完整账户。等原票只看 09:35 的市场和选股结果，到指定时刻更新买价参照及可买数量。重选会重新判断市场，信号日可能不同。下方同日组只在两边都有候选时尝试下单，持仓和成交限制仍可能造成笔数差异。</p>
+      <div id="paired" class="scroll" tabindex="0" aria-label="10:30 同日对照"></div><p class="inset caption" id="pairCI"></p>
+    </section>
+    <section class="panel" id="diary">
+      <div class="sectionhead flex">
+        <div><h2>逐日回放</h2><p class="muted" id="accountName"></p></div>
+        <div class="flex dates"><label>范围 <select id="filter"><option value="entry">买入日</option><option value="change">两次首选不同</option><option value="signal">有信号</option><option value="all">全部交易日</option></select></label>
+        <div class="datebar"><button id="prev" aria-label="上一日">←</button><select id="date" aria-label="回放日期"></select><button id="next" aria-label="下一日">→</button></div></div>
+      </div>
+      <div id="detail" aria-live="polite"></div>
+      <div class="flex inset"><strong>当季规则</strong><a id="csv" class="link" download>下载模拟交割单 ↓</a></div>
+      <p id="policy" class="inset"></p>
+      <details><summary>展开 12 个季度的选参记录</summary><div id="quarters"></div></details>
+    </section>
+    <section id="compare" class="panel">
+      <div class="sectionhead flex"><div><h2>全部方案</h2><p id="grid" class="muted"></p></div><a href="./method.md" class="link">回测方法与限制 ↗</a></div>
+      <div id="matrix" class="scroll" tabindex="0" aria-label="回测收益及风险"></div>
+      <div id="risk" class="inset"></div><p class="inset caption" id="shift"></p>
+    </section>
+    <section class="panel" id="why">
+      <div class="sectionhead flex"><div><h2>上轮收益差在哪？</h2><p class="muted">固定第十二轮的每日原票，逐项切换买点、价格范围和仓位，重跑 8 种组合。下表单位为百分点。</p></div><a id="execution" href="../execution/" class="link">成交与仓位 →</a></div>
+      <div id="attribution" class="scroll" tabindex="0" aria-label="上轮收益拆分"></div>
+      <p class="inset caption" id="explain"></p>
+    </section>
+    <section class="panel" id="reference" hidden>
+      <div class="sectionhead flex"><div><h2>来去由心 · 严格筛选后还剩几天？</h2><p class="muted">独立模拟 · 单股预算 20%，开价偏离 ±0.5%，第 3 个交易日 14:30 起卖出。</p></div><a class="link" id="source">查看原项目 ↗</a></div>
+      <div id="alt" class="scroll" tabindex="0" aria-label="来去由心补充检验"></div>
+      <p class="inset caption">窄池只看前三行业各三只，宽池取消此项截断。先看缩量回踩或首次放量突破，再检查市场、同行。首次满足组从 10:05 到 11:25 每五分钟检查一次。用主板等权行情和昨均价作近似，未复原原版止损、盈亏比或风险定仓。未满 72 笔的结果只作观察。</p>
+    </section>
+    <section class="panel" id="files"><div class="sectionhead"><h2>数据与核验</h2><p id="audit" class="muted"></p></div><div id="links" class="inset flex"></div></section>
+    <footer>基于公开线索构建的研究假设，所有订单均为模拟。多次使用同一段历史，事后最高值存在筛选偏差。周均回撤不能限制单周亏损。无实盘验证，不作为下单依据。</footer>
+  </div>
+</main>
+</body>
+</html>

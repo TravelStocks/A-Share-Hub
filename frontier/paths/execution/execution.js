@@ -59,6 +59,8 @@
   document.documentElement.dataset.who=id;document.title=people[id]+' · 成交延迟与仓位';
   all('.brand,.back').forEach(el=>el.href='../../?who='+id);
   $('#opening').href='../selection/?id='+id;$('#quality').href='../quality/?id='+id;
+  const rescan=$('#rescan');
+  if(rescan)rescan.href='../rescan/?id='+id;
   $('#method').value=mode;
   const group=groups.find(([_,items])=>items.includes(mode))[0];
   $('#note').classList.toggle('warn',group==='事后筛选');
