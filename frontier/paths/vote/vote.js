@@ -182,8 +182,39 @@ async function download(k,button){
  finally{button.disabled=false}
 }
 
+let observer;
+const loading=new Map();
+function drawDetails(){
+ const ready=!!current().daily;
+ el('detail').hidden=ready;el('timeline').hidden=!ready;
+ if(ready){dayView();return}
+ html('detail','<button class="linkish" id="more">加载逐日提名和交割 ↓</button>');
+ const r=el('day').getBoundingClientRect();
+ if(r.top<innerHeight+320&&r.bottom>-300)details()
+}
+async function details(){
+ if(!book||current().daily)return;
+ const focus=book,chunk=current().chunk,key=id+'-'+chunk;
+ text('detail','正在读取本方案的提名、交割和持仓…');
+ let pending=loading.get(key);
+ if(!pending){pending=read('view/'+key);loading.set(key,pending)}
+ try{
+  const data=await pending;
+  for(const [k,row] of Object.entries(data))Object.assign(focus.accounts[k],row);
+  if(focus===book&&current().chunk===chunk)drawDetails()
+ }catch(e){
+  if(focus===book&&current().chunk===chunk){
+   html('detail','加载未完成。<button class="linkish" id="more">重试读取明细</button>');console.error(e)
+  }
+ }finally{loading.delete(key)}
+}
+async function getView(which){
+ if(!cache[which])cache[which]=await read('view/'+which);
+ return cache[which]
+}
+
 const files={models:'全部账户',policy:'各期参数',members:'投票规则',signals:'成员提名',daily:'逐日决策',fills:'模拟交割',reviews:'卖点复核',weekly:'每周表现',segments:'分段贡献',stress:'移除重算',scenarios:'成交假设',finalists:'达标配置逐项验证',cohort:'同行与接力验证',exit:'兑现浮盈逐笔验证'};
-function change(i){day=i;text('messageDay','');dayView();sync()}
+function change(i){day=i;text('messageDay','');drawDetails();sync()}
 function next(test){
  for(let i=1;i<=book.days.length;i++){
   const t=(day+i)%book.days.length;
@@ -194,7 +225,7 @@ function show(tag){
  mode=tag;el('mode').value=tag;
  el('entry').disabled=!info().flags.entries;el('signal').disabled=!info().flags.signals;
  el('scope').value=section(mode);text('messageDay','');
- people();overview();dayView();accounts();settings();risk();study();hypothesis();sync()
+ people();overview();accounts();settings();risk();study();hypothesis();drawDetails();sync()
 }
 function failed(e){
  el('wait').hidden=false;html('wait','读取失败，请使用新版浏览器重试。<button id="retry">重新加载</button>');el('retry').onclick=()=>location.reload();el('book').hidden=true;console.error(e)
@@ -202,13 +233,13 @@ function failed(e){
 async function who(target,init=false){
  const count=++token;
  try{
-  el('book').setAttribute('aria-busy','true');
-  if(!cache[target])cache[target]=await read(target);
+  el('book').setAttribute('aria-busy','true');if(!init)text('caption','正在读取所选策略的回测…');
+  const view=await getView(target);
   if(token!==count)return;
-  book=cache[target];id=target;document.documentElement.dataset.who=id;
+  db=view.db;book=view.book;id=target;document.documentElement.dataset.who=id;
   if(init){
    day=book.days.indexOf(params.get('date'));
-   if(day<0){day=current().daily.findLastIndex(d=>d[5]===1);if(day<0)day=book.days.length-1}
+   if(day<0){day=current().last}
   }
   html('date',book.days.map((v,i)=>option(i,v)).join(''));
   el('wait').hidden=true;el('book').hidden=false;
@@ -217,7 +248,7 @@ async function who(target,init=false){
  }catch(e){failed(e)}
 }
 async function start(){
- db=await read('summary');
+ const target=['moon','bibabu','laiqu'].includes(params.get('id'))?params.get('id'):'moon';db=(await getView(target)).db;
  if(Object.hasOwn(db.modes,params.get('mode')))mode=params.get('mode');
  if(db.scenes[Number(params.get('scene'))])scene=Number(params.get('scene'));
  html('mode',Object.keys(areas).map(g=>`<optgroup label="${areas[g]}">${Object.keys(db.modes).filter(k=>section(k)===g).map(k=>option(k,db.modes[k])).join('')}</optgroup>`).join(''));
@@ -234,13 +265,17 @@ async function start(){
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const data=b.dataset;
-  if(data.id)who(data.id);
+  if(b.id==='more')details();if(data.id)who(data.id);
   if(data.mode){show(data.mode);if(!b.closest('#quick'))el('overview').scrollIntoView()}
-  if(data.jump!==undefined){change(Number(data.jump));el('day').scrollIntoView()}
+  if(data.jump!==undefined){change(Number(data.jump));el('day').scrollIntoView();details()}
   if(data.file)download(data.file,b)
  });
  window.addEventListener('resize',()=>{if(book)chart()});
- await who(db.names.includes(params.get('id'))?params.get('id'):db.names[0],true)
+ await who(target,true);
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(entries=>{if(entries.some(v=>v.isIntersecting))details()},{rootMargin:'300px 0px'});
+  observer.observe(el('day'))
+ }else details()
 }
 start().catch(failed)
 })();

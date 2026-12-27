@@ -9,7 +9,7 @@
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="./vote.css">
-<script defer src="./vote.js"></script>
+<script defer src="./vote.js?v=small"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap flex"><a class="brand" href="../../../#masters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18m7-20v22m7-19v17M2 7h6v10H2zM9 5h6v7H9zm7 5h6v7h-6z"/></svg>TravelStocks</a><a class="back" href="../../">← 三套策略回测</a></div></header>
@@ -47,7 +47,7 @@
 <details><summary>对照全部 15 种成交情况</summary><div id="scenarios" class="scroll"></div></details>
 </section>
 <section id="day" class="panel">
-<div class="flex"><h2>逐日选股与交割</h2><div class="buttons"><button id="prev" aria-label="上一交易日">←</button><select id="date" aria-label="交易日"></select><button id="next" aria-label="下一交易日">→</button><button id="signal">下次信号</button><button id="entry">下次开仓</button></div></div>
+<h2>逐日选股与交割</h2><p id="detail" role="status"></p><div id="timeline" hidden><div class="flex heading2"><div class="buttons"><button id="prev" aria-label="上一交易日">←</button><select id="date" aria-label="交易日"></select><button id="next" aria-label="下一交易日">→</button><button id="signal">下次信号</button><button id="entry">下次开仓</button></div></div>
 <p id="messageDay" role="status"></p>
 <div id="fact"></div>
 <div class="note" id="vote"></div>
@@ -56,7 +56,7 @@
 <div class="flex heading2"><h3>连续账户 · 模拟交割</h3><small id="cash"></small></div>
 <div class="scroll" id="trades"></div>
 <details><summary>持仓和卖出判断</summary><div class="scroll" id="holds"></div><div class="scroll" id="reviews"></div></details>
-<details open><summary>理念、模式和执行条件</summary><div class="guide" id="guide"></div></details>
+<details open><summary>理念、模式和执行条件</summary><div class="guide" id="guide"></div></details></div>
 </section>
 <section id="hypothesis" class="panel"><h2 id="question"></h2><p id="rule"></p><div class="scroll" id="test"></div><div class="note" id="reading"></div></section>
 <section class="panel" id="accountBook">
