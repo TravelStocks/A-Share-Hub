@@ -1,0 +1,532 @@
+{
+  "ok": true,
+  "first": "2022-02-09",
+  "last": "2026-12-25",
+  "sourceHash": "4254a33a3bbf29d44976f79492be12f6118689351827b638602e7d4d4d3f56fd",
+  "gapCentHash": "be3a3b89eb934f44f1d538df3c50a9181f2d5736ff24c55480865596f87a8155",
+  "compared": {
+    "rows": 97554,
+    "sourceOrder": true,
+    "labels": true,
+    "agreement": true,
+    "validity": true
+  },
+  "factors": {
+    "actions": 279,
+    "history": 276,
+    "supplements": 3,
+    "maxError": 6.003269725773919e-08,
+    "centFormulaError": 2.220446049250313e-16
+  },
+  "all": {
+    "input": 97554,
+    "usable": 97465,
+    "terminal": 42,
+    "missingNext": 47,
+    "noNextVolume": 46,
+    "zeroNextVolume": 1,
+    "adjusted": 279,
+    "closeMissing": 3,
+    "closeDiff": 2729,
+    "openDiff": 77,
+    "openCloseOverlap": 1,
+    "closeBeyond1": 21,
+    "openBeyond1": 12,
+    "main": {
+      "n": 97465,
+      "below2": 16560,
+      "above2": 7918,
+      "avg": -0.0046421240120208965,
+      "p01": -0.06138960117055639,
+      "p99": 0.07726407413735907
+    },
+    "daily": {
+      "n": 97465,
+      "below2": 16562,
+      "above2": 7917,
+      "avg": -0.004642855755655435,
+      "p01": -0.06145267471024005,
+      "p99": 0.07726407413735907
+    },
+    "bar": {
+      "n": 97462,
+      "below2": 16580,
+      "above2": 7923,
+      "avg": -0.004644178422396275,
+      "p01": -0.061453316801499645,
+      "p99": 0.07726497874179562
+    },
+    "dailySensitivity": {
+      "n": 97465,
+      "below2Changed": 8,
+      "above2Changed": 1,
+      "meanAbs": 4.679128394080103e-06
+    },
+    "barSensitivity": {
+      "n": 97462,
+      "below2Changed": 52,
+      "above2Changed": 16,
+      "meanAbs": 4.5661906037600355e-05
+    },
+    "noAdjustmentSensitivity": {
+      "n": 97465,
+      "below2Changed": 59,
+      "above2Changed": 10,
+      "meanAbs": 0.00011271283051552837
+    },
+    "unroundedSensitivity": {
+      "n": 97465,
+      "below2Changed": 0,
+      "above2Changed": 0,
+      "meanAbs": 2.1078546474694486e-08
+    }
+  },
+  "test": {
+    "input": 69499,
+    "usable": 69423,
+    "terminal": 42,
+    "missingNext": 34,
+    "noNextVolume": 33,
+    "zeroNextVolume": 1,
+    "adjusted": 190,
+    "closeMissing": 2,
+    "closeDiff": 1974,
+    "openDiff": 76,
+    "openCloseOverlap": 1,
+    "closeBeyond1": 16,
+    "openBeyond1": 12,
+    "main": {
+      "n": 69423,
+      "below2": 11994,
+      "above2": 6151,
+      "avg": -0.004281471116811324,
+      "p01": -0.06271280099965598,
+      "p99": 0.08490566037735858
+    },
+    "daily": {
+      "n": 69423,
+      "below2": 11996,
+      "above2": 6150,
+      "avg": -0.004282522066531586,
+      "p01": -0.06275272741745938,
+      "p99": 0.08490566037735858
+    },
+    "bar": {
+      "n": 69421,
+      "below2": 12001,
+      "above2": 6156,
+      "avg": -0.004282675541124004,
+      "p01": -0.06277505201312442,
+      "p99": 0.08490566037735858
+    },
+    "dailySensitivity": {
+      "n": 69423,
+      "below2Changed": 8,
+      "above2Changed": 1,
+      "meanAbs": 6.545533322380188e-06
+    },
+    "barSensitivity": {
+      "n": 69421,
+      "below2Changed": 31,
+      "above2Changed": 16,
+      "meanAbs": 4.679576352130014e-05
+    },
+    "noAdjustmentSensitivity": {
+      "n": 69423,
+      "below2Changed": 34,
+      "above2Changed": 8,
+      "meanAbs": 7.667264751985832e-05
+    },
+    "unroundedSensitivity": {
+      "n": 69423,
+      "below2Changed": 0,
+      "above2Changed": 0,
+      "meanAbs": 2.1087114527010032e-08
+    }
+  },
+  "yearly": {
+    "2022": {
+      "input": 16430,
+      "usable": 16420,
+      "terminal": 0,
+      "missingNext": 10,
+      "noNextVolume": 10,
+      "zeroNextVolume": 0,
+      "adjusted": 50,
+      "closeMissing": 0,
+      "closeDiff": 0,
+      "openDiff": 0,
+      "openCloseOverlap": 0,
+      "closeBeyond1": 0,
+      "openBeyond1": 0,
+      "main": {
+        "n": 16420,
+        "below2": 2622,
+        "above2": 1067,
+        "avg": -0.005316107815749663,
+        "p01": -0.05512443778110945,
+        "p99": 0.05876917750260054
+      },
+      "daily": {
+        "n": 16420,
+        "below2": 2622,
+        "above2": 1067,
+        "avg": -0.005316107815749663,
+        "p01": -0.05512443778110945,
+        "p99": 0.05876917750260054
+      },
+      "bar": {
+        "n": 16420,
+        "below2": 2622,
+        "above2": 1067,
+        "avg": -0.005316107815749663,
+        "p01": -0.05512443778110945,
+        "p99": 0.05876917750260054
+      },
+      "dailySensitivity": {
+        "n": 16420,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 0.0
+      },
+      "barSensitivity": {
+        "n": 16420,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 0.0
+      },
+      "noAdjustmentSensitivity": {
+        "n": 16420,
+        "below2Changed": 17,
+        "above2Changed": 2,
+        "meanAbs": 0.00020686377472463303
+      },
+      "unroundedSensitivity": {
+        "n": 16420,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 2.1098657423016095e-08
+      }
+    },
+    "2023": {
+      "input": 11625,
+      "usable": 11622,
+      "terminal": 0,
+      "missingNext": 3,
+      "noNextVolume": 3,
+      "zeroNextVolume": 0,
+      "adjusted": 39,
+      "closeMissing": 1,
+      "closeDiff": 755,
+      "openDiff": 1,
+      "openCloseOverlap": 0,
+      "closeBeyond1": 5,
+      "openBeyond1": 0,
+      "main": {
+        "n": 11622,
+        "below2": 1944,
+        "above2": 700,
+        "avg": -0.005844222780469343,
+        "p01": -0.059125801160883576,
+        "p99": 0.05907097940441864
+      },
+      "daily": {
+        "n": 11622,
+        "below2": 1944,
+        "above2": 700,
+        "avg": -0.0058440816094927975,
+        "p01": -0.059125801160883576,
+        "p99": 0.05907097940441864
+      },
+      "bar": {
+        "n": 11621,
+        "below2": 1957,
+        "above2": 700,
+        "avg": -0.00585429896984827,
+        "p01": -0.05900975270309881,
+        "p99": 0.059073563778731575
+      },
+      "dailySensitivity": {
+        "n": 11622,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 1.4117097654599054e-07
+      },
+      "barSensitivity": {
+        "n": 11621,
+        "below2Changed": 21,
+        "above2Changed": 0,
+        "meanAbs": 0.00010340693458604494
+      },
+      "noAdjustmentSensitivity": {
+        "n": 11622,
+        "below2Changed": 8,
+        "above2Changed": 0,
+        "meanAbs": 0.00019497570439221956
+      },
+      "unroundedSensitivity": {
+        "n": 11622,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 2.0998952457542283e-08
+      }
+    },
+    "2024": {
+      "input": 20582,
+      "usable": 20570,
+      "terminal": 0,
+      "missingNext": 12,
+      "noNextVolume": 12,
+      "zeroNextVolume": 0,
+      "adjusted": 37,
+      "closeMissing": 2,
+      "closeDiff": 809,
+      "openDiff": 63,
+      "openCloseOverlap": 0,
+      "closeBeyond1": 7,
+      "openBeyond1": 11,
+      "main": {
+        "n": 20570,
+        "below2": 3867,
+        "above2": 1895,
+        "avg": -0.004221584628989949,
+        "p01": -0.06077645505183815,
+        "p99": 0.09964657114454288
+      },
+      "daily": {
+        "n": 20570,
+        "below2": 3869,
+        "above2": 1894,
+        "avg": -0.004224455547311099,
+        "p01": -0.06089088814325534,
+        "p99": 0.09964657114454288
+      },
+      "bar": {
+        "n": 20568,
+        "below2": 3872,
+        "above2": 1899,
+        "avg": -0.0042276079858156405,
+        "p01": -0.0608068974041514,
+        "p99": 0.09965721138333562
+      },
+      "dailySensitivity": {
+        "n": 20570,
+        "below2Changed": 6,
+        "above2Changed": 1,
+        "meanAbs": 1.9576656144646046e-05
+      },
+      "barSensitivity": {
+        "n": 20568,
+        "below2Changed": 15,
+        "above2Changed": 9,
+        "meanAbs": 6.717241045617033e-05
+      },
+      "noAdjustmentSensitivity": {
+        "n": 20570,
+        "below2Changed": 7,
+        "above2Changed": 3,
+        "meanAbs": 2.9413934577602385e-05
+      },
+      "unroundedSensitivity": {
+        "n": 20570,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 2.1183154073760825e-08
+      }
+    },
+    "2025": {
+      "input": 22124,
+      "usable": 22110,
+      "terminal": 0,
+      "missingNext": 14,
+      "noNextVolume": 14,
+      "zeroNextVolume": 0,
+      "adjusted": 45,
+      "closeMissing": 0,
+      "closeDiff": 1134,
+      "openDiff": 10,
+      "openCloseOverlap": 1,
+      "closeBeyond1": 9,
+      "openBeyond1": 0,
+      "main": {
+        "n": 22110,
+        "below2": 3268,
+        "above2": 1795,
+        "avg": -0.004088951303072418,
+        "p01": -0.06235195995837259,
+        "p99": 0.0674538093862039
+      },
+      "daily": {
+        "n": 22110,
+        "below2": 3267,
+        "above2": 1795,
+        "avg": -0.004088723050508412,
+        "p01": -0.06235195995837259,
+        "p99": 0.0674538093862039
+      },
+      "bar": {
+        "n": 22110,
+        "below2": 3269,
+        "above2": 1796,
+        "avg": -0.00408728870430566,
+        "p01": -0.062390854081936335,
+        "p99": 0.0674538093862039
+      },
+      "dailySensitivity": {
+        "n": 22110,
+        "below2Changed": 1,
+        "above2Changed": 0,
+        "meanAbs": 1.4819894251597896e-06
+      },
+      "barSensitivity": {
+        "n": 22110,
+        "below2Changed": 15,
+        "above2Changed": 7,
+        "meanAbs": 8.222266457678804e-05
+      },
+      "noAdjustmentSensitivity": {
+        "n": 22110,
+        "below2Changed": 8,
+        "above2Changed": 1,
+        "meanAbs": 5.864831740628708e-05
+      },
+      "unroundedSensitivity": {
+        "n": 22110,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 2.107981073861101e-08
+      }
+    },
+    "2026": {
+      "input": 26793,
+      "usable": 26743,
+      "terminal": 42,
+      "missingNext": 8,
+      "noNextVolume": 7,
+      "zeroNextVolume": 1,
+      "adjusted": 108,
+      "closeMissing": 0,
+      "closeDiff": 31,
+      "openDiff": 3,
+      "openCloseOverlap": 0,
+      "closeBeyond1": 0,
+      "openBeyond1": 1,
+      "main": {
+        "n": 26743,
+        "below2": 4859,
+        "above2": 2461,
+        "avg": -0.004486701574735,
+        "p01": -0.06454376085023496,
+        "p99": 0.07353934835398783
+      },
+      "daily": {
+        "n": 26743,
+        "below2": 4860,
+        "above2": 2461,
+        "avg": -0.00448741024454594,
+        "p01": -0.06454376085023496,
+        "p99": 0.07353934835398783
+      },
+      "bar": {
+        "n": 26743,
+        "below2": 4860,
+        "above2": 2461,
+        "avg": -0.004486565622253122,
+        "p01": -0.06454376085023496,
+        "p99": 0.07353934835398783
+      },
+      "dailySensitivity": {
+        "n": 26743,
+        "below2Changed": 1,
+        "above2Changed": 0,
+        "meanAbs": 7.086698109392243e-07
+      },
+      "barSensitivity": {
+        "n": 26743,
+        "below2Changed": 1,
+        "above2Changed": 0,
+        "meanAbs": 1.8346276542228935e-06
+      },
+      "noAdjustmentSensitivity": {
+        "n": 26743,
+        "below2Changed": 19,
+        "above2Changed": 4,
+        "meanAbs": 0.00012792455134640223
+      },
+      "unroundedSensitivity": {
+        "n": 26743,
+        "below2Changed": 0,
+        "above2Changed": 0,
+        "meanAbs": 2.1019281945954753e-08
+      }
+    }
+  },
+  "raw": {
+    "close": {
+      "compared": 97234,
+      "different": 0,
+      "unmatched": 320,
+      "primary": 96368,
+      "supplements": 866,
+      "aggregated": 320
+    },
+    "dailyOpen": {
+      "compared": 97095,
+      "different": 0,
+      "unmatched": 370,
+      "primary": 96039,
+      "supplements": 1056,
+      "aggregated": 370
+    },
+    "barClose": {
+      "compared": 97551,
+      "different": 0,
+      "unmatched": 0,
+      "primary": 96363,
+      "supplements": 1188,
+      "aggregated": 0
+    },
+    "open": {
+      "compared": 97465,
+      "different": 0,
+      "unmatched": 0,
+      "primary": 96037,
+      "supplements": 1428,
+      "aggregated": 0
+    }
+  },
+  "secondary": {
+    "close1500": {
+      "n": 1976,
+      "matched": 1945,
+      "daily": 1945,
+      "tape": 0,
+      "other": 0,
+      "unavailable": 31
+    },
+    "open0930": {
+      "n": 76,
+      "matched": 69,
+      "daily": 69,
+      "tape": 0,
+      "other": 0,
+      "unavailable": 7
+    },
+    "open0935": {
+      "n": 76,
+      "matched": 70,
+      "daily": 0,
+      "tape": 70,
+      "other": 0,
+      "unavailable": 6
+    }
+  },
+  "notes": [
+    "按股票日重建首次入池事件，日收盘取到分，次日五分钟区间开盘价乘相邻复权因子倍率。高低开阈值含 2% 边界，容差为 1e-10。",
+    "末日与次日无有效首根报价的样本不填零。缺报价伴随日线量缺失或为零，资料不足以逐条断定停牌原因。",
+    "日线、五分钟线敏感性各只改一个价格。closeDiff 为两个均有收盘报价却不一致的数量，closeMissing 另计。",
+    "未复权口径只用于核查。复权倍率核验来自历史后复权因子与后续分派记录，未独立核验实际股息税和差异化分红。",
+    "原始日线及分时文件分批重读。未匹配数含由分时合成且没有独立来源的日线。补充压缩包仅核查 2024 年起出现报价差异的股票日，按 09:30 开、09:35 开和 15:00 收比较。",
+    "首个五分钟区间的开盘报价不一定等于集合竞价成交价。核查结果不参与训练、择股和成交。"
+  ]
+}
