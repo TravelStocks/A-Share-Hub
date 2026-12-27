@@ -1,0 +1,24 @@
+#ruleSet{display:grid;grid-template-columns:84px 1fr;gap:12px 14px;margin:16px 0 0;font-size:14px}
+#ruleSet dt{color:var(--accent);font-weight:600}
+#ruleSet dd{margin:0;color:var(--body)}
+#guide{scroll-margin-top:16px}
+#budgets svg{width:100%;height:auto;max-height:136px;display:block;stroke:none}
+#budgets{background:var(--pale);border-radius:8px;padding:6px 6px 0;margin:12px 0 7px}
+#budgets rect{cursor:pointer}
+#hold .scale,#sweep .scale{white-space:nowrap;gap:12px}
+#capSteps,#sizeRows,#frozen,#capNotes,#other,#sizeInfo,#capInfo{margin-block:12px}
+#capInfo,#sizeInfo{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+#caseNotes{padding:14px 16px;background:var(--pale);border-radius:10px;font-size:14px;margin-block:12px}
+#caseNotes button{border:0;background:transparent;color:var(--accent);padding:0 4px;font-size:inherit;text-decoration:underline}
+#tickets .rejected span{color:var(--gold)}
+#hold .scroll,#sweep .scroll,#same details .scroll{margin-inline:0}
+#hold table,#sweep table{font-variant-numeric:tabular-nums}
+#hold .inset,#sweep .inset,#same details,#frozen{min-width:0}
+#validation tr.active th{color:var(--accent)}
+@media(max-width:650px){
+ #capNotes,#capInfo,#sizeInfo,#caseNotes{font-size:13px}
+ #validation td,#validation th,#capSteps td,#capSteps th{padding-left:8px;padding-right:8px;font-size:13px}
+ #adjust,#gate,#riskFamily{max-width:100%}
+ #budgets svg{min-height:50px}
+ #capTitle{font-size:16px}
+}

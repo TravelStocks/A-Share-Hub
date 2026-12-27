@@ -62,6 +62,7 @@ const family=tag=>Object.keys(data.groups).find(x=>data.groups[x].includes(tag))
   document.documentElement.dataset.who=id;document.title=people[id]+' · 早盘与尾盘';
   all('.brand,.back').forEach(b=>b.href='../../?who='+id);
   $('#rules').href='../selection/?id='+id;$('#previous').href='../stable/?id='+id;
+  $('#edge').href='../edge/?id='+id;
   $('#mode').value=mode;all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   $('#people').innerHTML=ids.map(i=>{
    const z=account(mode,i).stats;
