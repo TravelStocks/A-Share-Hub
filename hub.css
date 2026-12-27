@@ -389,3 +389,9 @@ footer { margin-top:12px }
   .inside .topbar:has(#frontier:not([hidden])) .brand { font-size:0; gap:0 }
   .inside .actions:has(#frontier:not([hidden])) .action:not(#direct) { font-size:12px }
 }
+@media(max-width:720px){
+ #marketTabs:not(.floating) .market-links{display:flex;gap:1px;justify-content:space-evenly;flex-wrap:nowrap;width:100%;overflow:auto}
+ #marketTabs:not(.floating) a{padding:6px .7vw;font-size:clamp(11.5px,3.3vw,14px)}
+ #marketTabs:not(.floating) #boardContext{display:none}
+}
+@media(max-width:330px){#marketTabs:not(.floating) .market-links{justify-content:flex-start}}

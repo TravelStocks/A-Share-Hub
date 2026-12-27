@@ -1,0 +1,50 @@
+name: Dragon Tiger Top 50
+on:
+  schedule:
+    - cron: '7,36 7 * * 1-5'
+    - cron: '42 9,12,14 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check public sources or archive the current session
+        default: probe
+        type: choice
+        options: [probe, capture, publish]
+permissions:
+  contents: read
+concurrency:
+  group: dragon-top50
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+    env:
+      MODE: ${{ inputs.mode || (github.event.schedule == '7,36 7 * * 1-5' && 'capture' || 'publish') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify analysis and source contracts
+        run: |
+          node --test tests/dragon*.test.cjs
+          python3 -B -m unittest discover -s tests -p 'test_*.py'
+      - name: Collect ranked stocks, public seats and aligned prices
+        run: python3 -Bu dragon/sync.py "$MODE"
+      - name: Archive only the public data files
+        if: ${{ success() && env.MODE != 'probe' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- dragon/data
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive THS Top 50 and Dragon Tiger observations'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          if [ "$MODE" = publish ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

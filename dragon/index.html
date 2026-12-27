@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龙虎榜跟踪 · 同花顺人气前 50</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="page.css?v=1">
+<script defer src="model.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+</head>
+<body>
+<main>
+<header>
+ <div class="title"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10h5v10M10 20V4h5v16M17 20v-7h4v7M2 20h20"/></svg>
+ <h1>龙虎榜跟踪</h1><span>同花顺人气前 50</span></div>
+ <div class="tools">
+   <select id="mode" aria-label="名单口径"><option value="daily">逐日名单</option><option value="fixed">固定名单回看</option></select>
+   <label><span id="dateLabel">截至</span><select id="date" aria-label="观察日期"></select></label>
+   <select id="span" aria-label="观察交易日数"><option value="10">近 10 日</option><option value="20">近 20 日</option><option value="60" selected>近 60 日</option></select>
+   <button id="help">口径说明</button>
+ </div>
+</header>
+<div id="loading" role="status">正在核对人气名单与龙虎榜披露…</div>
+<div id="ready" hidden>
+ <div class="scope" id="scope"></div>
+ <div class="stats sheet" id="stats"></div>
+ <nav id="mainNav" class="row"><button data-view="study" aria-pressed="true">席位研究</button><button data-view="moves">席位变化</button><button data-view="pool">人气股名单</button><span class="grow"></span><button id="export">导出明细 ↓</button></nav>
+ <section id="study">
+  <div id="filters" class="row sheet">
+    <div class="segments" id="direction"></div>
+    <label>溢价窗口<select id="horizon" aria-label="溢价窗口"></select></label>
+    <label>对照组<select id="base" aria-label="对照组"></select></label>
+    <label>席位范围<select id="group" aria-label="席位范围"><option value="all">全部披露席位</option><option value="named">仅营业部和分支</option><option value="channel">仅汇总通道</option></select></label>
+    <label><input id="qualified" type="checkbox">仅看满 15 个有效日</label>
+  </div>
+  <div class="columns">
+   <section class="sheet"><div class="blockHead"><h2>席位溢价</h2><small id="size"></small><input type="search" id="search" aria-label="搜索席位或股票" placeholder="搜索席位、股票或代码"></div>
+    <div class="scroll rankList" id="list"></div>
+    <div class="footnote">点击席位查看买卖记录。超额按上榜日等权，金额为区间双向披露合计。</div>
+   </section>
+   <section class="sheet focus" id="focus"></section>
+  </div>
+ </section>
+ <section id="moves" hidden class="sheet">
+   <div class="blockHead"><h2>席位变化</h2><select id="moveOrder" aria-label="变化排序"><option value="abs">净额变动最大</option><option value="in">净额增加</option><option value="out">净额减少</option><option value="turn">买卖转向</option></select>
+   <input type="search" id="moveQuery" placeholder="查席位或股票" aria-label="筛选席位变化"></div>
+   <div class="note" id="moveNote"></div><div class="scroll" id="moveTable"></div>
+ </section>
+ <section id="pool" hidden>
+  <div class="columns">
+   <section class="sheet"><div class="blockHead"><h2>人气榜前 50</h2><small id="poolDay"></small><label><input type="checkbox" id="only">仅上榜</label></div><div class="scroll rankList" id="stocks"></div></section>
+   <section class="sheet focus" id="stockDetail"></section>
+  </div>
+ </section>
+ <footer id="foot"></footer>
+</div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="blockHead"><h2 id="guideTitle">怎么看席位溢价</h2><button id="dismiss" aria-label="关闭说明">关闭 ×</button></div>
+<article>
+<h3>先区分两种名单</h3>
+<p>每日名单把当日同花顺人气前 50 与当日龙虎榜取交集。早期补档取自强直哥每日复盘转载，发文时间不等于榜单截取时间。后续按北京时间记录同花顺近 24 小时榜的采集时间。缺榜日期留空。</p>
+<p>固定名单把所选快照中的 50 只股票向前回看。包含事后选样偏差，历史排名和题材使用快照标签，不能当作当日选股结果。两种模式均只使用截至行情日期已有的后续价格。</p>
+<h3>溢价与对照</h3>
+<p>从上榜日收盘价算至下一交易日开盘或第 1、3、5 个交易日收盘，采用腾讯前复权日线。披露发生在盘后，这个涨跌幅不能当作席位实际收益或披露后可成交的收益。按沪深 300 交易日对齐，停牌不顺延。</p>
+<p>超额为个股涨跌幅减同期基准。其余人气股取同日其他有效榜内股等权均值，至少 40 只。其余上榜股只看榜内其他单日龙虎榜股，至少 2 只。也可直接对照沪深 300。同一席位同日多股先等权，随后按有效交易日等权。跑赢比例按超额大于零的天数计算。</p>
+<p>至少 15 个有效日才显示近似 95% 区间。按交易日计算 Newey–West 标准误，滞后阶数取 2 与持有期减 1 的较大值。区间全正或全负时标注迹象，跨零时尚不明确。区间未校正多重比较，无法证明稳定性或席位导致价格变化。</p>
+<h3>席位与择时</h3>
+<p>只统计单日披露。同一股票多原因择一，单日优先；累计榜单在个股页单列。重复出现于买卖两侧的同一笔披露只计一次。按席位编号归并，使用最后一次出现的名称。机构专用和股通属于汇总通道，营业部可能服务多人。</p>
+<p>净额按已披露买入减已披露卖出计算。单侧缺失显示「—」，只计已知一侧。未上榜不表示没有交易。择时指在哪些交易日、怎样的市场环境下出现，无法确定盘中成交时刻或推断仓位。买卖变化和择时择股始终展示两侧，不随溢价方向筛掉另一侧。</p>
+</article></dialog>
+</body></html>

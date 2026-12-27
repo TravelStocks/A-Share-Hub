@@ -2,7 +2,7 @@
 // controls are used. No private watchlist, notes or trading plan is read.
 (() => {
   'use strict';
-  const tools = {monitor:'返回看板',radar:'盘面雷达',resonance:'题材共振雷达',etf:'国家队异动'};
+  const tools = {monitor:'返回看板',radar:'盘面雷达',resonance:'题材共振雷达',etf:'国家队异动',dragon:'龙虎榜'};
   const supported = key => Object.hasOwn(tools,key);
   const dayOf = day => typeof day==='string' && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day ? day : '';
@@ -11,6 +11,7 @@
     const theme=typeof input.theme==='string'?input.theme.trim():'';
     return {
       day:dayOf(input.day),
+      ...(input.mode==='fixed'?{mode:'fixed'}:{}),
       ...(['migration','leaders','risk','compare','auction','life','watch','style'].includes(input.panel)?{panel:input.panel}:{}),
       ...(dayOf(input.day)&&typeof input.at==='string'&&/^(09[3-5]\d|10[0-5]\d|11[0-2]\d|1130|1[34][0-5]\d|1500)$/.test(input.at)?{at:input.at}:{}),
       theme:theme.length<=48 && !/[\x00-\x1f\x7f<>]/.test(theme)?theme:'',
@@ -27,15 +28,17 @@
     if(!supported(key))return '#monitor';
     const {day,...values}=clean(context);
     const args=new URLSearchParams();
-    for(const [k,v] of Object.entries(values))if(v)args.set(k,v);
+    for(const [k,v] of Object.entries(values))if(v&&(k!=='mode'||key==='dragon'))args.set(k,v);
     return '#'+key+(day?'/'+day:'')+(args.size?'?'+args:'');
   }
   function target(href,key,context) {
     const url=new URL(href);
     const {day,...values}=clean(context);
     if(day && key!=='etf')url.searchParams.set('date',day);
+    if(key==='dragon'&&values.mode)url.searchParams.set('mode',values.mode);
+    if(key==='dragon'&&values.stock)url.searchParams.set('stock',values.stock);
     if(key==='monitor'){
-      for(const [k,v] of Object.entries(values))if(v)url.searchParams.set(k,v);
+      for(const [k,v] of Object.entries(values))if(v&&k!=='mode')url.searchParams.set(k,v);
     }
     if(key==='resonance'&&(values.theme||values.stock||values.pool))url.searchParams.set('view','market');
     return url;
@@ -55,8 +58,12 @@
     note.setAttribute('role','status');
     bar.querySelector('.market-links').append(note);
     return function show(key,c,message=''){
-      for(const el of refs)el.href=route(el.dataset.view,c||{});
-      const labels=!c||key==='monitor'?[]:
+      for(const el of refs){
+        const view=el.dataset.view;
+        const otherDay=key==='dragon'&&view!=='dragon'&&dayOf(c?.tradeDay);
+        el.href=route(view,otherDay?{...c,day:otherDay}:c||{});
+      }
+      const labels=!c||key==='monitor'?[]:key==='dragon'?['盘后披露',c.stock].filter(Boolean):
         [c.day||'最新行情',...(key==='etf'?[c.fund]:[c.theme,c.stock]),c.at?'原站按日展示，回看板恢复 '+c.at.slice(0,2)+':'+c.at.slice(2):'',message];
       const text=labels.filter(Boolean).join(' · ');
       if(text!==note.textContent)note.textContent=text;

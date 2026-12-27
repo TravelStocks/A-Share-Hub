@@ -4,7 +4,7 @@
 
 顶部主导航依次为[盘中监测](https://travelstocks.github.io/A-Share-Hub/#monitor)、[盘后复盘](https://travelstocks.github.io/A-Share-Hub/#review)、[交割复盘](https://travelstocks.github.io/A-Share-Hub/#period)、[高手策略](https://travelstocks.github.io/A-Share-Hub/#masters)和[交易系统](https://travelstocks.github.io/A-Share-Hub/#manual)。点击左上角 TravelStocks 标志返回总览。
 
-打开「盘中监测」即可在综合看板、盘面雷达、题材共振雷达和国家队异动之间切换。国家队异动监测宽基 ETF 分钟放量，公开行情无法确认交易方身份。原有 #etf 链接继续可用。
+打开「盘中监测」即可在综合看板、盘面雷达、题材共振雷达、国家队异动和龙虎榜之间切换。国家队异动监测宽基 ETF 分钟放量，公开行情无法确认交易方身份。原有 #etf 链接继续可用。
 
 首页保留五个常用工具入口。点击「全部应用」可按名称、功能或仓库名搜索，点击右侧代码图标可访问对应的 GitHub 仓库。盘面雷达展示全市场，题材共振雷达聚焦同一题材内的个股联动，两者可分别收藏。
 
@@ -14,6 +14,7 @@
 | 盘中监测 | [盘面雷达](https://travelstocks.github.io/A-Share-Hub/#radar) | 全市场涨跌停、炸板回封与板块强度 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/) |
 | 盘中监测 | [题材共振雷达](https://travelstocks.github.io/A-Share-Hub/#resonance) | 同题材分时叠加、同涨同跌与异动回放 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/resonance/) |
 | 盘中监测 | [国家队异动](https://travelstocks.github.io/A-Share-Hub/#etf) | 宽基 ETF 放量、指数贡献与买卖线索 | [原站](https://travelstocks.github.io/ETF-Flow-Monitor/) |
+| 盘中监测 | [龙虎榜跟踪](https://travelstocks.github.io/A-Share-Hub/#dragon) | 同花顺 A 股人气前 50 的席位溢价、买卖转向和选股变化 | [独立看板](https://travelstocks.github.io/A-Share-Hub/dragon/) |
 | 策略研究 | [高手策略研究](https://travelstocks.github.io/A-Share-Hub/#masters) | 乌江望月、比巴卜作手、来去由心的择时和选股对照 · [数据口径](masters/README.md) | [独立看板](https://travelstocks.github.io/A-Share-Hub/masters/) |
 | 策略研究 | [乌江望月](https://travelstocks.github.io/A-Share-Hub/#moon) | 分时监测、模拟仓位与交易计划 | [原站](https://travelstocks.github.io/Wujiang-Moon/) |
 | 策略研究 | [比巴卜作手](https://travelstocks.github.io/A-Share-Hub/#bibabu) | 十种战法、交易预案与年度回测 | [原站](https://travelstocks.github.io/bibabu-trading-lab/) |
@@ -28,6 +29,13 @@
 | 体系与学习 | [集合竞价](https://travelstocks.github.io/A-Share-Hub/#auction) | 竞价基础、实战案例与训练清单 | [原站](https://travelstocks.github.io/jingjia-system/) |
 
 分支页面顶部可切换应用或返回总览。每次只加载一个应用，切换会关闭当前页面。若需持续盯盘或保留未完成的编辑，请用卡片右上角的图标或「打开原站」在新标签页打开。
+
+## 龙虎榜跟踪
+
+- [按日复盘](https://travelstocks.github.io/A-Share-Hub/#dragon/2026-12-25)默认使用各交易日自己的[同花顺 A 股人气榜](https://eq.10jqka.com.cn/frontend/thsTopRank/index.html)前 50。早期名单来自[标明日期的榜单转载](https://www.qiangzhige.com/news/anpan-summary-20261225-hot.html)，转载时间仅作参考。缺榜留空。固定名单模式以选中日的 50 只股票回看过往，存在事后选股偏差。
+- 按日期和代码关联[东方财富龙虎榜](https://data.eastmoney.com/stock/tradedetail.html)与腾讯行情。统计仅采用单日榜，同席位两边重复披露只计一次。汇总通道不能识别单一交易者，未披露的成交无法推算。近 10 个交易日与前 10 日的对比只覆盖榜内标的。
+- 默认计算披露净买入后，从上榜日收盘到次日开盘的收益，减去同日其余有行情的人气股平均收益。先在各交易日内取平均，再按日等权。至少 15 个有效日期才标注方向。95% 估计区间未做多重检验调整，结果用于描述历史关联。按复盘日截断尚未到期的收益。
+- [GitHub Actions](https://github.com/TravelStocks/A-Share-Hub/actions/workflows/dragon.yml) 计划在周一至周五北京时间 15:07 和 15:36 尝试保存当日首份有效榜单，17:42、20:42 和 22:42 核对交易日、补齐披露和已到期行情并发布。预定时间可能延迟。按月归档在 `dragon/data/`，可手动运行 `probe` 检查数据源。
 
 ## 盘中监测
 

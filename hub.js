@@ -80,7 +80,8 @@
   let detach, context;
   function updateContext(key, selected, note='') {
     context=bridge.clean(selected);
-    links(key,context,note);
+    const tradeDay=key==='dragon' && context.mode==='fixed' && bridge.clean({day:selected.tradeDay}).day;
+    links(key,tradeDay?{...context,tradeDay}:context,note);
     const hash=bridge.route(key,context);
     active=hash.slice(1);
     if(location.hash!==hash)history.replaceState(null,'',hash);
@@ -152,7 +153,7 @@
   // Keep the board's selected day bookmarkable in the surrounding workspace.
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
-        !['monitor:visible','monitor:context','monitor:date','masters:date'].includes(e.data?.type)) return;
+        !['monitor:visible','monitor:context','monitor:date','masters:date','dragon:context'].includes(e.data?.type)) return;
     const board = e.data.type.split(':')[0];
     if (location.hash.slice(1).split(/[/?]/)[0] !== board) return;
     if(e.data.type==='monitor:visible'){
@@ -160,7 +161,7 @@
       links(board,context);
       return;
     }
-    if (board==='monitor')return updateContext(board,e.data);
+    if (board==='monitor'||board==='dragon')return updateContext(board,e.data);
     const day = isDay(e.data.day) ? e.data.day : '';
     const strategy = board==='masters' && ['bibabu','laiqu'].includes(e.data.strategy) ? e.data.strategy : '';
     active = board + day + strategy;
@@ -311,7 +312,7 @@
       }
       clearTimeout(timeout);
       problem.hidden = loading.hidden = true;
-      if(incoming&&key!=='monitor'){
+      if(incoming&&key!=='monitor'&&key!=='dragon'){
         detach?.();
         if(url.origin!==location.origin){
           links(key,context,'跨站预览仅支持原站链接');
