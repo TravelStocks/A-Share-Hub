@@ -1,0 +1,95 @@
+main{padding-bottom:32px}
+.heading small{font-weight:650;color:var(--accent);letter-spacing:.11em}
+.heading nav,#links,.buttons,#downloads{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+h1{margin:6px 0}p,small,label,summary,nav,.bar,.muted,.note{font-size:14px;color:var(--minor);line-height:1.75}
+p{margin:5px 0 12px}
+nav a,.linkish,#downloads button,summary{color:var(--accent);font-weight:600}
+.panel:not(.loading){padding:22px 24px}
+label{display:inline-flex;align-items:center;gap:7px;max-width:100%}
+select{color:var(--ink);max-width:min(62vw,338px);height:41px}
+#people{margin:0}
+#people button{color:var(--ink)}
+#people button strong{font-size:21px;line-height:1.4}
+#people .preview small{font-size:12px}
+button[aria-pressed=true] .identity b{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:13px 0 20px;gap:10px}
+.tiles div{padding:6px 12px;border-left:2px solid var(--line);line-height:1.55}
+.tiles div>span,.tiles strong{display:block}
+.tiles div>span{font-size:13px;color:var(--minor)}
+.tiles strong{font-size:21px;overflow-wrap:anywhere}
+#curve svg{width:100%;height:auto;display:block;stroke:none;overflow:visible}
+#curve text{fill:var(--minor);font:12px var(--sans);stroke:none}
+#curve .grid{stroke:var(--hair);stroke-width:1}
+#curve .base{stroke:var(--minor);stroke-dasharray:5 5;stroke-width:1.5}
+#curve .pick{stroke:var(--accent);stroke-width:2.25}
+#curve .pointer{stroke:var(--minor);stroke-width:1}
+#curve .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.keys{font-size:14px}
+.keys span:before{display:inline-block;content:'';width:20px;vertical-align:middle;border-top:3px solid var(--accent);margin-right:7px}
+.keys span+span:before{border-top:2px dashed var(--minor);margin-left:14px}
+.bar{margin:6px 0 14px}
+.bar label{flex:1;white-space:nowrap;min-width:180px}
+.bar input{width:100%;padding:0;accent-color:var(--accent)}
+.note{padding:12px 16px;background:var(--pale);color:var(--body);border-radius:8px}
+.note b,.fact b,.guide b{color:var(--ink)}
+.buttons{gap:6px;font-size:14px}
+.buttons button{min-height:40px;padding:7px 12px;color:var(--accent)}
+#fact{padding:14px 0 6px}
+#fact p,#fact li,.guide{font-size:14px;color:var(--body)}
+#fact p strong{font-size:16px;color:var(--ink)}
+#fact ol{margin:6px 0 10px;padding-left:1.4em}
+#fact li{margin-bottom:5px}
+#event{margin:0 0 8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.match article{background:var(--pale);padding:14px 16px;border-radius:10px}
+.match b{font-size:17px}
+.match article strong{font-size:21px}
+.match p{margin:5px 0}
+.tag{font-weight:600;color:var(--accent);margin-right:8px;font-size:13px}
+.linkish,#downloads button{background:none;min-height:32px;padding:4px 0;border:none;font-size:14px;line-height:1.5;text-align:left}
+.linkish:hover,#downloads button:hover{text-decoration:underline}
+.tall,#candidate{max-height:400px}
+tr.active :is(td,th){background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+details{margin-top:12px}
+summary{cursor:pointer;padding:7px 0;min-height:38px}
+details[open]>summary{margin-bottom:5px}
+.heading2{margin-top:16px;margin-bottom:7px}
+.guide p{margin:7px auto}
+#links{margin-top:10px}
+#value{font-size:13px}
+#find{font-size:14px;max-width:100%}
+#downloads{gap:5px 22px}
+.foot{margin:18px 8px 0;font-size:13px}
+#book[aria-busy=true]{opacity:.58;pointer-events:none}
+#caption{max-width:680px;margin:5px 0}
+.scroll:empty{display:none}
+@media(max-width:730px){
+ .wrap .panel:not(.loading){padding:16px}
+ .heading{display:block;padding:18px 0 10px}
+ .heading nav{gap:5px 16px}
+ .heading p{margin-bottom:4px}
+ h1{font-size:25px}
+ h2{font-size:20px}
+ #people{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #people button{padding:9px 2px;display:block;text-align:center}
+ #people .identity b{font-size:15px;letter-spacing:0}
+ #people .identity small{display:none}
+ #people button strong{font-size:16px}
+ #people .preview{text-align:center}
+ #people .preview small{font-size:11px}
+ .tiles{grid-template-columns:1fr 1fr;margin:12px 0}
+ .tiles div{padding:3px 0 3px 9px}
+ .tiles strong{font-size:18px}
+ .match{grid-template-columns:1fr;gap:6px}
+ .keys,.keys small{font-size:12px;gap:3px}
+ #curve text{font-size:11px}
+ .bar{gap:2px}
+ .bar label{flex-basis:100%}
+ .scroll tr th:first-child{max-width:135px;white-space:normal;line-height:1.5}
+ #list .linkish{white-space:nowrap}
+ #day .buttons button{padding-inline:9px}
+ #day .buttons select{padding-inline:5px}
+ .note{padding:10px 12px}
+ #mode{max-width:60vw}
+ #candidate tr th:first-child{white-space:nowrap}
+}

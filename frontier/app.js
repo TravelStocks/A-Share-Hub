@@ -101,6 +101,8 @@
     if (renewStudy) renewStudy.href = './paths/renew/?id=' + who;
     const feedbackStudy = $('#feedbackStudy');
     if (feedbackStudy) feedbackStudy.href = './paths/feedback/?id=' + who;
+    const choiceStudy = $('#choiceStudy');
+    if (choiceStudy) choiceStudy.href = './paths/choice/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;
