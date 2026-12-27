@@ -1,0 +1,24 @@
+#compare p,#trail p{line-height:1.75;font-size:14px;margin:8px 0 12px}
+#question{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+#question button{display:grid;gap:8px;justify-items:start;border-radius:9px;border:1px solid var(--line);padding:16px;text-align:left;min-width:0}
+#question button[aria-pressed=true],#question button:hover{border-color:var(--accent);background:var(--pale)}
+#question button strong{font-size:22px}#question small{font-size:13px;color:var(--minor)}
+#trail{padding:0;white-space:normal;overflow:visible}
+#trail h3{margin:14px 0 0}
+.ribbon{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;height:30px}
+.ribbon i{background:var(--line);border-radius:2px;min-width:1px}
+.ribbon i:nth-child(25){box-shadow:-2px 0 var(--minor)}
+.ribbon .touch{background:var(--gold)}
+.ribbon .lock{background:var(--red)}
+.clocks{display:flex;justify-content:space-between;color:var(--minor);margin:6px 0 10px;font-size:12px}
+#compare .scroll{padding-inline:0}
+#lastTrade{color:var(--accent);border:1px solid var(--line);padding:6px 10px;border-radius:6px}
+@media(max-width:650px){#question{gap:6px}#question button{padding:10px 7px;font-size:13px}#question small{font-size:12px}#question button strong{font-size:16px}.ribbon{gap:1px}#compare p,#trail p{font-size:13px}}
+
+#sequence{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+#sequence button{display:grid;gap:5px;justify-items:center;padding:10px 2px;border:1px solid var(--line);border-radius:7px}
+#sequence button:hover,#sequence button[aria-pressed=true]{border-color:var(--accent);background:var(--pale);color:var(--accent)}
+#budgets .scroll{padding:0}
+#budgets p{font-size:14px;line-height:1.8;margin:8px 0 12px}
+@media(max-width:800px){#sequence{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:480px){#sequence{grid-template-columns:repeat(4,1fr)}#budgets p{font-size:13px}}

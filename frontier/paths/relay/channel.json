@@ -1,0 +1,419 @@
+{
+  "start": "2022-01-04",
+  "end": "2026-12-25",
+  "shape": [
+    1207,
+    5570
+  ],
+  "lag": 0,
+  "switchDate": "2025-11-27",
+  "sources": [
+    "limit_up_YYYY_limit_up.parquet",
+    "limit_up_README.md",
+    "round18/clean/cache/features.npz",
+    "round18/clean/cache/daily.npz",
+    "round18/clean/cache/bars-all.i32"
+  ],
+  "years": [
+    {
+      "year": 2022,
+      "days": 242,
+      "poolDays": 242,
+      "start": "2022-01-04",
+      "end": "2022-12-30",
+      "pool": 14616,
+      "lmt": 14845,
+      "valid": 14616,
+      "poolOnly": 0,
+      "lmtOnly": 229,
+      "lmtOnlyWithSource": 229,
+      "priceMismatch": 0,
+      "sealDays": 237,
+      "seal": 14172,
+      "channel": 0,
+      "exact": 0,
+      "floatOK": 0,
+      "ratio": 0,
+      "amountOK": 0
+    },
+    {
+      "year": 2023,
+      "days": 242,
+      "poolDays": 242,
+      "start": "2023-01-03",
+      "end": "2023-12-29",
+      "pool": 8451,
+      "lmt": 8595,
+      "valid": 8451,
+      "poolOnly": 0,
+      "lmtOnly": 144,
+      "lmtOnlyWithSource": 144,
+      "priceMismatch": 0,
+      "sealDays": 237,
+      "seal": 8216,
+      "channel": 0,
+      "exact": 0,
+      "floatOK": 0,
+      "ratio": 0,
+      "amountOK": 0
+    },
+    {
+      "year": 2024,
+      "days": 242,
+      "poolDays": 242,
+      "start": "2024-01-02",
+      "end": "2024-12-31",
+      "pool": 17195,
+      "lmt": 17728,
+      "valid": 17194,
+      "poolOnly": 1,
+      "lmtOnly": 534,
+      "lmtOnlyWithSource": 534,
+      "priceMismatch": 0,
+      "sealDays": 144,
+      "seal": 11256,
+      "channel": 0,
+      "exact": 0,
+      "floatOK": 0,
+      "ratio": 0,
+      "amountOK": 0
+    },
+    {
+      "year": 2025,
+      "days": 243,
+      "poolDays": 243,
+      "start": "2025-01-02",
+      "end": "2025-12-31",
+      "pool": 15170,
+      "lmt": 15409,
+      "valid": 15170,
+      "poolOnly": 0,
+      "lmtOnly": 239,
+      "lmtOnlyWithSource": 239,
+      "priceMismatch": 0,
+      "sealDays": 169,
+      "seal": 9840,
+      "channel": 1507,
+      "exact": 1507,
+      "floatOK": 1507,
+      "ratio": 1507,
+      "amountOK": 1507
+    },
+    {
+      "year": 2026,
+      "days": 238,
+      "poolDays": 227,
+      "start": "2026-01-05",
+      "end": "2026-12-10",
+      "pool": 16160,
+      "lmt": 16853,
+      "valid": 16158,
+      "poolOnly": 2,
+      "lmtOnly": 695,
+      "lmtOnlyWithSource": 181,
+      "priceMismatch": 0,
+      "sealDays": 227,
+      "seal": 16158,
+      "channel": 16158,
+      "exact": 16156,
+      "floatOK": 16154,
+      "ratio": 16154,
+      "amountOK": 16132
+    }
+  ],
+  "fields": {
+    "valid": "来源存在、代码日期唯一、命中 lmt 且不复权收盘价一致",
+    "channel": "valid 中同花顺收盘池记录，其余有效记录来自历史自算",
+    "exact": "渠道首末时间均通过时段、先后与五分钟高价检查",
+    "firstOK": "渠道首次封板时间有效",
+    "lastOK": "渠道最后封板时间有效",
+    "sealOK": "收盘封单量、金额均为正且量价相符",
+    "floatOK": "流通市值与换手率交叉验证通过",
+    "amountOK": "渠道成交额与日线成交额交叉验证通过",
+    "first": "同花顺首次封板，距午夜秒数",
+    "last": "同花顺最后封板，距午夜秒数",
+    "touch": "历史分钟线首次触板时标或渠道首次封板时标，距午夜秒数，二者不等价",
+    "seal": "收盘封单金额，元",
+    "shares": "收盘封单量，股",
+    "cap": "渠道流通市值，元",
+    "ratio": "收盘封单金额除以流通市值，以小数表示",
+    "amount": "渠道当日成交额，元",
+    "turn": "渠道换手率，已由百分数转为小数",
+    "reopen": "渠道是否回封，1 是、0 否，保留源标记",
+    "shape": "板型，1 一字板、2 T 字板、3 换手板"
+  },
+  "notes": [
+    "按原始交易日期和六位证券代码映射到第 21 轮交易日及股票轴。数据是收盘后记录，数组没有平移，盘中使用上一个交易日。首日无前值，禁止负索引回绕。缺失保留 NaN，布尔掩码缺失为假。",
+    "按本地 limit_up_README.md，2025-11-26 及以前由日线计算，首次时间来自一分钟或五分钟首次触价，板型来自日线，封单取收盘前最后一笔仍在涨停价的买一。这些时间不是秒级封板。来自分钟线的 touch 保留原时标。",
+    "2025-11-27 起为同花顺收盘池。首末封板保留原秒数，不减午休。检查 09:25 竞价、上午及下午时段，整五分钟交界允许相邻任一根最高价达到收盘价。五分钟高价只能交叉检查触价，无法独立证实秒级封单。回封沿用渠道标记，不用首末时间差代替。",
+    "lmt 按非 ST 且收盘不低于缓存涨停价减 0.001 计算。池与缓存均可能因价格规则、上市初期或来源范围不同而有差异。仅保留交集并检查收盘价，不按缺席推断未涨停。",
+    "封单金额与股数乘收盘价允许百万分之一相对误差及 0.01 元绝对误差。渠道成交额与日线偏差超过万分之一则该字段留空。由当日成交股数、收盘价及流通市值反推的换手率与渠道差超过 0.005 个百分点则流通市值、换手与相应比值留空。这些阈值是本次核验约定。",
+    "各年池覆盖与封单覆盖分列。跨来源比较时需区分分钟触价与渠道封板、封单原值与流通市值比值。历史没有流通市值时不回填后来的市值。"
+  ],
+  "coverage": {
+    "days": 1207,
+    "poolDays": 1196,
+    "sealDays": 1014,
+    "channelDays": 252,
+    "pool": 71592,
+    "valid": 71589,
+    "lmt": 73430,
+    "sourceOnly": 3,
+    "lmtOnly": 1841,
+    "lmtOnlyWithSource": 1327,
+    "lmtOnlyNoSource": 514,
+    "aboveComputedUpInLmtOnly": 72,
+    "affectedDaysWithSource": 657,
+    "duplicates": 0,
+    "unknownCode": 0,
+    "unknownDate": 0,
+    "closeMismatch": 0
+  },
+  "gaps": {
+    "noPool": [
+      {
+        "first": "2026-12-11",
+        "last": "2026-12-25",
+        "days": 11
+      }
+    ],
+    "noSealDespitePool": [
+      {
+        "first": "2022-01-06",
+        "last": "2022-01-06",
+        "days": 1
+      },
+      {
+        "first": "2022-01-10",
+        "last": "2022-01-10",
+        "days": 1
+      },
+      {
+        "first": "2022-01-14",
+        "last": "2022-01-14",
+        "days": 1
+      },
+      {
+        "first": "2022-11-14",
+        "last": "2022-11-14",
+        "days": 1
+      },
+      {
+        "first": "2022-12-21",
+        "last": "2022-12-21",
+        "days": 1
+      },
+      {
+        "first": "2023-03-17",
+        "last": "2023-03-17",
+        "days": 1
+      },
+      {
+        "first": "2023-05-16",
+        "last": "2023-05-16",
+        "days": 1
+      },
+      {
+        "first": "2023-07-10",
+        "last": "2023-07-10",
+        "days": 1
+      },
+      {
+        "first": "2023-07-27",
+        "last": "2023-07-27",
+        "days": 1
+      },
+      {
+        "first": "2023-10-27",
+        "last": "2023-10-27",
+        "days": 1
+      },
+      {
+        "first": "2024-03-08",
+        "last": "2024-03-28",
+        "days": 15
+      },
+      {
+        "first": "2024-05-10",
+        "last": "2024-08-07",
+        "days": 63
+      },
+      {
+        "first": "2024-08-09",
+        "last": "2024-08-09",
+        "days": 1
+      },
+      {
+        "first": "2024-08-26",
+        "last": "2024-09-04",
+        "days": 8
+      },
+      {
+        "first": "2024-10-18",
+        "last": "2024-10-18",
+        "days": 1
+      },
+      {
+        "first": "2024-11-05",
+        "last": "2024-11-06",
+        "days": 2
+      },
+      {
+        "first": "2024-11-18",
+        "last": "2024-11-18",
+        "days": 1
+      },
+      {
+        "first": "2024-12-02",
+        "last": "2024-12-02",
+        "days": 1
+      },
+      {
+        "first": "2024-12-24",
+        "last": "2024-12-31",
+        "days": 6
+      },
+      {
+        "first": "2025-02-26",
+        "last": "2025-03-13",
+        "days": 12
+      },
+      {
+        "first": "2025-04-09",
+        "last": "2025-04-16",
+        "days": 6
+      },
+      {
+        "first": "2025-05-06",
+        "last": "2025-05-29",
+        "days": 18
+      },
+      {
+        "first": "2025-06-16",
+        "last": "2025-06-18",
+        "days": 3
+      },
+      {
+        "first": "2025-06-27",
+        "last": "2025-07-31",
+        "days": 25
+      },
+      {
+        "first": "2025-08-27",
+        "last": "2025-09-08",
+        "days": 9
+      },
+      {
+        "first": "2025-09-16",
+        "last": "2025-09-16",
+        "days": 1
+      }
+    ]
+  },
+  "audit": {
+    "poolOnly": [
+      {
+        "date": "2024-02-07",
+        "code": "002340",
+        "close": 5.0,
+        "computedUp": 5.01
+      },
+      {
+        "date": "2026-07-01",
+        "code": "600182",
+        "close": 13.48,
+        "computedUp": 14.12
+      },
+      {
+        "date": "2026-07-02",
+        "code": "600182",
+        "close": 14.15,
+        "computedUp": 14.83
+      }
+    ],
+    "aboveComputedUp": [
+      {
+        "date": "2022-03-30",
+        "code": "003038",
+        "close": 53.63,
+        "computedUp": 44.47
+      },
+      {
+        "date": "2026-11-27",
+        "code": "003036",
+        "close": 27.19,
+        "computedUp": 27.16
+      }
+    ],
+    "invalidFirst": [
+      {
+        "date": "2026-05-15",
+        "code": "002181",
+        "close": 19.69,
+        "computedUp": 19.69
+      }
+    ],
+    "invalidLast": [
+      {
+        "date": "2026-06-24",
+        "code": "603061",
+        "close": 387.09,
+        "computedUp": 387.09
+      }
+    ],
+    "invalidCapital": [
+      {
+        "date": "2026-01-07",
+        "code": "002792",
+        "close": 52.1,
+        "computedUp": 52.1
+      },
+      {
+        "date": "2026-01-19",
+        "code": "002969",
+        "close": 17.2,
+        "computedUp": 17.2
+      },
+      {
+        "date": "2026-07-01",
+        "code": "002442",
+        "close": 5.42,
+        "computedUp": 5.42
+      },
+      {
+        "date": "2026-08-21",
+        "code": "000710",
+        "close": 10.31,
+        "computedUp": 10.31
+      }
+    ],
+    "invalidAmount": 26,
+    "invalidAmountDates": [
+      "2026-05-27"
+    ],
+    "sealMismatch": 0,
+    "noFiveMinuteHit": 5,
+    "reopenDisagreesWithDifferentTimes": 669,
+    "arrayCoverage": {
+      "valid": 71589,
+      "channel": 17665,
+      "exact": 17663,
+      "firstOK": 17664,
+      "lastOK": 17664,
+      "sealOK": 59642,
+      "floatOK": 17661,
+      "amountOK": 17639,
+      "first": 17664,
+      "last": 17664,
+      "touch": 71588,
+      "seal": 59642,
+      "shares": 59642,
+      "cap": 17661,
+      "ratio": 17661,
+      "amount": 17639,
+      "turn": 17661,
+      "reopen": 17665,
+      "shape": 71589
+    }
+  }
+}
