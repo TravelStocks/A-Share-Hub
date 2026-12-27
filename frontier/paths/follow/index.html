@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+<title>首次突破与持续性 · 高手策略研究</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="./follow.css">
+<script defer src="./follow.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex"><a class="brand" href="../../../#masters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18m7-20v22m7-19v17M2 7h6v10H2zM9 5h6v7H9zm7 5h6v7h-6z"/></svg>TravelStocks</a><a class="back" href="../../">← 三套策略回测</a></div></header>
+<main class="wrap">
+<div class="heading flex"><div><small>高手策略研究　/　第 29 轮</small><h1>突破昨高后，能站稳吗？</h1>
+<p>沪深 A 股　2024-01-02 至 2026-12-25　·　723 个交易日　·　历史模拟</p></div>
+<nav><a href="#lens">预判检验</a><a href="#day">逐日选股</a><a href="#filter">过滤对照</a><a href="#study">选股实验</a><a href="#files">下载</a></nav></div>
+<div id="wait" class="panel loading" role="status">正在读取模拟账户…</div>
+<div id="book" hidden>
+<div id="people" aria-label="选择研究对象"></div>
+<section id="overview" class="panel">
+<div class="flex"><div><h2 id="title"></h2><p id="caption"></p></div><label>查看方案 <select id="mode"></select></label></div>
+<div class="shortcuts" id="quick"></div><div id="stats" class="tiles"></div>
+<div class="flex keys"><div id="keys"></div><small>起始资金各 10 万元 · 周末权益（万元）</small></div>
+<div id="curve"></div>
+<div class="flex bar"><label>第 <b id="wn"></b> 周 <input id="week" aria-label="周序号" type="range" min="0" max="155" value="155"></label><span id="value"></span></div>
+<div class="note" id="contrast"></div></section>
+<section class="panel" id="lens">
+<div class="flex"><h2>预判准，交易也赚钱吗？</h2><label>样本 <select id="population" aria-label="样本范围"></select></label></div>
+<div class="flex chartTools"><div class="buttons" id="tasks"></div><select id="period" aria-label="观察区间"></select></div>
+<p id="definition"></p>
+<div id="forecastPlot"></div>
+<div id="finding" class="note"></div>
+<details><summary>拆开看日内、隔夜、卖出和费用</summary><div class="scroll" id="attribution"></div><p>每条记录各用 10 万元空仓账户，单笔预算 45%，下一根尝试买入，次日 10:00 开始卖出。未成交收益按零保留。无次日开价时，隔夜贡献按零记录。各项相对于期初权益，1 基点为 0.01%。</p></details>
+</section>
+<section id="day" class="panel">
+<div class="flex"><h2>逐日选股</h2><div class="buttons"><button id="prev" aria-label="上一交易日">←</button><select id="date" aria-label="交易日"></select><button id="next" aria-label="下一交易日">→</button><button id="both">下一次转弱过滤</button><button id="entry">下一笔开仓</button></div></div>
+<div id="fact"></div>
+<div class="flex heading2"><h3>首次入池时的预判</h3><label><input type="checkbox" id="reveal"> 显示收盘结果</label></div>
+<div id="event"></div>
+<details id="source"><summary>查询 69,499 条首次入池记录</summary>
+<div class="flex"><input type="search" id="find" aria-label="按证券代码或名称查询" placeholder="输入代码或名称"><label><input type="checkbox" id="anyday">跨日期查找</label></div>
+<p id="matches"></p><div class="scroll tall" id="list"></div><div class="flex pages"><button id="before">上页</button><small id="page"></small><button id="after">下页</button></div></details>
+<div class="flex heading2"><h3>连续账户 · 模拟交割</h3><small id="cash"></small></div>
+<div class="scroll" id="trades"></div>
+<details><summary>持仓和卖出判断</summary><div class="scroll" id="holds"></div><div class="scroll" id="reviews"></div></details>
+<details><summary>理念、模式和执行条件</summary><div class="guide" id="guide"></div></details>
+</section>
+<section class="panel" id="filter">
+<div class="flex"><h2>少买几笔，结果有何不同？</h2><select id="compare" aria-label="过滤对照"><option value="0">保留原方案的信号时刻</option><option value="1">仅在首次入池时选股</option></select></div>
+<p>同一时点、同一只股票，条件不符就取消买入。另按季度和早晚时段随机取消同样多的信号，重复 1,000 次，比较周均净收益。点条件可切换至对应账户。</p>
+<div class="scroll" id="filterList"></div><p id="filterNote" class="note"></p>
+</section>
+<section class="panel" id="test">
+<div class="flex"><h2>成交压力测试</h2><label>假设 <select id="scene"></select></label></div>
+<p id="stressNote"></p><div id="delta" class="tiles"></div>
+<details><summary id="stressTitle">查看全部 15 种成交情境</summary><div class="scroll" id="stress"></div><p>开价仅用于价格对照，可成交股数仍受五分钟成交量约束。基准情境检查下一根开价是否偏离信号价超过 1%，实际成交代理采用该根的量加权均价，可能超出价带。</p></details>
+</section>
+<section class="panel" id="study">
+<div class="flex"><h2>不同选股与仓位方案</h2><label>范围 <select id="scope"><option value="reference">原时点过滤或减量</option><option value="walk">逐季重选参数</option><option value="change">只换排序再扫描</option><option value="alloc">逐季再分配仓位</option><option value="post">全期事后筛选</option></select></label></div>
+<p id="bounds"></p><div class="scroll tall" id="accounts"></div>
+<details><summary>每季使用的交易规则</summary><div id="plan" class="scroll"></div></details>
+</section>
+<section class="panel" id="freeze">
+<h2>先看前 104 周，再检验后 52 周</h2>
+<div id="holdout"></div>
+</section>
+
+<section class="panel" id="files"><h2>研究资料与下载</h2>
+<p>CSV 使用 UTF-8 编码，证券代码请按文本导入。收益和回撤以小数表示，0.01 代表 1%。</p>
+<div id="downloads"></div><div id="message" role="status"></div>
+<nav id="links"><a href="./method.md">研究方法 ↗</a><a href="./evidence.md">公开资料 ↗</a><a href="../feedback/coverage.md">行情覆盖 ↗</a><a href="./audit.json">账户复核 ↗</a><a href="./verify.json">选股核查 ↗</a><a href="../choice/">上一轮研究 ↗</a></nav></section>
+<p class="foot">由公开研究线索构建的量化假设，账户与交割单均为模拟。已计交易费用和滑点，五分钟行情无法还原真实排队。未纳入北交所，部分历史时段缺失。周均回撤并不限制单周或全程亏损。原有交易信号保持不变。</p>
+</div></main></body></html>
