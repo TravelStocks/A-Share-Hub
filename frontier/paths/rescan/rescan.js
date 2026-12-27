@@ -42,6 +42,8 @@
   document.documentElement.dataset.who=id;document.title=people[id]+' · 盘中重新选股';
   all('.brand,.back').forEach(el=>el.href='../../?who='+id);
   $('#seven').href='../selection/?id='+id;$('#execution').href='../execution/?id='+id;
+  const portfolio=$('#portfolio');
+  if(portfolio)portfolio.href='../portfolio/?id='+id;
   $('#mode').value=mode;
   const category=groups.find(g=>g[1].includes(mode))[0];
   $('#status').textContent=category+' · '+hints[mode]+' '+(s().ret>=.018&&s().dd>=-.04?'基准数值达标，未验证未来表现。':'未同时达到 1.8% 与 −4% 两项目标。');
