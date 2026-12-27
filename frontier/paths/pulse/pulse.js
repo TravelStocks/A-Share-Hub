@@ -14,7 +14,7 @@
  const packed=n=>['market','report','parts','size'].includes(n)||/^(moon|bibabu|laiqu)-/.test(n);
  const file=n=>'./'+n+'.json'+(packed(n)?'.gz':'');
  function load(name){
-  if(!cache.has(name))cache.set(name,fetch(file(name),{cache:'no-cache',signal:AbortSignal.timeout(50000)}).then(async r=>{
+  if(!cache.has(name))cache.set(name,fetch(file(name),{cache:'default',signal:AbortSignal.timeout(50000)}).then(async r=>{
    if(!r.ok)throw Error(String(r.status));
    if(!packed(name))return r.json();
    const b=await r.arrayBuffer();
@@ -29,7 +29,7 @@
   if(self!==top){document.documentElement.classList.add('embedded');const outer=parent.document.documentElement,mirror=()=>theme(outer.dataset.theme);mirror();new MutationObserver(mirror).observe(outer,{attributes:true,attributeFilter:['data-theme']})}
  }catch{}
  addEventListener('storage',e=>{if(e.key==='ashare-hub:theme')theme(e.newValue)});
- let data,names,market,book,parts,same,paired,migration,sizing,metric="ret",qidx=11,scan=0,unit="meanBp",id=ids.includes(q.get('id'))?q.get('id'):'moon',mode='walk',week=155,axis='nav',day=722,dates=[],events=[],token=0;
+ let data,names,market,book,parts,same,paired,migration,sizing,finalists,metric="ret",qidx=11,scan=0,unit="meanBp",id=ids.includes(q.get('id'))?q.get('id'):'moon',mode='walk',week=155,axis='nav',day=722,dates=[],events=[],token=0;
  const account=(tag=mode,who=id)=>data.models[who].accounts[tag],key=()=>id+'-'+mode;
  const stock=c=>c?esc(names[c]||'')+' '+esc(c):'无候选';
  const target=z=>z.ret>=.018&&z.dd>=-.03;
@@ -166,6 +166,23 @@ function showScan(){
    return [['基准最高','五种最低收益较高','兼顾最弱分段'][i],pct(g.train[0].ret),val(y.ret),pct(y.dd),pct(y.mdd,2),y.count,data.timing[tm],pool(p),data.sales[b]];
   }));
  }
+function review(){
+  const rows=finalists.models,who=rows[id];
+  const link=(k,a)=>`<a class="link" href="../${a.version===20?'edge':'pulse'}/?id=${k}&amp;mode=${a.mode}&amp;date=${data.days[day]}#guide">第 ${a.version} 轮 · ${esc(a.label)} ↗</a>`;
+  $('#frozenRows').innerHTML=table(['系统','后段周均收益','后段周均回撤','后段最大回撤','前段周均收益','前段选定的规则','后段清仓','交割'],ids.map(k=>{
+   const t=rows[k],a=t.rows[t.train[0]],s=t.forward.stats;
+   return [people[k],val(s.ret),pct(s.dd),pct(s.mdd,2),pct(a.train.ret),link(k,a),s.trades,`<a class="link" href="./${k}-freeze.csv" download>后段 CSV ↓</a>`];
+  }),ids.indexOf(id));
+  $('#pastRows').innerHTML=table(['系统','周均净收益','周均回撤','全程最大回撤','五种最低周均','十二种最低周均','合格数','全期重选的规则'],ids.map(k=>{
+   const t=rows[k],a=t.rows[t.full[0]],s=a.full;
+   return [people[k],val(s.ret),pct(s.dd),pct(s.mdd,2),pct(s.weak5),pct(s.weak12),t.full.length+' / '+t.rows.length,link(k,a)];
+  }),ids.indexOf(id));
+  const test=$('#window').value,items=who[test].map(i=>who.rows[i]);
+  $('#finalRows').innerHTML=table(['合格方案','基准周均收益','周均回撤','最弱 52 周段','剔除最好连续四周','五种最低周均','十二种最低周均','最差周均回撤','最少清仓'],items.map(a=>{
+   const s=a[test];return [link(id,a),val(s.ret),pct(s.dd),pct(Math.min(...s.annual)),pct(s.trim),pct(s.weak5),pct(s.weak12),pct(s.lowestDD),s.minClosed];
+  }),0);
+  $('#finalHint').textContent=people[id]+' · '+items.length+' / '+who.rows.length+' 组合格，按五种主要成交情境的最低周均净收益降序排列。出现并列时按原始方案次序展示。';
+ }
 function sweep(){
   const pctB=Number($('#reserve').value),s=sizing.models[id],j=sizing.sizes.indexOf(pctB),m=s.tables.full.map(k=>k[j]);
   const pass=a=>a.every(v=>v[1]>=-.03&&v[3]>=72);
@@ -218,6 +235,7 @@ const kindName=['首次出现','连续出现','间隔再现'];
   if(!book||!dates.length)return;
   const url=new URL(location.href);
   if(url.searchParams.has('date')||day!==data.days.length-1){url.searchParams.set('date',data.days[day]);history.replaceState(null,'',url)}
+  review();
   const idx=dates.indexOf(day);
   $('#date').value=day;$('#prev').disabled=idx<1;$('#next').disabled=idx===dates.length-1;
   const [nav,cash,dd,live,paused,status,pick,at,pre,weight,,positions,free]=book.daily[day];
@@ -308,7 +326,7 @@ const lot=parts[key()].parts.find(x=>x[0]===day);
  async function show(){
   const turn=++token;book=null;
   const url=new URL(location.href);url.searchParams.set('id',id);url.searchParams.set('mode',mode);history.replaceState(null,'',url);
-  header();chart();list();stress();hours();sweep();effects();pairing();switching();validation();profit();
+  header();chart();list();stress();review();hours();sweep();effects();pairing();switching();validation();profit();
   const a=account();
   $('#plans').innerHTML=a.quarters.map(planText).join('');
   $('#csv').href='./'+key()+'.csv';
@@ -324,6 +342,7 @@ const lot=parts[key()].parts.find(x=>x[0]===day);
  function bind(){
   $('#mode').onchange=e=>{mode=e.target.value;show()};
   $('#group').onchange=list;
+  $('#window').onchange=review;
   $('#reserve').oninput=sweep;$('#keep35').onclick=()=>{$('#reserve').value=35;sweep()};$('#keep45').onclick=()=>{$('#reserve').value=45;sweep()};
   $('#sale').onchange=pairing;$('#rule').onchange=switching;$('#block').onchange=effects;
   $('#date').onchange=e=>{day=Number(e.target.value);diary()};
@@ -348,7 +367,9 @@ const lot=parts[key()].parts.find(x=>x[0]===day);
  }
  async function start(){
   try{
-   [data,names,market,parts,paired,same,migration,sizing]=await Promise.all(['report','../stable/names','market','parts','paired','same','switch','size'].map(load));
+   const first=q.get('mode')||'walk';
+   if(/^[a-zA-Z0-9]{1,20}$/.test(first))load(id+'-'+first).catch(()=>{});
+   [data,names,market,parts,paired,same,migration,sizing,finalists]=await Promise.all(['report','../stable/names','market','parts','paired','same','switch','size','finalists'].map(load));
    $('#sale').innerHTML=same.sells.map((n,i)=>option(i,n)).join('');
    $('#sale').value='2';
    $('#rule').innerHTML=Object.entries(migration.variants).map(([k,n])=>option(k,n)).join('');
@@ -359,8 +380,9 @@ const lot=parts[key()].parts.find(x=>x[0]===day);
    $('#guideBtn').onclick=()=>{$('#guide').open=true};
    if(location.hash==='#guide')$('#guide').open=true;
    const initial=data.days.indexOf(q.get('date'));if(initial>=0)day=initial;
-   bind();await show();$('#notice').hidden=true;$('#body').hidden=false;
-   if(['#guide','#day','#trend','#pnl','#same','#hold','#hours','#sweep','#pairs','#switch','#stress','#all'].includes(location.hash))$(location.hash).scrollIntoView();
+   bind();const opening=show();$('#notice').hidden=true;$('#body').hidden=false;
+   await opening;
+   if(['#guide','#day','#trend','#pnl','#same','#hold','#hours','#review','#sweep','#pairs','#switch','#stress','#all'].includes(location.hash))$(location.hash).scrollIntoView();
   }catch(error){console.error(error);$('#notice').innerHTML='页面数据未完整加载。 <button id="retry">重新载入</button>';$('#retry').onclick=()=>location.reload()}
  }
  start();

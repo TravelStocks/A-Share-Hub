@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../stable/stable.css">
   <link rel="stylesheet" href="../session/session.css">
-  <link rel="stylesheet" href="./pulse.css">
-  <script defer src="./pulse.js"></script>
+  <link rel="stylesheet" href="./pulse.css?v=compare21">
+  <script defer src="./pulse.js?v=compare21"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap flex">
@@ -22,7 +22,7 @@
 <main class="wrap">
  <div class="heading flex">
   <div><h1>分时信号追踪</h1><p class="muted">沪深 A 股 · 2024.01.02 — 2026.12.25 · 723 个交易日 · 每天 12 个观察时点</p></div>
-  <nav aria-label="页面导航"><a href="#trend">账户</a><a href="#day">逐日信号</a><a href="#hours">时点对照</a><a href="#sweep">仓位</a><a href="#same">同股等待</a><a href="#switch">新旧版</a><a href="#all">全部方案</a></nav>
+  <nav aria-label="页面导航"><a href="#trend">账户</a><a href="#review">两轮复验</a><a href="#day">逐日信号</a><a href="#hours">时点对照</a><a href="#sweep">仓位</a><a href="#same">同股等待</a><a href="#switch">新旧版</a><a href="#all">全部方案</a></nav>
  </div>
  <div class="panel sectionhead" id="notice" role="status">正在读取三套系统的分时记录…</div>
  <div id="body" hidden>
@@ -46,6 +46,22 @@
    </div>
    <div id="version" tabindex="0" class="scroll" aria-label="开仓条件对照"></div>
    <details><summary>怎样读这份回测？</summary><p>账户从 10 万元现金开始。图中显示每周末的累计净值或周内最深回撤。全期 156 个自然周分为连续三段，每段 52 周。去掉最高周或最佳连续四周只重算周均值，不重排交易。</p><p>净分由当时可用的历史样本估计，计入成本和延迟。正分也可能亏损。逐季方案在季度开始前选择规则，固定方案保持交易条件不变，事后方案用整段历史挑选。各方案的预测模型都按季更新。</p></details>
+  </section>
+  <section class="panel" id="review">
+   <div class="sectionhead"><h2>两轮策略放在一起，哪些经得起复验？</h2><p class="muted">每套系统从第 20、21 轮共 63 个方案中筛选，排除标明全期事后搜索的规则。这里的账户与页首所选方案相互独立。</p></div>
+   <div class="inset">
+    <h3>先选规则，再看后 52 周</h3>
+    <p>仅用前 104 周筛选。2025 年 12 月 29 日以 10 万元空仓重启，固定所选方案，原有按季更新机制继续执行。</p>
+    <div class="scroll" id="frozenRows" tabindex="0" aria-label="前段锁定规则后的收益"></div>
+    <h3>使用完整 156 周重选</h3>
+    <p>三套重选方案在每段 52 周都盈利。下表已经使用全期表现，存在选择偏差。点击规则名可查看具体时点、交易和卖点。</p>
+    <div class="scroll" id="pastRows" tabindex="0" aria-label="全期重新筛选结果"></div>
+    <details><summary>筛选标准及全部过关方案</summary>
+     <p>基准账户各段 52 周平均收益均为正，剔除最好连续四周后平均收益仍为正。十二种成交假设下均须盈利且周均回撤不低于 −3%。前段各情境至少 48 笔清仓，全期至少 72 笔。此项研究在多次查阅历史后增加，前后分段也无法消除研究偏差。</p>
+     <div class="flex subhead"><select aria-label="跨版筛选区间" id="window"><option value="full">完整 156 周</option><option value="train">前 104 周</option></select><a href="./finalists.json" class="link" download>完整对照 ↓</a></div>
+     <p id="finalHint"></p><div class="scroll" id="finalRows" tabindex="0"></div>
+    </details>
+   </div>
   </section>
     <section id="day" class="panel">
    <div class="flex sectionhead"><div><h2>逐日信号</h2><p id="freq" class="muted"></p><p class="muted">切换系统可对照同一交易日，日期可随链接分享。</p></div>

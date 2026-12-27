@@ -294,10 +294,24 @@ def build():
             chosen.append([PEOPLE[key],label,size["times"][q["clock"]],str(q["size"])+"%",q["eligible"],"后52周" if window=="train" else "全期156周",pct(v["ret"]),pct(v["dd"]),pct(v["total"]),pct(v["mdd"]),v["count"]])
             archive[f"单时点预算交割/{PEOPLE[key]}_{label}.csv"]=(BASE / f"{key}-size-{window}.csv").read_bytes()
     tables.extend([("单时点17档预算五种情境",sized),("单时点预算前段与全期选择",chosen)])
+    joined=read("finalists")
+    cross=[["系统","轮次","规则","筛选窗口","过关","组内顺序","周均收益","周均回撤","最大回撤","五种最低周均","十二种最低周均","十二种最差平均回撤","最少清仓","剔除最好连续四周","最弱52周"]]
+    forward=[["系统","前段所选版本","前段所选方案","前段周均收益","后段周均收益","后段周均回撤","后段累计","后段最大回撤","后段清仓","十二种最低周均"]]
+    for key,value in joined["models"].items():
+        for t,window in [("train","前104周"),("full","全期156周")]:
+            for j,row in enumerate(value["rows"]):
+                a=row[t]
+                cross.append([PEOPLE[key],row["version"],row["label"],window,"是" if a["pass"] else "否",value[t].index(j)+1 if j in value[t] else "",pct(a["ret"]),pct(a["dd"]),pct(a["mdd"]),pct(a["weak5"]),pct(a["weak12"]),pct(a["lowestDD"]),a["minClosed"],pct(a["trim"]),pct(min(a["annual"]))])
+        pick=value["rows"][value["train"][0]]
+        a=value["forward"]["stats"]
+        forward.append([PEOPLE[key],pick["version"],pick["label"],pct(pick["train"]["ret"]),pct(a["ret"]),pct(a["dd"]),pct(a["total"]),pct(a["mdd"]),a["trades"],pct(a["weak12"])])
+        archive[f"跨版复验交割/{PEOPLE[key]}.csv"]=(BASE/(key+"-freeze.csv")).read_bytes()
+    tables.extend([("跨版两段筛选",cross),("跨版前段选择后段复验",forward)])
     for i, (label, rows) in enumerate(tables,1):
         archive[f"{i:02d}_{label}.csv"] = table(rows)
     notes = [
         "第21轮 · 三系统分时信号与模拟交割复核",
+        "24 和 25 为两轮规则的统一筛选与后段复验，详见 method.md。",
         "22 和 23 比较各个时点和预算。前104周固定规则后重启与全期事后选择分开列出。",
         f"全期从 {days[0]} 到 {days[-1]}，共 {len(days)} 个交易日，156 个日历周。各账户独立用十万元模拟，禁止把不同账户的成交相加当作一个组合。",
         f"01 汇总 {count} 个全期方案。02 至 06 仅看三套逐季综合选择（walk）。先看每日对照，按日期和系统回查逐时点筛选、放行股在当日的出现轨迹和日末持仓。",

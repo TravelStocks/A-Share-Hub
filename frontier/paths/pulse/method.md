@@ -16,6 +16,28 @@
 
 周均收益为周收益的算术平均。每周以此前周末权益为初始高点，取当周最深回撤，再计算各周的平均值。没有持仓的周和整周休市的两周计零。全程最大回撤跨周累计，持仓时按五分钟内先高后低估计，可能合并实际并未同时出现的高低点。**周均回撤不约束单周最深回撤**。三个主账户最差一周分别为 −9.16%、−14.81%、−11.19%。
 
+## 跨版筛选与重新投入资金
+
+[对照第 20 与第 21 轮](https://travelstocks.github.io/A-Share-Hub/frontier/paths/pulse/#review)。每人 63 个固定或逐季方案，排除 6 组标为全期事后搜索的参数。要求基准账户在每个连续划分的 52 周段都盈利，去掉最佳连续四周后周均收益仍为正。十二种成交情境都要盈利、周均回撤不低于 −3%，且各有至少 48 笔前段清仓或 72 笔全期清仓。按五种主要情境的最低周均净收益从高到低排序，并列沿用原顺序。
+
+**只用前 104 周**，三个系统分别有 6、14、11 组符合条件。锁定所选方案，原有的按季学习继续执行。后 52 周只用新的十万元空仓账户检验。
+
+| 交割记录 | 前段选择 | 后段周均净收益 | 后段周均回撤 | 后段最大回撤 |
+|---|---|---:|---:|---:|
+| [乌江望月](moon-freeze.csv) | 第 21 轮逐季原三时点 | +0.030% | −2.319% | −18.26% |
+| [比巴卜作手](bibabu-freeze.csv) | 第 20 轮按 2.5% 训练回撤调仓 | +0.146% | −2.236% | −21.09% |
+| [来去由心](laiqu-freeze.csv) | 第 21 轮只看 10:00 | −0.633% | −3.760% | −40.33% |
+
+**用完整 156 周重新挑选**，三个系统分别有 4、5、2 个方案通过。以下三组受事后选择影响，仅供复算，不能把整段均值当作下一周的预期收益。
+
+| 规则 | 周均净收益 | 周均回撤 | 全程最大回撤 | 五种最低周均 | 十二种最低周均 |
+|---|---:|---:|---:|---:|---:|
+| [乌江望月 · 原三时点逐季](https://travelstocks.github.io/A-Share-Hub/frontier/paths/pulse/?id=moon&mode=walk3#guide) | +0.385% | −2.169% | −20.91% | +0.306% | +0.287% |
+| [比巴卜作手 · 第 20 轮逐季](https://travelstocks.github.io/A-Share-Hub/frontier/paths/edge/?id=bibabu&mode=walk#guide) | +0.435% | −1.404% | −10.33% | +0.364% | +0.238% |
+| [来去由心 · 原形态排序](https://travelstocks.github.io/A-Share-Hub/frontier/paths/pulse/?id=laiqu&mode=shape#guide) | +0.333% | −1.845% | −23.03% | +0.318% | +0.225% |
+
+完整筛选明细见[跨版记录](finalists.json)。前段与全期两项试验均在查看过多轮结果后追加。第 20 轮比巴卜作手的逐季和持有两至四日方案主要指标并列，重复路径不能视为独立证据。
+
 ## 这轮如何把七项规则用于盘中
 
 策略理念来自此前整理的交易线索。以下是可执行的研究假设，量化门槛和模拟交割均由研究者生成，不能当作交易者本人操作记录。
@@ -71,4 +93,4 @@
 - [分时环境](flux.json)增加 30 项指标。[同股轨迹](sequence.json)在日内逐次更新。个股模型按日、系统、时点扣除同组平均净表现。线性分取 42%，浅树分取 58%，市场分由环境岭回归预测和同刻历史先验合成。每季首日为 t，取此前最多 504 个交易日，信号最晚 t−8，结果最晚 t−1。每次在合格样本中按固定种子最多抽取 14 万条拟合个股模型。[乌江望月](folds0.json)、[比巴卜作手](folds1.json)、[来去由心](folds2.json)各有 16 个训练窗口。交易参数每季用已完成的至多 360 个交易日重选，从 18,900 组中比较五种成交环境、去掉最好连续四周后的收益、弱半段和风险。
 - [撮合引擎](../industry/engine/engine16.py)按各根成交额除以股数估算均价，限制在高低价之间。买入受信号与成交时段各 1% 成交量限制，卖出逐根分批。佣金每边万三且至少 5 元、过户费十万一、滑点每边千一，卖出另计印花税万五。以上是模拟假设。14:55 开始的五分钟线含收盘集合竞价，不模拟委托排队。交易时段参见[深交所交易规则第 2.3.2 条](https://docs.static.szse.cn/www/lawrules/rule/stock/W020260424690713155663.pdf)和[上交所规则](https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml)。
 - [总表](report.json.gz)涵盖 129 个全期账户、23,247 笔开仓、23,198 笔清仓和 49 笔期末市值估算。[分笔利润](parts.json.gz)、[市场状态](market.json.gz)与[单时点预算](size.json.gz)均为 GZIP 压缩的 JSON。账户名按系统和方案拼接，如 [moon-walk](moon-walk.json.gz) 和[模拟交割单](moon-walk.csv)。原始行情未随网页公开。图表和交割记录不构成实盘建议。
-- 复算依赖前轮本地行情、清洗副本、上一轮模型和本地 Python 环境。将 [engine](engine/) 放回 work/round21，保留 check 子目录并建立 build 和 release，沿用 [第 20 轮环境](../edge/technical.md)。按顺序运行 base21、sequence21、flux21、labels21、replaycheck21、learn21、policy21、walk21、search21、export21、switch21、size21、check/paired21、check/same21、check/parts21、local21 各 Python 脚本。截断与备份审计另依赖本地供应商压缩档。
+- 复算依赖前轮本地行情、清洗副本、上一轮模型和本地 Python 环境。将 [engine](engine/) 放回 work/round21，保留 check 子目录并建立 build 和 release，沿用 [第 20 轮环境](../edge/technical.md)。按顺序运行 base21、sequence21、flux21、labels21、replaycheck21、learn21、policy21、walk21、search21、export21、switch21、size21、finalists21、check/paired21、check/same21、check/parts21、local21 各 Python 脚本。截断与备份审计另依赖本地供应商压缩档。

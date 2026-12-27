@@ -1,3 +1,8 @@
+#review .inset p{font-size:14px;line-height:1.8;color:var(--body);margin:8px 0 12px}
+#review .inset .scroll{margin:0 0 22px;padding:0}
+#review table .link{font-size:13px}
+#review details{padding-bottom:0}
+@media(max-width:650px){#review td,#review th{font-size:13px;padding-inline:8px}#review .inset p{font-size:13px}}
 #ruleSet{display:grid;grid-template-columns:86px 1fr;gap:10px 13px;margin:16px 0;font-size:14px}
 #ruleSet dt{font-weight:600;color:var(--accent)}
 #ruleSet dd{margin:0}
