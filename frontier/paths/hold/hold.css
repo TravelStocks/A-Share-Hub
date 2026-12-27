@@ -1,0 +1,23 @@
+#day .inset>h3{margin:18px 0 10px}#day .inset p,#calibrate .inset p,#match .inset p{line-height:1.8;font-size:14px;margin:10px 0 14px}
+.inset .scroll{padding-inline:0}
+#matchRule{max-width:min(68vw,330px)}
+#examples{max-height:480px}
+#recent{padding:8px;color:var(--accent)}
+#signal{margin:10px 0 15px;background:var(--pale);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.9}
+#decision{color:var(--accent)}
+#outcome{line-height:1.9}
+#guide p,#reading{font-size:14px}
+#day #lineup{margin:12px 0}
+#seasons table{font-size:13px}
+#match table button,#day table button,#files a,#fills button,#outcome button{color:var(--accent);font-weight:600}
+@media(max-width:660px){#day .inset p,#calibrate .inset p,#match .inset p{font-size:13px}#signal{padding:10px;font-size:13px}.sectionhead .dateNav{width:100%}}
+
+@media (max-width:680px) {
+ .scroll table tr>*:first-child{white-space:normal;max-width:146px}
+ .scroll table tr>*:first-child button{white-space:normal;max-width:119px;line-height:1.6;text-align:left;padding:5px}
+ #match #matched tr>*:first-child{min-width:128px}
+ #match #matched td{padding:7px 9px}
+ #match #matched th{padding:7px}
+ #day #lineup b{font-size:11px}
+ #examples{max-height:340px}
+}
