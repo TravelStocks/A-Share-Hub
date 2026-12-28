@@ -72,3 +72,40 @@ test('hub navigation supports date and security, without exporting cohort mode t
  assert.equal(bridge.target('https://example.org/dragon/','dragon',c).searchParams.get('date'),'2026-12-27');
  assert.ok(!bridge.route('monitor',c).includes('mode'));
 });
+
+test('stock disclosure history is independent of the statistics window and uses the right day',()=>{
+ const doc={days},short=M.build(doc,idx.calendar,'2026-12-25',10);
+ const roll=M.reports(doc,short,'002242');
+ const [a,b]=roll;
+ assert.equal(a.day,'2026-12-24');assert.equal(a.rank,2);assert.equal(a.members.length,10);
+ assert.equal(b.day,'2026-12-23');assert.equal(b.rank,3);
+ const cents=row=>Math.round(M.sum(row.members.map(M.net))*100);
+ assert.equal(cents(a),-76962841444);assert.equal(cents(b),25866376614);
+ assert.ok(a.q.today<0&&b.q.today>0);
+ assert.ok(roll.every(x=>x.day<='2026-12-24'));
+ const old=roll.find(x=>x.day==='2026-10-08');
+ assert.equal(old.board.period,3);assert.ok(old.members.length);
+ assert.ok(!roll.some(x=>x.day==='2026-09-29'));
+ assert.equal(short.days.at(-1).date,'2026-12-25');
+ assert.equal(short.days.at(-1).rows.find(x=>x.code==='002242').board,undefined);
+ assert.equal(M.reports(doc,short,'999999').length,0);
+});
+test('historical day limits disclosures and fixed snapshots do not replace daily ranks',()=>{
+ const doc={days},at=M.build(doc,idx.calendar,'2026-12-23',20);
+ assert.equal(M.reports(doc,at,'002242')[0].day,'2026-12-23');
+ const snap=require('../dragon/data/2026-12-27.json');
+ const fixed=M.build(snap,idx.calendar,snap.latest,10);
+ const row=M.reports(snap,fixed,'002242').find(x=>x.day==='2026-09-29');
+ assert.equal(row.board.period,3);
+ assert.equal(row.rank,snap.pool.rows.find(s=>s.code==='002242').rank);
+});
+test('permalink restores both dates and never leaks report parameter to other tools',()=>{
+ const hash='#dragon/2026-12-25?stock=002242&report=2026-12-24';
+ const c=bridge.parse(hash),site='https://example.org/dragon/';
+ assert.equal(bridge.route('dragon',c),hash);
+ assert.equal(bridge.target(site,'dragon',c).searchParams.get('report'),'2026-12-24');
+ assert.ok(!bridge.route('monitor',c).includes('report'));
+ assert.ok(!bridge.target(site,'monitor',c).searchParams.has('report'));
+ for(const report of ['2026-12-26','2026-02-29','bad'])assert.equal(bridge.clean({...c,report}).report,undefined);
+ assert.equal(bridge.clean({...c,stock:''}).report,undefined);
+});

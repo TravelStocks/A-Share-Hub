@@ -5,9 +5,9 @@
 <title>龙虎榜跟踪 · 同花顺人气前 50</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="page.css?v=1">
-<script defer src="model.js?v=1"></script>
-<script defer src="app.js?v=1"></script>
+<link rel="stylesheet" href="page.css?v=2">
+<script defer src="model.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -49,7 +49,13 @@
  </section>
  <section id="pool" hidden>
   <div class="columns">
-   <section class="sheet"><div class="blockHead"><h2>人气榜前 50</h2><small id="poolDay"></small><label><input type="checkbox" id="only">仅上榜</label></div><div class="scroll rankList" id="stocks"></div></section>
+   <section class="sheet"><div class="blockHead poolHead"><h2>人气榜前 50</h2>
+    <div class="dateNav" id="listNav">
+      <button id="listPrev" aria-label="上一份人气名单" title="上一份人气名单">‹</button>
+      <select id="listDate" aria-label="人气名单日期"></select>
+      <button id="listNext" aria-label="下一份人气名单" title="下一份人气名单">›</button>
+    </div>
+    <small id="poolDay"></small><label><input type="checkbox" id="only">仅上榜</label></div><div class="scroll rankList" id="stocks"></div></section>
    <section class="sheet focus" id="stockDetail"></section>
   </div>
  </section>
@@ -61,6 +67,8 @@
 <h3>先区分两种名单</h3>
 <p>每日名单把当日同花顺人气前 50 与当日龙虎榜取交集。早期补档取自强直哥每日复盘转载，发文时间不等于榜单截取时间。后续按北京时间记录同花顺近 24 小时榜的采集时间。缺榜日期留空。</p>
 <p>固定名单把所选快照中的 50 只股票向前回看。包含事后选样偏差，历史排名和题材使用快照标签，不能当作当日选股结果。两种模式均只使用截至行情日期已有的后续价格。</p>
+<h3>按日期查龙虎榜</h3>
+<p>在人气股名单左侧切换日期，整份名单和统计会一起更新。右侧选择「上榜日期」可单独回看该股席位，不改变左侧名单。逐日名单仅收录该股当时进入前 50 的日期，固定名单按快照中的股票回看。个股历史包含截至所选日期已归档的单日榜、累计榜和特殊披露，不受上方统计窗口限制。</p>
 <h3>溢价与对照</h3>
 <p>从上榜日收盘价算至下一交易日开盘或第 1、3、5 个交易日收盘，采用腾讯前复权日线。披露发生在盘后，这个涨跌幅不能当作席位实际收益或披露后可成交的收益。按沪深 300 交易日对齐，停牌不顺延。</p>
 <p>超额为个股涨跌幅减同期基准。其余人气股取同日其他有效榜内股等权均值，至少 40 只。其余上榜股只看榜内其他单日龙虎榜股，至少 2 只。也可直接对照沪深 300。同一席位同日多股先等权，随后按有效交易日等权。跑赢比例按超额大于零的天数计算。</p>

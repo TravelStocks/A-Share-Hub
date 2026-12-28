@@ -16,6 +16,7 @@
       ...(dayOf(input.day)&&typeof input.at==='string'&&/^(09[3-5]\d|10[0-5]\d|11[0-2]\d|1130|1[34][0-5]\d|1500)$/.test(input.at)?{at:input.at}:{}),
       theme:theme.length<=48 && !/[\x00-\x1f\x7f<>]/.test(theme)?theme:'',
       stock:symbol(input.stock), fund:symbol(input.fund),
+      ...(symbol(input.stock)&&dayOf(input.report)&&input.report<=dayOf(input.day)?{report:input.report}:{}),
       pool:['up','down','broken','back'].includes(input.pool)?input.pool:''
     };
   }
@@ -28,7 +29,7 @@
     if(!supported(key))return '#monitor';
     const {day,...values}=clean(context);
     const args=new URLSearchParams();
-    for(const [k,v] of Object.entries(values))if(v&&(k!=='mode'||key==='dragon'))args.set(k,v);
+    for(const [k,v] of Object.entries(values))if(v&&(key==='dragon'||(k!=='mode'&&k!=='report')))args.set(k,v);
     return '#'+key+(day?'/'+day:'')+(args.size?'?'+args:'');
   }
   function target(href,key,context) {
@@ -37,8 +38,9 @@
     if(day && key!=='etf')url.searchParams.set('date',day);
     if(key==='dragon'&&values.mode)url.searchParams.set('mode',values.mode);
     if(key==='dragon'&&values.stock)url.searchParams.set('stock',values.stock);
+    if(key==='dragon'&&values.report)url.searchParams.set('report',values.report);
     if(key==='monitor'){
-      for(const [k,v] of Object.entries(values))if(v&&k!=='mode')url.searchParams.set(k,v);
+      for(const [k,v] of Object.entries(values))if(v&&k!=='mode'&&k!=='report')url.searchParams.set(k,v);
     }
     if(key==='resonance'&&(values.theme||values.stock||values.pool))url.searchParams.set('view','market');
     return url;
@@ -60,7 +62,7 @@
     return function show(key,c,message=''){
       for(const el of refs){
         const view=el.dataset.view;
-        const otherDay=key==='dragon'&&view!=='dragon'&&dayOf(c?.tradeDay);
+        const otherDay=key==='dragon'&&view!=='dragon'&&dayOf(c?.report||c?.tradeDay);
         el.href=route(view,otherDay?{...c,day:otherDay}:c||{});
       }
       const labels=!c||key==='monitor'?[]:key==='dragon'?['盘后披露',c.stock].filter(Boolean):

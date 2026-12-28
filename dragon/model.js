@@ -73,6 +73,24 @@
    }
    return {ticks,days,events,seats,stop,calendar,asof,span};
  }
+ // Only look back through the chosen cohort, never through later disclosures.
+ // Include cumulative and exceptional boards for inspection, not premium estimates.
+ function reports(doc,book,code){
+   const live=new Map(book.days.map(d=>[d.date,d.rows.find(x=>x.code===code)]));
+   const rows=[];
+   for(const d of doc.days){
+     if(d.date>book.asof||!d.boards[code])continue;
+     let row=live.get(d.date);
+     if(!row){
+       const stock=(d.pool||doc.pool).rows.find(s=>s.code===code);
+       if(!stock)continue;
+       const board=d.boards[code];
+       row={...stock,day:d.date,board,members:aggregate(board.seats),q:d.quotes[code]||{},ready:{}};
+     }
+     rows.push(row);
+   }
+   return rows.sort((a,b)=>b.day.localeCompare(a.day));
+ }
  // Weight dates equally. Bartlett lag weights account for overlap in multi-day returns.
  function estimate(events,side,h,base){
    const obs=[],dates=new Map();
@@ -165,5 +183,5 @@
    }
    return output;
  }
- return {build,estimate,metric,activity,shifts,rank,periods,horizons,sides,benchmarks,signed,channel,net,mean,sum,key};
+ return {build,reports,estimate,metric,activity,shifts,rank,periods,horizons,sides,benchmarks,signed,channel,net,mean,sum,key};
 });

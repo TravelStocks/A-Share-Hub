@@ -16,10 +16,11 @@
  const options=obj=>Object.entries(obj).map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');
  const btn=(k,v,t,on=false)=>'<button data-'+k+'="'+esc(v)+'" aria-pressed="'+on+'">'+t+'</button>';
  const tile=(k,v,n='')=>'<div><small>'+k+'</small><strong>'+v+'</strong>'+(n?'<small>'+n+'</small>':'')+'</div>';
- const table=(heads,body)=>'<table><thead><tr>'+heads.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+ const table=(heads,body,foot='')=>'<table><thead><tr>'+heads.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody>'+foot+'</table>';
  const params=new URLSearchParams(location.search);
  let mode='daily',asof=params.get('date'),selected='',code=params.get('stock')||'',side='buy',h='open',base='pool';
  let view=code?'pool':'study',tab='premium',order='n',desc=true,focusDay='',focusCode='',showAll=false;
+ let report=params.get('report')||'',detail,reports=[];
  let index,daily,book,doc,ranked=[],visible=[],current,serial=0,warn='';
  const cache=new Map();
  function theme(){
@@ -44,9 +45,11 @@
    url.search='';
    url.searchParams.set('date',asof);
    if(stock)url.searchParams.set('stock',stock);
+   const chosen=stock&&report&&report!==doc.latest?report:'';
+   if(chosen)url.searchParams.set('report',chosen);
    if(mode==='fixed')url.searchParams.set('mode','fixed');
    history.replaceState(null,'',url);
-   if(parent!==window)parent.postMessage({type:'dragon:context',day:asof,tradeDay:doc.latest,stock,mode},location.origin);
+   if(parent!==window)parent.postMessage({type:'dragon:context',day:asof,tradeDay:doc.latest,stock,mode,report:chosen},location.origin);
  }
  async function load(requested){
    const seq=++serial;
@@ -69,6 +72,10 @@
      $('mode').value=mode;$('dateLabel').textContent=mode==='daily'?'截至':'快照';
      $('date').innerHTML=options(Object.fromEntries(choices.map(t=>[t,t])));
      $('date').value=asof;
+     $('listDate').innerHTML=$('date').innerHTML;$('listDate').value=asof;
+     $('listNav').hidden=mode==='fixed';
+     $('listPrev').disabled=$('listDate').selectedIndex===choices.length-1;
+     $('listNext').disabled=$('listDate').selectedIndex===0;
      focusDay=focusCode='';showAll=false;
      $('ready').hidden=false;
      rebuild();
@@ -95,7 +102,7 @@
    $('foot').innerHTML='<a href="https://eq.10jqka.com.cn/frontend/thsTopRank/index.html" target="_blank" rel="noopener">同花顺热榜 ↗</a>'+src+
      '<a href="https://data.eastmoney.com/stock/tradedetail.html" target="_blank" rel="noopener">东方财富龙虎榜 ↗</a><span>行情 · 腾讯前复权日线</span><span>盘后披露，未上榜不等于未交易。仅供研究。</span>';
    if(code&&!current.rows.some(x=>x.code===code)){
-     $('scope').prepend(document.createTextNode(code+' 不在本期前 50，已定位首位。'));code='';
+     $('scope').prepend(document.createTextNode(code+' 不在本期前 50，已切换至名单内个股。'));code=report='';
    }
    chooseView();
  }
@@ -116,6 +123,7 @@
      tile('可评估席位',studied.length+' <em>/ '+ranked.length+'</em>',M.sides[side]+' · 至少 15 个有效日')+
      tile('正溢价迹象',color(positive,positive)+' <em>席</em>',M.horizons[h]+' · 对照'+M.benchmarks[base])+
      tile('负溢价迹象',color(-1,studied.filter(r=>r.high<0).length)+' <em>席</em>','区间跨零 '+studied.filter(r=>r.low<=0&&r.high>=0).length+' 席');
+   $('export').textContent=view==='pool'?'导出名单 ↓':'导出明细 ↓';
    if(view==='study')renderList();else if(view==='moves')renderMoves();else renderPool();
  }
 
@@ -224,33 +232,71 @@
  }
  function renderPool(){
    const rows=current.rows.filter(e=>!$('only').checked||e.board);
-   if(!rows.some(x=>x.code===code))code=rows.find(x=>x.board?.period===1)?.code||rows[0]?.code||'';
-   $('poolDay').textContent=current.date+' · '+rows.length+' 只';
+   if(!rows.some(x=>x.code===code)){
+     code=rows.find(x=>x.board?.period===1)?.code||rows[0]?.code||'';
+     report='';
+   }
+   $('poolDay').textContent=(mode==='fixed'?current.date+' · ':'')+rows.length+' 只';
    $('stocks').innerHTML=rows.length?table(['人气','个股','当日涨跌','榜单','披露净额'],rows.map(e=>
     '<tr data-pick="'+e.code+'" class="'+(code===e.code?'chosen':'')+'"><td>'+e.rank+'</td><td><button data-pick="'+e.code+'">'+esc(e.name)+'</button><small>'+e.code+'</small></td><td>'+color(e.q.today)+'</td><td>'+
     (e.board?tag(e.board.period===1?'单日':e.board.period?e.board.period+' 日':'特殊',e.board.period===1?'blue':'gold'):'—')+'</td><td>'+
     (e.members.length?cash(M.sum(e.members.map(M.net))):'—')+'</td></tr>').join('')):empty('该日榜内暂无龙虎榜股票。');
-   const e=rows.find(x=>x.code===code);
-   if(!e){$('stockDetail').innerHTML=empty('可取消「仅上榜」查看完整人气名单。');return}
-   const b=e.board;
-   const history=book.events.filter(x=>x.code===e.code).reverse();
-   const inf=e.members.map(s=>'<tr><td>'+(b.period===1?btn('studyseat',s.key,esc(cut(s.name))+' ›'):esc(cut(s.name)))+'</td><td>'+money(s.buy)+'</td><td>'+money(s.sell)+'</td><td>'+cash(M.net(s))+'</td></tr>').join('');
-   $('stockDetail').innerHTML='<div class="name"><h2>'+esc(e.name)+'　'+e.code+'</h2>'+tag('人气第 '+e.rank+' 名','blue')+'</div>'+
-    '<div class="topics">'+esc((e.themes||[]).join(' · '))+'</div><div class="tiles">'+tile('当日涨跌',color(e.q.today))+tile('前 5 日涨跌',color(e.q.prior))+tile('成交额',money(e.q.amount))+tile('区间单日上榜',history.length+' 次')+'</div>'+
-    (b?'<div class="caption">龙虎榜披露 '+link(e,'核对来源')+'</div><p class="note">'+esc(b.reason)+(b.period===1?'':'。此为累计或特殊披露，不计入单日统计。')+'</p>'+
-     (inf?'<div class="scroll">'+table(['席位','买入','卖出','披露净额'],inf)+'</div>':empty('没有可拆分的营业部交易金额。')):empty('该股当日没有检索到龙虎榜记录。'))+
-    '<div class="caption">区间单日上榜 <small>仅限进入观察池的日期</small></div><div class="topics">'+(history.map(x=>link(x,x.day)).join('　')||'暂无')+'</div>'+
+   const stock=rows.find(x=>x.code===code);
+   reports=stock?M.reports(doc,book,code):[];
+   renderDetail();
+ }
+ function renderDetail(){
+   const stock=current.rows.find(x=>x.code===code);
+   if(!stock){
+     detail=null;report='';
+     $('stockDetail').innerHTML=empty('可取消「仅上榜」查看完整人气名单。');return;
+   }
+   const missing=report&&report!==stock.day&&!reports.some(x=>x.day===report);
+   const e=detail=reports.find(x=>x.day===report)||stock;
+   report=e.day;
+   const b=e.board,old=e.day!==stock.day,inWindow=e.day>=book.ticks[0];
+   const earlier=reports.find(x=>x.day<e.day);
+   const later=reports.filter(x=>x.day>e.day).at(-1);
+   const period=x=>x.board.period===1?'单日榜':x.board.period?x.board.period+' 日累计':'特殊披露';
+   const dates=stock.board?reports:[stock,...reports];
+   const dateOptions=dates.map(x=>'<option value="'+x.day+'"'+(x.day===e.day?' selected':'')+'>'+x.day+' · '+(x.board?period(x):'未上榜')+'</option>').join('');
+   const go=(x,text)=>'<button data-report="'+(x?.day||'')+'"'+(x?'':' disabled')+'>'+text+'</button>';
+   const info=mode==='fixed'?'快照人气第 '+e.rank+' 名':'当日人气第 '+e.rank+' 名';
+   const pick='<div class="reportPicker row"><label>上榜日期<select id="reportDate"'+(!reports.length?' disabled':'')+'>'+dateOptions+'</select></label>'+
+     '<div class="dateNav">'+go(earlier,'上一榜')+go(later,'下一榜')+'</div>'+
+     (old?go(stock,'返回 '+day(stock.day)):'')+'</div>';
+   const inf=e.members.map(s=>'<tr><td title="'+esc(s.name)+'">'+(b.period===1&&inWindow?btn('studyseat',s.key,esc(cut(s.name))+'&nbsp;›'):esc(cut(s.name)))+'</td><td>'+money(s.buy)+'</td><td>'+money(s.sell)+'</td><td>'+cash(M.net(s))+'</td></tr>').join('');
+   const totals=e.members.length?'<tfoot><tr><td>披露合计</td>'+['buy','sell'].map(k=>'<td>'+money(e.members.some(s=>ok(s[k]))?M.sum(e.members.map(s=>s[k]||0)):null)+'</td>').join('')+'<td>'+cash(M.sum(e.members.map(M.net)))+'</td></tr></tfoot>':'';
+   const seats=inf?'<div class="scroll seatTable">'+table(['席位','买入','卖出','披露净额'],inf,totals)+'</div>':empty('没有可拆分的营业部交易金额。');
+   const caption='<div class="caption reportTitle"><span>'+e.day+' · '+(b?period(e):'未上榜')+'</span>'+
+     (b?'<span>'+(inf?'<button id="reportCsv">导出当日席位</button>':'')+link(e,'核对来源')+'</span>':'')+'</div>';
+   const none='<div class="noReport">'+(reports.length?'该股当天未上榜。'+go(reports[0],'查看上一次上榜 · '+reports[0].day+' ›'):'截至该日，当前名单口径下没有该股的上榜记录。')+'</div>';
+   const singles=reports.filter(x=>x.day>=book.ticks[0]&&x.board.period===1).length;
+   const chips=reports.map(x=>btn('report',x.day,x.day+(x.board.period===1?'':' · '+period(x)),x.day===e.day)).join('');
+   $('stockDetail').innerHTML='<div class="name"><h2>'+esc(e.name)+'　'+e.code+'</h2>'+tag(info,'blue')+'</div>'+
+    '<div class="topics">'+esc((e.themes||[]).join(' · '))+'</div>'+pick+
+    (missing?'<p class="note">未找到指定披露，已返回名单日。</p>':'')+
+    '<div class="tiles">'+tile('当日涨跌',color(e.q.today))+tile('前 5 日涨跌',color(e.q.prior))+tile('成交额',money(e.q.amount))+tile('披露净额',e.members.length?cash(M.sum(e.members.map(M.net))):'—')+'</div>'+
+    caption+(b?'<p class="note">'+esc(b.reason)+(b.period===1?'':'。此为累计或特殊披露，不计入单日统计。')+(!inWindow?' 该日早于当前统计窗口。':'')+'</p>'+seats:none)+
+    (chips?'<div class="caption">历史上榜 · '+reports.length+' 次<small>区间单日榜 '+singles+' 次 · '+(mode==='fixed'?'按固定名单回看':'仅限当日进入前 50')+'</small></div><div class="chips">'+chips+'</div>':'')+
     '<p class="note">买卖榜交叉披露已去重，缺失侧留空。披露净额仅覆盖已公布的席位。</p>';
  }
- function download(){
+ function showReport(day,focus){
+   report=day;renderDetail();context();
+   if(focus==='chip')$('stockDetail').scrollIntoView({block:'start'});
+   else $(focus)?.focus({preventScroll:true});
+ }
+ function download(oneReport=false){
    const focus=ranked.find(s=>s.id===selected);
    const head=['名单口径','名单日期','交易日','代码','名称','人气名次','席位编号','席位','买入元','卖出元','披露净额元','上榜周期','对照','窗口','涨跌%','超额百分点'];
-   const lines=[head];
+   const lines=[oneReport?[...head.slice(0,12),'上榜原因']:head];
    function add(e,s){
      const result=e.board?.period===1?M.metric(e,h,base):null;
      lines.push([mode==='daily'?'逐日':'固定',mode==='daily'?e.day:asof,e.day,e.code,e.name,e.rank,s?.key,s?.name,s?.buy,s?.sell,s?M.net(s):null,e.board?.period,M.benchmarks[base],M.horizons[h],e.ready[h]?e.q[h]:null,result?.diff]);
    }
-   if(view==='study'&&focus){
+   if(oneReport){
+     for(const s of detail.members)lines.push([mode==='daily'?'逐日':'固定',mode==='daily'?detail.day:asof,detail.day,detail.code,detail.name,detail.rank,s.key,s.name,s.buy,s.sell,M.net(s),detail.board.period,detail.board.reason]);
+   }else if(view==='study'&&focus){
      const events=tab==='trades'?tradeSelection(focus):focus.events;
      for(const e of events)if(tab!=='premium'||M.signed(e.info,side))add(e,e.info);
    }else if(view==='moves'){
@@ -264,7 +310,7 @@
    const cell=v=>'"'+((typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":'')+String(v??'')).replaceAll('"','""')+'"';
    const text=lines.map(a=>a.map(cell).join(',')).join('\r\n');
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'}));
-   a.download='龙虎榜-'+asof+'-'+(view==='study'?cut(focus.name):'人气50')+'.csv';
+   a.download='龙虎榜-'+(oneReport?detail.day+'-'+detail.code:asof+'-'+(view==='study'?cut(focus.name):'人气50'))+'.csv';
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  }
  function scroll(id){if(innerWidth<=960)$(id).scrollIntoView({block:'start'})}
@@ -286,7 +332,9 @@
    if(v.seat||v.studyseat)selectSeat(v.seat||v.studyseat);
    if(v.h){h=v.h;$('horizon').value=h;refresh()}
    if(v.moveseat)selectSeat(v.moveseat,true);
-   if(v.pick){code=v.pick;renderPool();context();scroll('stockDetail')}
+   if(v.pick){code=v.pick;report='';renderPool();context();scroll('stockDetail')}
+   if(v.report)showReport(v.report,b.closest('.chips')?'chip':'reportDate');
+   if(b.id==='reportCsv')download(true);
    if(v.tab||v.oneday||v.more||v.reset){
      if(!v.more){focusDay=v.oneday||'';focusCode='';showAll=false}else showAll=true;
      tab=v.tab||'trades';renderFocus(visible.find(s=>s.id===selected));
@@ -298,8 +346,15 @@
      renderFocus(visible.find(r=>r.id===selected));
    }
  };
- $('mode').onchange=()=>{mode=$('mode').value;code='';load()};
- $('date').onchange=()=>{code='';load($('date').value)};
+ $('stockDetail').onchange=e=>{if(e.target.id==='reportDate')showReport(e.target.value,'reportDate')};
+ function changeDate(day){
+   report='';$('stocks').scrollTop=0;
+   load(day);
+ }
+ $('mode').onchange=()=>{mode=$('mode').value;code=report='';load()};
+ $('date').onchange=$('listDate').onchange=e=>changeDate(e.target.value);
+ $('listPrev').onclick=()=>changeDate($('listDate').options[$('listDate').selectedIndex+1].value);
+ $('listNext').onclick=()=>changeDate($('listDate').options[$('listDate').selectedIndex-1].value);
  $('span').onchange=()=>{focusDay=focusCode='';rebuild()};
  $('search').oninput=()=>{renderList();$('list').scrollTop=0};
  $('moveOrder').onchange=renderMoves;
@@ -309,7 +364,7 @@
  $('base').innerHTML=options(M.benchmarks);
  $('filters').onchange=()=>{h=$('horizon').value;base=$('base').value;refresh()};
  $('help').onclick=()=>$('guide').showModal();$('dismiss').onclick=()=>$('guide').close();
- $('export').onclick=download;
+ $('export').onclick=()=>download();
  read('index.json').then(v=>{
    index=v;
    if(params.get('mode')==='fixed'||!v.rolling.length)mode='fixed';
