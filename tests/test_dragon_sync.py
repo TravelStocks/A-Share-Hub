@@ -303,5 +303,67 @@ class SyncContracts(unittest.TestCase):
             self.assertEqual(sync.recover(DATES, known, candles(), DATES[0], TODAY, base), [])
 
 
+class ScheduleTests(unittest.TestCase):
+    def test_beijing_warmup_and_daily_run(self):
+        for hour in (15,16,17,22):
+            now=sync.datetime.fromisoformat(TODAY+'T%02d:00:00+08:00'%hour)
+            with patch.object(prices,'fetch',return_value=candles()), patch.object(sync,'online') as run:
+                sync.scheduled(now.astimezone(sync.timezone.utc))
+                run.assert_called_once_with('publish',now.date(),release=now.replace(hour=17))
+
+    def test_after_midnight_and_weekend_do_not_fetch_a_new_morning_pool(self):
+        for instant in ('2026-12-26T01:30','2026-12-27T17:00','2026-12-28T07:21'):
+            now=sync.datetime.fromisoformat(instant+'+08:00')
+            with patch.object(prices,'fetch',return_value=candles()), patch.object(sync,'online') as run, \
+                    patch.object(sync,'read',return_value={'rolling':[DATES[-2]]}) as index:
+                sync.scheduled(now)
+                run.assert_called_once_with('publish',date.fromisoformat(TODAY),release=None)
+                index.return_value['rolling'].append(TODAY)
+                sync.scheduled(now)
+                self.assertEqual(run.call_count,1)
+
+    def test_no_record_is_retried_but_a_confirmed_empty_intersection_is_valid(self):
+        with patch.object(sync.time,'sleep') as wait, patch.object(seats,'fetch') as source:
+            source.side_effect=[{}, OSError('late'), {TODAY:{}}]
+            self.assertEqual(sync.current_disclosures(TODAY,CODES,3),{TODAY:{}})
+            self.assertEqual(wait.call_count,2)
+            source.side_effect=[{},{}]
+            with self.assertRaises(ValueError):
+                sync.current_disclosures(TODAY,CODES,2)
+
+    def test_early_run_prepares_history_then_opens_today_only_at_seventeen(self):
+        now=sync.datetime.fromisoformat(TODAY+'T16:45:00+08:00')
+        sequence=[]
+        def read_book(start,end,scope):
+            sequence.append((start,end))
+            return {day:disclosures()[day] for day in scope}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sync,'BASE',Path(tmp)), \
+                patch.object(popularity,'fetch',return_value={TODAY:ranking()}), \
+                patch.object(prices,'fetch',return_value=candles()), \
+                patch.object(seats,'fetch',side_effect=read_book), \
+                patch.object(sync,'recover',return_value=[]), \
+                patch.object(sync,'now_cn',return_value=now), \
+                patch.object(sync.time,'sleep',side_effect=sequence.append):
+            sync.scheduled(now)
+            self.assertEqual(sequence,[(DATES[-60],DATES[-2]),900,(TODAY,TODAY)])
+            result=sync.read(Path(tmp)/'index.json')
+            self.assertEqual(result['rolling'],[TODAY])
+            self.assertIn(TODAY[:7]+'.json.gz',result['versions'])
+
+    def test_cache_keys_change_only_when_archived_data_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            doc=sync.fixed(ranking(),candles(),disclosures())
+            sync.publish(doc,candles(),base=base)
+            first=sync.read(base/'index.json')
+            sync.publish(doc,candles(),base=base)
+            self.assertEqual(first,sync.read(base/'index.json'))
+            doc['days'][-1]['boards'][CODES[0]]['seats'][0]['sell']=100
+            sync.publish(doc,candles(),base=base)
+            last=sync.read(base/'index.json')
+            for key in (TODAY+'.json',TODAY[:7]+'.json.gz'):
+                self.assertNotEqual(first['versions'][key],last['versions'][key])
+
+
 if __name__ == '__main__':
     unittest.main()

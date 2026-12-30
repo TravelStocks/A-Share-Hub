@@ -5,7 +5,8 @@ import json
 import re
 import gzip
 import argparse
-import sys
+import time
+import zlib
 
 BASE = Path(__file__).resolve().parent / 'data'
 CN = timezone(timedelta(hours=8))
@@ -158,11 +159,28 @@ def publish(doc, bars, base=BASE, backfill=None):
         chunk=[r for r in daily if r['date'].startswith(m)]
         blob=json.dumps(chunk,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
         (base/(m+'.json.gz')).write_bytes(gzip.compress(blob,mtime=0))
-    store(base/'index.json',{'snapshots':[snapshots[t] for t in sorted(snapshots,reverse=True)],
-                             'rolling':[r['date'] for r in daily], 'months':months,
-                             'calendar':sorted(set(index.get('calendar',[]))|set(bars[INDEX]))})
+    result={'snapshots':[snapshots[t] for t in sorted(snapshots,reverse=True)],
+            'rolling':[r['date'] for r in daily], 'months':months,
+            'calendar':sorted(set(index.get('calendar',[]))|set(bars[INDEX]))}
+    save_index(base,result,index)
     print(day,doc['pool']['at'],len(doc['days']),'sessions,',
           sum(len(r['boards']) for r in doc['days']),'disclosures,',len(daily),'dated cohorts')
+
+
+def save_index(base, result, previous):
+    # Cache keys change on corrected seats and on newly matured returns too.
+    versions=dict(previous.get('versions',{}))
+    files=[m+'.json.gz' for m in result['months']]
+    files.extend(s['day']+'.json' for s in result['snapshots'] if s['day']+'.json' not in versions)
+    files.append(result['snapshots'][0]['day']+'.json')
+    for file in sorted(set(files)):
+        versions[file]=format(zlib.crc32((base/file).read_bytes()),'08x')
+    result['versions']=versions
+    if versions!=previous.get('versions') or result['rolling']!=previous.get('rolling'):
+        result['updatedAt']=datetime.now(CN).isoformat(timespec='seconds')
+    elif 'updatedAt' in previous:
+        result['updatedAt']=previous['updatedAt']
+    store(base/'index.json', result)
 
 
 def rebuild(pools, bars, books):
@@ -216,7 +234,49 @@ def recover(days, prior, bars, start, end, base):
     return result
 
 
-def online(action, today):
+def now_cn():
+    return datetime.now(CN)
+
+
+def scheduled(now):
+    """Choose the most recent closed session by the actual clock, not the queued cron."""
+    import prices
+    today=now.astimezone(CN).date()
+    release=datetime.combine(today,datetime.min.time(),tzinfo=CN)+timedelta(hours=17)
+    close=release-timedelta(hours=2)
+    end=today if now>=close else today-timedelta(days=1)
+    start=end-timedelta(days=25)
+    sessions=prices.fetch([INDEX],start.isoformat(),end.isoformat())[INDEX]
+    if not sessions:
+        raise RuntimeError('No verified exchange calendar')
+    target=date.fromisoformat(max(sessions))
+    if target>end:
+        raise ValueError('Unclosed exchange session')
+    saved=read(BASE/'index.json',{}).get('rolling',[])
+    if target!=today and saved and target.isoformat()<=saved[-1]:
+        print('No unarchived closed session',target,now.isoformat())
+        return
+    print('Scheduling',target,'at Beijing time',now.isoformat())
+    online('publish',target,release=release if today==target else None)
+
+
+def current_disclosures(day,codes,attempts):
+    """An empty intersection is valid only if the day's exchange report exists."""
+    import seats
+    for attempt in range(attempts):
+        try:
+            data=seats.fetch(day,day,{day:codes})
+            if day not in data:
+                raise ValueError('Daily report has not appeared for '+day)
+            return data
+        except (ValueError, OSError, RuntimeError) as exc:
+            if attempt==attempts-1:
+                raise
+            print('::warning::Waiting for verified disclosures',day,type(exc).__name__)
+            time.sleep(90)
+
+
+def online(action, today, release=None):
     import prices, seats, popularity
     day=today.isoformat()
     path=BASE/'pools'/(day+'.json')
@@ -234,11 +294,16 @@ def online(action, today):
     if today.weekday()>=5:
         return
     if not path.exists():
-        pool=check_pool(day,popularity.fetch(day,day)[day])
+        item=popularity.fetch(day,day).get(day)
+        if item is None:
+            raise ValueError('No dated THS list available for '+day)
+        pool=check_pool(day,item)
         if pool['at']<'15:00':
             raise ValueError('Not a post-close sample')
         store(path,pool)
     pool=check_pool(day,read(path))
+    if pool['at']<'15:00':
+        raise ValueError('Pre-close snapshot in archive')
     if action=='capture':
         print('Captured THS Top 50',day,pool['at'])
         return
@@ -256,14 +321,30 @@ def online(action, today):
         # An exchange holiday and an unavailable index must not create a spurious session.
         print('::warning::No verified session for '+day+', latest index '+calendar[-1])
         return
-    scope={d:codes for d in calendar[-60:]}
-    disclosures=seats.fetch(calendar[-60],day,scope)
+    # Preload expensive dependencies before the scheduled release where possible.
+    scope={d:codes for d in calendar[-60:-1]}
+    prepared=release is not None and now_cn()<release
+    if prepared:
+        disclosures=seats.fetch(calendar[-60],calendar[-2],scope)
+        backfill=recover(calendar,prior,bars,start,day,BASE)
+        wait=(release-now_cn()).total_seconds()
+        if wait>0:
+            print('Prepared',day,'waiting until',release.isoformat())
+            time.sleep(wait)
+        disclosures.update(current_disclosures(day,codes,5))
+    else:
+        disclosures=current_disclosures(day,codes,5 if release else 1)
+        disclosures.update(seats.fetch(calendar[-60],calendar[-2],scope))
+        backfill=recover(calendar,prior,bars,start,day,BASE)
     doc=fixed(pool,bars,disclosures)
-    backfill=recover(calendar,prior,bars,start,day,BASE)
     publish(doc,bars,base=BASE,backfill=backfill)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['capture','publish','probe'])
-    online(parser.parse_args().action,datetime.now(CN).date())
+    parser.add_argument('action',choices=['auto','capture','publish','probe'])
+    mode=parser.parse_args().action
+    if mode=='auto':
+        scheduled(now_cn())
+    else:
+        online(mode,now_cn().date())
