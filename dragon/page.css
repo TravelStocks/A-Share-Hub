@@ -138,3 +138,10 @@ dialog::backdrop{background:#101e365e}dialog .blockHead{position:sticky;top:0;ba
  .seatTable td:first-child,.seatTable th:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--line);max-width:110px}
  .chips button{font-size:11px;padding:5px 6px}
 }
+
+#latest{display:inline-flex;gap:6px;align-items:center;border-radius:7px;padding:6px 10px;font-size:13px;border:1px solid var(--blue);background:var(--sel);color:var(--blue)}
+#latest[aria-pressed=true]{border:1px solid var(--line);color:var(--green);background:var(--paper)}
+#latest[aria-pressed=true]::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+#updateStatus{font-size:12px;color:var(--tone);margin:-5px 0 12px}
+#updateStatus[data-stale=true]{color:var(--amber)}
+@media(max-width:620px){#latest{font-size:12px;padding:6px}#updateStatus{font-size:11px}}

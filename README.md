@@ -36,7 +36,8 @@
 - [按日复盘](https://travelstocks.github.io/A-Share-Hub/#dragon/2026-12-25)默认使用各交易日自己的[同花顺 A 股人气榜](https://eq.10jqka.com.cn/frontend/thsTopRank/index.html)前 50。早期名单来自[标明日期的榜单转载](https://www.qiangzhige.com/news/anpan-summary-20261225-hot.html)，转载时间仅作参考。缺榜留空。固定名单模式以选中日的 50 只股票回看过往，存在事后选股偏差。
 - 按日期和代码关联[东方财富龙虎榜](https://data.eastmoney.com/stock/tradedetail.html)与腾讯行情。统计仅采用单日榜，同席位两边重复披露只计一次。汇总通道不能识别单一交易者，未披露的成交无法推算。近 10 个交易日与前 10 日的对比只覆盖榜内标的。
 - 默认计算披露净买入后，从上榜日收盘到次日开盘的收益，减去同日其余有行情的人气股平均收益。先在各交易日内取平均，再按日等权。至少 15 个有效日期才标注方向。95% 估计区间未做多重检验调整，结果用于描述历史关联。按复盘日截断尚未到期的收益。
-- [GitHub Actions](https://github.com/TravelStocks/A-Share-Hub/actions/workflows/dragon.yml) 计划在周一至周五北京时间 15:07 和 15:36 尝试保存当日首份有效榜单，17:42、20:42 和 22:42 核对交易日、补齐披露和已到期行情并发布。预定时间可能延迟。按月归档在 `dragon/data/`，可手动运行 `probe` 检查数据源。
+- [GitHub Actions](https://github.com/TravelStocks/A-Share-Hub/actions/workflows/dragon.yml) 每天北京时间 17:00 核对龙虎榜并更新。工作日盘中快照任务完成或 15:07、15:36、16:49 的任务启动后，可以提前保存名单并准备历史行情和席位，到 17:00 才核对当天披露。数据晚发时每隔 90 秒重试，最多查 5 次。工作日 17:13、17:42、20:42、22:42 再复核，周二至周六 07:21 也会检查漏发。GitHub 调度、源站披露和 Pages 发布都有延迟。跨日按最近已收市交易日补档，休市日不创建新榜。按月归档在 `dragon/data/`，手动选择 `auto` 可执行相同的调度逻辑，`probe` 仅检查数据源。
+- [跟随最新](https://travelstocks.github.io/A-Share-Hub/#dragon)在页面可见时每 90 秒检查新档，切回标签页时也会检查。带日期的链接保留历史选择，点击「查看最新」可恢复跟随。
 
 ## 盘中监测
 

@@ -22,6 +22,7 @@
  let view=code?'pool':'study',tab='premium',order='n',desc=true,focusDay='',focusCode='',showAll=false;
  let report=params.get('report')||'',detail,reports=[];
  let index,daily,book,doc,ranked=[],visible=[],current,serial=0,warn='';
+ let following=!asof&&!report,available,checking=false;
  const cache=new Map();
  function theme(){
    try{
@@ -31,25 +32,71 @@
  }
  theme();
  if(parent!==window)try{new MutationObserver(theme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch{}
- async function read(file){
-   const r=await fetch('data/'+file,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(20000)});
+ async function read(file,manifest=index){
+   const version=file==='index.json'?Math.floor(Date.now()/60000):manifest?.versions?.[file]||'';
+   const r=await fetch('data/'+file+'?v='+encodeURIComponent(version),{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error('未能读取 '+file);
    if(!file.endsWith('.gz'))return r.json();
    const a=new Uint8Array(await r.arrayBuffer());
    if(a[0]===31&&a[1]===139)return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
    return JSON.parse(new TextDecoder().decode(a));
  }
+ function isLive(){
+   return following&&mode==='daily'&&!(view==='pool'&&report&&report!==doc.latest);
+ }
+ function updateLabel(error=false){
+   const last=available.rolling.at(-1),live=isLive(),label=$('latest');
+   label.hidden=!last;
+   label.setAttribute('aria-pressed',live);
+   label.textContent=live?'跟随最新':('查看最新 · '+day(last));
+   label.title=live?'已开启自动更新，点击立即检查':'打开最新交易日并自动更新';
+   const status=$('updateStatus'),updated=available.updatedAt?.slice(0,16).replace('T',' ');
+   const text=live?'跟随最新':'历史回看 · 日期已固定';
+   status.dataset.stale=String(error);
+   status.textContent=error?'检查更新失败，已保留当前数据，稍后自动重试。':
+     text+'　最新交易日 '+last+'　北京时间每天 17:00 起更新'+(updated?'　数据更新于 '+updated:'');
+ }
+ async function archive(v){
+   const records=(await Promise.all(v.months.map(t=>read(t+'.json.gz',v)))).flat();
+   if(records.length!==v.rolling.length||records.some((r,i)=>r.date!==v.rolling[i]))throw Error('逐日名单与索引不同步');
+   return records;
+ }
+ async function checkUpdate(manual=false){
+   if(!index||!doc||$('ready').hidden||checking||(!manual&&document.hidden))return;
+   const seq=serial;
+   checking=true;
+   try{
+     const fresh=await read('index.json');
+     const last=fresh.rolling.at(-1);
+     if(!last||last<available.rolling.at(-1)||seq!==serial)return;
+     available=fresh;
+     const changed=last!==index.rolling.at(-1)||fresh.updatedAt!==index.updatedAt;
+     if(manual||(changed&&isLive())){
+       // Stage and validate downloads first so a partial deployment cannot blank the open board.
+       const next=changed||!daily?await archive(fresh):daily;
+       if(seq!==serial||(!manual&&!isLive()))return;
+       index=fresh;daily=next;cache.clear();following=true;mode='daily';report='';
+       if(asof!==last)$('stocks').scrollTop=0;
+       await load(last);
+     }else updateLabel();
+   }catch(err){
+     if(seq===serial)updateLabel(true);
+     console.warn('龙虎榜更新暂不可用',err);
+   }finally{checking=false}
+ }
  function context(){
    const url=new URL(location.href);
    const stock=view==='pool'?code:'';
    url.search='';
-   url.searchParams.set('date',asof);
+   const pinned=isLive()?'':asof;
+   if(pinned)url.searchParams.set('date',pinned);
    if(stock)url.searchParams.set('stock',stock);
    const chosen=stock&&report&&report!==doc.latest?report:'';
    if(chosen)url.searchParams.set('report',chosen);
    if(mode==='fixed')url.searchParams.set('mode','fixed');
    history.replaceState(null,'',url);
-   if(parent!==window)parent.postMessage({type:'dragon:context',day:asof,tradeDay:doc.latest,stock,mode,report:chosen},location.origin);
+   updateLabel();
+   if(parent!==window)parent.postMessage({type:'dragon:context',day:pinned,tradeDay:doc.latest,stock,mode,report:chosen},location.origin);
  }
  async function load(requested){
    const seq=++serial;
@@ -65,7 +112,7 @@
        doc=cache.get(asof);
        if(doc.pool.day!==asof)throw Error('快照日期不一致');
      }else{
-       if(!daily)daily=(await Promise.all(index.months.map(t=>read(t+'.json.gz')))).flat();
+       if(!daily)daily=await archive(index);
        if(seq!==serial)return;
        doc={days:daily,latest:asof};
      }
@@ -94,7 +141,7 @@
    const missing=book.ticks.filter(d=>!book.days.some(x=>x.date===d));
    const p=current.pool;
    const scope=mode==='fixed'?'<strong>固定名单回看</strong> · '+asof+' '+esc(p.at)+' 名单回看至 '+doc.latest+'，含事后选样偏差。':
-     '<strong>每日名单</strong> · '+(p.url?'同花顺历史转载，发文 '+esc(p.at)+'，截榜时刻未核实。':'同花顺近 24 小时榜，采集于 '+esc(p.at)+'。');
+     '<strong>每日名单</strong> · '+(p.url?.startsWith('https://www.qiangzhige.com/')?'同花顺历史转载，发文 '+esc(p.at)+'，截榜时刻未核实。':'同花顺近 24 小时榜，采集于 '+esc(p.at)+'。');
    $('scope').innerHTML='<span>'+esc(warn)+scope+'</span><span>'+book.ticks[0]+' 至 '+book.ticks.at(-1)+' · 覆盖 '+book.days.length+'/'+book.ticks.length+' 日 '+
      (missing.length?tag('缺档 '+missing.map(day).join('、'),'gold'):'')+'</span>';
    $('scope').classList.toggle('warn',!!warn||mode==='fixed');
@@ -348,10 +395,10 @@
  };
  $('stockDetail').onchange=e=>{if(e.target.id==='reportDate')showReport(e.target.value,'reportDate')};
  function changeDate(day){
-   report='';$('stocks').scrollTop=0;
+   following=false;report='';$('stocks').scrollTop=0;
    load(day);
  }
- $('mode').onchange=()=>{mode=$('mode').value;code=report='';load()};
+ $('mode').onchange=()=>{mode=$('mode').value;following=mode==='daily';code=report='';load()};
  $('date').onchange=$('listDate').onchange=e=>changeDate(e.target.value);
  $('listPrev').onclick=()=>changeDate($('listDate').options[$('listDate').selectedIndex+1].value);
  $('listNext').onclick=()=>changeDate($('listDate').options[$('listDate').selectedIndex-1].value);
@@ -365,8 +412,11 @@
  $('filters').onchange=()=>{h=$('horizon').value;base=$('base').value;refresh()};
  $('help').onclick=()=>$('guide').showModal();$('dismiss').onclick=()=>$('guide').close();
  $('export').onclick=()=>download();
+ $('latest').onclick=()=>checkUpdate(true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+ setInterval(()=>checkUpdate(),90000);
  read('index.json').then(v=>{
-   index=v;
+   index=available=v;
    if(params.get('mode')==='fixed'||!v.rolling.length)mode='fixed';
    return load(asof);
  }).catch(failure);

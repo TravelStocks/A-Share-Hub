@@ -5,9 +5,9 @@
 <title>龙虎榜跟踪 · 同花顺人气前 50</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="page.css?v=2">
+<link rel="stylesheet" href="page.css?v=3">
 <script defer src="model.js?v=2"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -15,6 +15,7 @@
  <div class="title"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10h5v10M10 20V4h5v16M17 20v-7h4v7M2 20h20"/></svg>
  <h1>龙虎榜跟踪</h1><span>同花顺人气前 50</span></div>
  <div class="tools">
+   <button id="latest" hidden>跟随最新</button>
    <select id="mode" aria-label="名单口径"><option value="daily">逐日名单</option><option value="fixed">固定名单回看</option></select>
    <label><span id="dateLabel">截至</span><select id="date" aria-label="观察日期"></select></label>
    <select id="span" aria-label="观察交易日数"><option value="10">近 10 日</option><option value="20">近 20 日</option><option value="60" selected>近 60 日</option></select>
@@ -24,6 +25,7 @@
 <div id="loading" role="status">正在核对人气名单与龙虎榜披露…</div>
 <div id="ready" hidden>
  <div class="scope" id="scope"></div>
+ <div id="updateStatus" role="status"></div>
  <div class="stats sheet" id="stats"></div>
  <nav id="mainNav" class="row"><button data-view="study" aria-pressed="true">席位研究</button><button data-view="moves">席位变化</button><button data-view="pool">人气股名单</button><span class="grow"></span><button id="export">导出明细 ↓</button></nav>
  <section id="study">
@@ -67,6 +69,8 @@
 <h3>先区分两种名单</h3>
 <p>每日名单把当日同花顺人气前 50 与当日龙虎榜取交集。早期补档取自强直哥每日复盘转载，发文时间不等于榜单截取时间。后续按北京时间记录同花顺近 24 小时榜的采集时间。缺榜日期留空。</p>
 <p>固定名单把所选快照中的 50 只股票向前回看。包含事后选样偏差，历史排名和题材使用快照标签，不能当作当日选股结果。两种模式均只使用截至行情日期已有的后续价格。</p>
+<h3>自动更新</h3>
+<p>每天北京时间 17:00 开始核对龙虎榜，数据源披露或网站发布延迟时会稍后更新。非交易日保留最近一期。选择「跟随最新」后，页面会自动检查新一期。手动选择历史日期或单独回看过往上榜记录时，页面保留你的选择。</p>
 <h3>按日期查龙虎榜</h3>
 <p>在人气股名单左侧切换日期，整份名单和统计会一起更新。右侧选择「上榜日期」可单独回看该股席位，不改变左侧名单。逐日名单仅收录该股当时进入前 50 的日期，固定名单按快照中的股票回看。个股历史包含截至所选日期已归档的单日榜、累计榜和特殊披露，不受上方统计窗口限制。</p>
 <h3>溢价与对照</h3>
