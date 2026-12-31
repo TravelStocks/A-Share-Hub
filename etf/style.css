@@ -1577,3 +1577,148 @@ dialog .setting {
     padding: 0 7px;
   }
 }
+
+.cardsHead.coreHead > .tabs,
+.coreHead .search,
+.coreHead select {
+  display: none;
+}
+.coreCards {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.coreCards p {
+  grid-column: 1/-1;
+  padding: 0;
+}
+.cardsHead.coreHead {
+  margin-bottom: 9px;
+}
+.coreCards .benchmark {
+  display: block;
+  text-align: left;
+  padding: 18px 20px 12px;
+  height: 268px;
+  width: 100%;
+  font-size: 13px;
+  color: var(--sub);
+  border-radius: 14px;
+}
+.benchmark b {
+  font-size: 14px;
+  color: var(--text);
+}
+.benchmark > span:first-child b {
+  font-size: 18px;
+}
+.benchmark strong {
+  font-size: 22px;
+}
+.benchmark small {
+  font-size: 12.5px;
+  margin: 3px 0 10px;
+}
+.benchmark .spark {
+  display: block;
+  height: 120px;
+}
+.ratioLine {
+  display: block;
+  flex: 1;
+  height: 4px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--green);
+  margin: 10px 0;
+}
+.ratioLine i {
+  display: block;
+  background: var(--red);
+  height: 100%;
+}
+.ratioLine.missing {
+  background: repeating-linear-gradient(90deg, #c1cde1 0 4px, transparent 4px 7px);
+}
+.sideHead .fold {
+  display: flex;
+  gap: 6px;
+}
+.fold i {
+  display: block;
+  border-radius: 12px;
+  padding: 2px;
+  width: 28px;
+  height: 16px;
+  background: #c1cde1;
+}
+.fold i:before {
+  display: block;
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+.fold .on {
+  background: var(--blue);
+}
+.fold .on:before {
+  margin-left: auto;
+}
+.waveLine {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--grid);
+  padding: 9px 0;
+  color: var(--sub);
+  font-size: 12.5px;
+}
+.waveLine .row {
+  min-height: 22px;
+  gap: 6px;
+}
+.waveLine b {
+  color: var(--text);
+}
+.waveLine .row:first-child b {
+  font-size: 14px;
+}
+.waveLine .tag {
+  font-size: 11.5px;
+  padding: 0 5px;
+}
+.waveLine .ratioLine {
+  margin: 0 3px;
+}
+.waveLine:hover,
+.newsLine:hover {
+  background: var(--soft);
+}
+@media (max-width: 1120px) {
+  .coreCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 730px) {
+  .coreCards {
+    grid-template-columns: 1fr;
+  }
+  .waveLine .row {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .waveLine .row:first-child b {
+    font-size: 12px;
+  }
+  .coreCards .benchmark {
+    padding: 15px;
+  }
+  .sideHead .fold {
+    font-size: 11px;
+  }
+  .newsLine strong {
+    font-size: 13px;
+  }
+}

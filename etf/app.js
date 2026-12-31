@@ -434,6 +434,150 @@ function chart(f) {
     '</div></div>'
   );
 }
+let fold = true;
+function ratioLine(pct) {
+  if (!valid(pct)) return '<span class="ratioLine missing" aria-label="无有效方向样本"></span>';
+  return (
+    '<span class="ratioLine" role="img" aria-label="主买 ' +
+    fmt(pct, 1) +
+    '%，主卖 ' +
+    fmt(100 - pct, 1) +
+    '%"><i style="width:' +
+    pct +
+    '%"></i></span>'
+  );
+}
+function syncLines(syncs) {
+  return [...syncs]
+    .map(([time, xs]) => {
+      const rises = xs.filter((b) => b.pct > 0).length;
+      const hue = tone(rises - xs.filter((b) => b.pct < 0).length) || 'gold';
+      return btn(
+        'time',
+        time,
+        '<time>' +
+          time +
+          '</time><i class="' +
+          hue +
+          '"></i><span><b>' +
+          xs.length +
+          ' 只 ETF 同步放量</b><small>上涨 ' +
+          rises +
+          ' 只 · ' +
+          group(xs, 'index').size +
+          ' 类指数</small></span><strong class="' +
+          hue +
+          '">合计 ' +
+          cash(sum(xs)) +
+          '</strong>',
+        'newsLine',
+      );
+    })
+    .join('');
+}
+function waveLines() {
+  const batches = fold ? model.funds.flatMap((f) => M.waves(f.events, period)) : model.events.map((b) => [b]);
+  const indices = group(model.events, 'slot');
+  return batches
+    .sort((a, b) => b.at(-1).slot - a.at(-1).slot || sum(b) - sum(a))
+    .map((xs) => {
+      const b = xs.at(-1),
+        multi = xs.length > 1,
+        d = M.direction(xs);
+      const from = multi ? xs[0].time + '–' : '';
+      const strongest = xs.reduce((peak, item) => (item.amount > peak.amount ? item : peak));
+      const cross = xs.some((e) => e.synchronous && indices.get(e.slot).some((t) => t.index !== b.index));
+      const tags =
+        (holdings[b.code] ? tag('汇金曾持宽基', 'blue') : '') +
+        (cross ? tag('跨宽基同步', 'blue') : '') +
+        (xs.some((x) => x.weakSupport) ? tag('弱市承接', 'gold') : '');
+      const sample = valid(d.pct)
+        ? (multi ? '采样 ' + d.count + '/' + xs.length + '　' : '') + '主买 <b>' + fmt(d.pct, 1) + '%</b>'
+        : strongest.average > strongest.prev
+          ? '均价重心上移'
+          : strongest.average < strongest.prev
+            ? '均价重心下移'
+            : '均价持平';
+      const net = valid(d.pct) ? '样本净买 ' + color(d.net, (d.net > 0 ? '+' : '') + cash(d.net)) : '均价推断';
+      const label = multi ? xs.length + ' 根 · 波段' : b.synchronous ? b.sync + ' 只同步' : '';
+      return btn(
+        'detail',
+        keys(b),
+        '<span class="row"><b>' +
+          esc(b.name) +
+          '</b><time class="push">' +
+          from +
+          b.time +
+          '</time>' +
+          tag(strongest.signal, sign(strongest)) +
+          '</span>' +
+          '<span class="row">成交 <b>' +
+          cash(sum(xs)) +
+          '</b> ' +
+          (multi ? '最高' : '放量') +
+          ' <b>' +
+          mult(Math.max(...xs.map((x) => x.multiple))) +
+          '</b><span class="blue push">' +
+          label +
+          ' ›</span></span>' +
+          '<span class="row"><span>' +
+          sample +
+          '</span>' +
+          ratioLine(d.pct) +
+          '<span>' +
+          net +
+          '</span></span>' +
+          (tags ? '<span class="row">' + tags + '</span>' : ''),
+        'waveLine',
+      );
+    })
+    .join('');
+}
+function coreCards() {
+  const box = $('funds');
+  box.className = 'coreCards';
+  const reps = M.leaders(model.funds, holdings);
+  const minutes = period === 1 ? model.funds : M.build(state.days, reps, 1, settings, flow).funds;
+  box.innerHTML =
+    '<p class="fine">每个指数优先展示汇金曾持且当日成交活跃的 ETF。主买占比按已收柱中有方向样本的估算手数计算。</p>' +
+    reps
+      .map((f) => {
+        const d = M.direction(minutes.find((x) => x.code === f.code).bars);
+        const peak = Math.max(0, ...f.events.map((x) => x.multiple));
+        return btn(
+          'code',
+          f.code,
+          '<span class="between"><b>' +
+            esc(f.index) +
+            '</b><strong>' +
+            color(f.pct) +
+            '</strong></span>' +
+            '<small class="between">' +
+            f.code +
+            ' · ' +
+            esc(f.name) +
+            '<span>' +
+            f.last +
+            '　' +
+            fmt(f.price, 3) +
+            '</span></small>' +
+            '<span class="between"><span>主买 <b>' +
+            (valid(d.pct) ? fmt(d.pct, 1) + '%' : '—') +
+            '</b></span><span>异动额 <b>' +
+            (f.events.length ? cash(sum(f.events)) : '0元') +
+            '</b></span><span>最高 <b>' +
+            (peak ? mult(peak) : '—') +
+            '</b></span></span>' +
+            ratioLine(d.pct) +
+            '<span class="spark" data-spark="' +
+            f.code +
+            '"></span>',
+          'panel fund benchmark' + (fund === f.code ? ' selected' : ''),
+          '查看 ' + f.index + ' ' + f.name + ' ' + f.code,
+        );
+      })
+      .join('');
+}
 function newsBox() {
   const all = model.events,
     buys = all.filter((b) => b.clue),
@@ -441,11 +585,12 @@ function newsBox() {
       all.filter((b) => b.synchronous),
       'time',
     );
-  const rows = news === 'buy' ? buys : news === 'sync' ? [...syncs.values()].map((xs) => xs[0]) : all;
+  const rows = news === 'buy' ? buys : all;
   return (
     '<section class="panel alerts"><div class="sideHead"><h3 class="row">' +
     icon('signal', 21) +
     '异动快讯</h3>' +
+    (news === 'detail' ? act('fold', '波段折叠<i class="' + (fold ? 'on' : '') + '"></i>', 'fold push') : '') +
     btn('tab', 'logs', '全部记录' + icon('right', 14)) +
     '</div><div class="newsTabs row">' +
     [
@@ -458,37 +603,46 @@ function newsBox() {
       .join('') +
     '</div>' +
     '<div class="news">' +
-    (rows
-      .map((b) =>
-        btn(
-          'detail',
-          keys(b),
-          '<time>' +
-            b.time +
-            '</time><i class="' +
-            changeTone(b) +
-            '"></i><span><b>' +
-            esc(b.name) +
-            '</b><small>成交 ' +
-            cash(b.amount) +
-            (b.synchronous ? ' · ' + b.sync + ' 只同步' : '') +
-            ' · ' +
-            (b.clue ? '买入线索' : b.pct > 0 ? '放量上涨' : b.pct < 0 ? '放量下跌' : '放量平盘') +
-            '</small></span><strong class="' +
-            changeTone(b) +
-            '">' +
-            mult(b.multiple) +
-            '</strong>',
-          'newsLine',
-        ),
-      )
-      .join('') || '<div class="blank">暂无符合条件的异动</div>') +
+    ((news === 'sync'
+      ? syncLines(syncs)
+      : news === 'detail'
+        ? waveLines()
+        : rows
+            .map((b) =>
+              btn(
+                'detail',
+                keys(b),
+                '<time>' +
+                  b.time +
+                  '</time><i class="' +
+                  changeTone(b) +
+                  '"></i><span><b>' +
+                  esc(b.name) +
+                  '</b><small>成交 ' +
+                  cash(b.amount) +
+                  (b.synchronous ? ' · ' + b.sync + ' 只同步' : '') +
+                  ' · ' +
+                  (b.clue ? '买入线索' : b.pct > 0 ? '放量上涨' : b.pct < 0 ? '放量下跌' : '放量平盘') +
+                  '</small></span><strong class="' +
+                  changeTone(b) +
+                  '">' +
+                  mult(b.multiple) +
+                  '</strong>',
+                'newsLine',
+              ),
+            )
+            .join('')) || '<div class="blank">暂无符合条件的异动</div>') +
     '</div>' +
-    act('rules', icon('info', 14) + '量价异动仅作线索，无法确认买方身份', 'disclaimer') +
+    act(
+      'rules',
+      icon('info', 14) +
+        (news === 'detail' ? '按方向样本估算主买与净买，无法确认交易身份' : '量价异动仅作线索，无法确认买方身份'),
+      'disclaimer',
+    ) +
     '</section>'
   );
 }
-const core = ['沪深300', '中证500', '中证1000', '上证50', '创业板指', '科创50'];
+
 function home() {
   const f = current(),
     indices = Object.fromEntries([...new Set(model.funds.map((f) => f.index))].map((k) => [k, k]));
@@ -501,14 +655,16 @@ function home() {
   const tabsData = {
     all: '全部 ' + counts.all,
     hot: '有异动 ' + counts.hot,
-    held: '汇金普持 ' + counts.held,
+    held: '汇金曾持 ' + counts.held,
     watch: icon('star', 14) + '自选 ' + counts.watch,
   };
   return (
     '<div class="split">' +
     chart(f) +
     newsBox() +
-    '</div><div class="cardsHead"><h3>ETF 监测池</h3>' +
+    '</div><div class="cardsHead' +
+    (layout === 'core' ? ' coreHead' : '') +
+    '"><h3>ETF 监测池</h3>' +
     tabs('filter', tabsData, filter) +
     '<div class="tools push">' +
     search('query', query) +
@@ -528,17 +684,17 @@ function home() {
       '排序',
     ) +
     tabs('layout', { grid: icon('grid', 17), list: icon('list', 17), core: '核心 6 宽基' }, layout, 'seg') +
-    act('add', icon('add', 18), 'outline', '添加 ETF') +
+    act('add', icon('add', 18), 'outline', '管理监测池') +
     '</div></div><div id="funds"></div>'
   );
 }
 function cards() {
+  if (layout === 'core') return coreCards();
   const rows = model.funds
     .filter(
       (f) =>
         match(f, query) &&
         (index === 'all' || f.index === index) &&
-        (layout !== 'core' || core.includes(f.index)) &&
         (filter === 'all' ||
           (filter === 'hot' && f.events.length) ||
           (filter === 'held' && holdings[f.code]) ||
@@ -695,7 +851,7 @@ function summary() {
     buy = rows.filter((b) => b.clue);
   const identities = {
     all: '全监测池',
-    held: '汇金普持',
+    held: '汇金曾持',
     watch: '仅自选',
     ...Object.fromEntries([...new Set(model.funds.map((f) => f.index))].map((k) => [k, k])),
   };
@@ -1223,14 +1379,7 @@ function detail(code, slot) {
   fund = code;
   marker = slot;
   syncURL();
-  const list = f.events,
-    k = list.indexOf(b);
-  let l = k,
-    r = k;
-  while (l > 0 && list[l].slot - list[l - 1].slot <= period + 1 && list[l].slot !== 121) l--;
-  while (r >= 0 && r < list.length - 1 && list[r + 1].slot - list[r].slot <= period + 1 && list[r + 1].slot !== 121)
-    r++;
-  const batch = k < 0 ? [] : list.slice(l, r + 1),
+  const batch = M.waves(f.events, period).find((xs) => xs.includes(b)) || [],
     same = model.events.filter((v) => v.slot === slot);
   const sampled = batch.filter((x) => !x.fallback);
   const net = sampled.reduce((s, e) => s + e.buy - e.sell, 0);
@@ -1353,7 +1502,7 @@ function eventList(title, rows) {
   );
 }
 function pickRows(add, q) {
-  const list = add ? catalog.map(([code, name]) => ({ code, name })) : model.funds;
+  const list = add ? (q.trim() ? catalog.map(([code, name]) => ({ code, name })) : [...added, ...pool]) : model.funds;
   const rows = list.filter((x) => match(x, q));
   $('choices').innerHTML =
     rows
@@ -1369,7 +1518,7 @@ function pickRows(add, q) {
             '<small>' +
             f.code +
             '</small><span class="push">' +
-            (add ? (custom ? '移除' : included ? '已在监测池' : '＋ 添加') : esc(f.index)) +
+            (add ? (custom ? '移除' : included ? '默认监测' : '＋ 添加') : esc(f.index)) +
             '</span>',
           'choice ' + (fund === f.code ? 'selected' : ''),
         );
@@ -1379,7 +1528,7 @@ function pickRows(add, q) {
 async function picker(add = false) {
   if (add && !catalog) catalog = await fetch('catalog.json').then((r) => r.json());
   modal(
-    add ? '添加 ETF' : '切换 ETF',
+    add ? '管理监测池' : '切换 ETF',
     search(add ? 'catalog' : 'find') +
       (add
         ? '<p class="small">按名称或代码查找。手动添加的基金仅在当前浏览器更新，历史行情以可获得的分时为准。</p>'
@@ -1800,8 +1949,12 @@ document.addEventListener('click', async (e) => {
     render();
     return;
   }
+  if (a === 'fold') {
+    fold = !fold;
+    render();
+    return;
+  }
   if (v.news) {
-    if (v.news === 'detail') return eventList('详细异动提醒', model.events);
     news = v.news;
     render();
     document.querySelector('.news').scrollTop = 0;
@@ -1810,7 +1963,7 @@ document.addEventListener('click', async (e) => {
   if (v.time)
     return eventList(
       v.time + ' · 同时刻异动',
-      filterEvents().filter((b) => b.time === v.time),
+      (tab === 'home' ? model.events : filterEvents()).filter((b) => b.time === v.time),
     );
   if (v.group) {
     const key = { fund: 'code', index: 'index', time: 'time' }[breakdown];

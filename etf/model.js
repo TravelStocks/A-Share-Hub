@@ -157,7 +157,35 @@
     }
     return {date,funds:rows,events,period:step,settings:rules};
   }
-  const api=Object.freeze({build,clock,slot,defaults});
+  // Allow one missed trading minute, never join the two sessions over lunch.
+  function waves(events,period=1){
+    const blocks=[];
+    for(const e of events){
+      const prev=blocks.at(-1)?.at(-1);
+      if(!prev||e.code!==prev.code||e.slot<=prev.slot||e.slot-prev.slot>period+1||
+          (prev.slot<=120&&e.slot>120))blocks.push([]);
+      blocks.at(-1).push(e);
+    }
+    return blocks;
+  }
+
+  function direction(bars){
+    const sampled=bars.filter(b=>b.complete&&!b.fallback&&b.buy+b.sell>0&&b.average>0);
+    const buy=sampled.reduce((a,b)=>a+b.buy,0);
+    const sell=sampled.reduce((a,b)=>a+b.sell,0);
+    // Recover estimated traded units from per-minute CNY and minute VWAP.
+    const bought=sampled.reduce((a,b)=>a+b.buy/b.average,0);
+    const units=sampled.reduce((a,b)=>a+(b.buy+b.sell)/b.average,0);
+    return {count:sampled.length,net:buy-sell,pct:units>0?100*bought/units:null};
+  }
+
+  function leaders(funds,holdings){
+    return ['沪深300','上证50','中证500','中证1000','科创50','创业板指'].map(index=>
+      funds.filter(f=>f.index===index&&f.bars.length)
+        .sort((a,b)=>Number(!!holdings[b.code])-Number(!!holdings[a.code])||b.amount-a.amount)[0]
+    ).filter(Boolean);
+  }
+  const api=Object.freeze({build,clock,slot,defaults,waves,direction,leaders});
   root.ETFModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);

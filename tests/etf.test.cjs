@@ -178,3 +178,24 @@ test('ETF daily aggregates cover matching sessions in all three periods without 
     }
   }
 });
+
+test('ETF alert groups respect the lunch break and the sampled direction weights traded units',()=>{
+  const bars = [118,120,121,123,128].map(slot=>({code:'510300',slot}));
+  assert.deepEqual(M.waves(bars).map(w=>w.length),[2,2,1]);
+  const current={complete:true, fallback:false, buy:300, sell:0,average:3};
+  const other={...current,buy:0,sell:200,average:2};
+  assert.deepEqual(M.direction([current,other,{...current,complete:false}]),{count:2,net:100,pct:50});
+  assert.equal(M.direction([{...current,fallback:true}]).pct,null);
+});
+
+test('Core six select one traded ETF per index and match December 31 directional observations',()=>{
+  const read=name=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname,'../etf/'+name+'.json.gz'))));
+  const days=['31','30','29','28','25'].map(day=>read('data/2026-12-'+day));
+  const pool=require('../etf/funds.json');
+  const {funds}=M.build(days,pool,1,{},read('flows/2026-12-31'));
+  const expected=['510300','510050','510500','512100','588080','159915'];
+  const held=Object.fromEntries([...expected,'510330','159919'].map(c=>[c,true]));
+  const selected=M.leaders(funds,held);
+  assert.deepEqual(selected.map(f=>f.code),expected);
+  assert.deepEqual(selected.map(f=>M.direction(f.bars).pct.toFixed(1)),['78.6','55.3','48.1','54.2','53.3','59.8']);
+});
