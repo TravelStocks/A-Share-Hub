@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ETF监测 · TravelStocks</title>
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';connect-src 'self' https://web.ifzq.gtimg.cn https://qt.gtimg.cn https://push2.eastmoney.com;style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'"
+    />
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css?v=1" />
+    <script defer src="model.js?v=1"></script>
+    <script defer src="market.js?v=1"></script>
+    <script defer src="charts.js?v=1"></script>
+    <script defer src="app.js?v=1"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <button class="brand" data-tab="home" aria-label="ETF监测首页">
+          <img src="logo.svg" width="34" height="34" alt="" />ETF监测
+        </button>
+        <nav aria-label="主导航" id="nav"></nav>
+        <div class="controls">
+          <button id="status" data-act="status"></button>
+          <label id="picker"
+            ><span id="cal"></span
+            ><select id="day" aria-label="交易日"></select
+          ></label>
+          <button id="reload" data-act="refresh" aria-label="刷新行情" title="刷新行情"></button>
+          <button id="sound" data-act="sound" aria-label="开启声音提醒"></button>
+          <button class="outline" data-act="settings" id="settings" aria-label="监测设置"></button>
+          <a id="return" target="_top" href="../#monitor" aria-label="返回工作台" title="返回工作台"></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice"></div>
+      <div id="view"><div class="panel blank" role="status">正在读取 ETF 分时行情…</div></div>
+      <footer>
+        <button data-act="rules">信号说明</button>　量价与持仓信息仅供研究，无法据此确认交易主体。<a
+          href="https://travelstocks.github.io/ETF-Flow-Monitor/"
+          target="_blank"
+          rel="noopener"
+          >旧版看板 ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+    <div id="tip" hidden></div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

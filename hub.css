@@ -395,3 +395,5 @@ footer { margin-top:12px }
  #marketTabs:not(.floating) #boardContext{display:none}
 }
 @media(max-width:330px){#marketTabs:not(.floating) .market-links{justify-content:flex-start}}
+
+body.etf-workspace > header{display:none}

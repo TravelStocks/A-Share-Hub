@@ -13,7 +13,7 @@
 | 盘中监测 | [盘中监测看板](https://travelstocks.github.io/A-Share-Hub/#monitor) | 资金对流、板块强度、共振、市场情绪、封板、宽基 ETF | [独立看板](https://travelstocks.github.io/A-Share-Hub/monitor/) |
 | 盘中监测 | [盘面雷达](https://travelstocks.github.io/A-Share-Hub/#radar) | 全市场涨跌停、炸板回封与板块强度 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/) |
 | 盘中监测 | [题材共振雷达](https://travelstocks.github.io/A-Share-Hub/#resonance) | 同题材分时叠加、同涨同跌与异动回放 | [原站](https://travelstocks.github.io/A-Share-Market-Radar/resonance/) |
-| 盘中监测 | [国家队异动](https://travelstocks.github.io/A-Share-Hub/#etf) | 宽基 ETF 放量、指数贡献与买卖线索 | [原站](https://travelstocks.github.io/ETF-Flow-Monitor/) |
+| 盘中监测 | [国家队异动](https://travelstocks.github.io/A-Share-Hub/#etf) | 宽基 ETF 分时、量能汇总、主动卖出、异动记录与公开持仓 | [独立看板](https://travelstocks.github.io/A-Share-Hub/etf/) |
 | 盘中监测 | [龙虎榜跟踪](https://travelstocks.github.io/A-Share-Hub/#dragon) | 同花顺 A 股人气前 50 的席位溢价、买卖转向和选股变化 | [独立看板](https://travelstocks.github.io/A-Share-Hub/dragon/) |
 | 策略研究 | [高手策略研究](https://travelstocks.github.io/A-Share-Hub/#masters) | 乌江望月、比巴卜作手、来去由心的择时和选股对照 · [数据口径](masters/README.md) | [独立看板](https://travelstocks.github.io/A-Share-Hub/masters/) |
 | 策略研究 | [乌江望月](https://travelstocks.github.io/A-Share-Hub/#moon) | 分时监测、模拟仓位与交易计划 | [原站](https://travelstocks.github.io/Wujiang-Moon/) |
@@ -29,6 +29,15 @@
 | 体系与学习 | [集合竞价](https://travelstocks.github.io/A-Share-Hub/#auction) | 竞价基础、实战案例与训练清单 | [原站](https://travelstocks.github.io/jingjia-system/) |
 
 分支页面顶部可切换应用或返回总览。每次只加载一个应用，切换会关闭当前页面。若需持续盯盘或保留未完成的编辑，请用卡片右上角的图标或「打开原站」在新标签页打开。
+
+## ETF 监测
+
+打开[最新行情](https://travelstocks.github.io/A-Share-Hub/#etf)或[指定交易日与基金](https://travelstocks.github.io/A-Share-Hub/#etf/2026-12-25?fund=588080)。日期选择器列出有分时档案的交易日。「返回最新」恢复自动刷新，右上角的主页图标可返回综合看板。个股代码 stock 与基金代码 fund 各自保留。
+
+- 默认监测 64 只沪深 ETF。支持 1、5、15 分钟切换、量柱明细、异动与同步放量、指数贡献、卖出异动、自选、调整阈值和导出 CSV。自选、手动添加的 ETF 和设置保存在当前浏览器，手动添加的 ETF 仅能查看行情源仍有的日期。
+- 最新行情在浏览器可见且开市时请求腾讯公开报价和分时。[云端采集](.github/workflows/etf.yml)独立采样默认池的内外盘，并检查最近 5 个交易日的分时。只归档已收盘且全部基金通过核验的分时，已有日期继续保留。任务排队、上游延迟或网络中断都可能导致采样缺失。
+- 初始历史由腾讯公开行情和 [ETF 监测](https://etfwatch.vip.cpolar.cn/) 公开显示的行情、方向及汇总数据整理。2026-08-21 至 2026-12-31 的默认日柱保留到公开显示的精度，2026-12-14 及以前为可比样本回算。分时自 2026-12-10 起，2026-12-17 缺档。自定义条件只对分时样本足够的日期重算。
+- 异动基准取前 4 个交易日同时段成交量中位数，至少需要 3 个有效样本。主动买卖额为估算值，分钟方向缺失时按量价关系判断信号，缺失金额保留为空。公开持仓按 2025 年基金年报展示，无法据此确认某笔交易的买卖方。
 
 ## 龙虎榜跟踪
 
@@ -70,7 +79,7 @@
 - **回封质量**分别显示板池中已回封占开板股的比例，以及按连续分钟价观察到的首次开板后 5、10、30 分钟内回封的比例。每档只统计已完整观察该时长的样本。回封再开、回封后 10 分钟稳定性和题材排名可分别查看。分钟内的开合可能漏记，缺少连续观测的封单曲线不补画。
 - **异动时间轴**合并板池、分时、封单快照和 ETF 放量记录。每 5 分钟取首次连续三段同向、每段不少于 500 万且净额幅度最大的流入和流出板块各一个。近 5 分钟同一主概念至少 3 只首封，会标记集中首封。相同个股、事件和分钟按来源去重。可搜索、筛选并点击记录查看详情。
 
-首页「回看盘面」默认打开综合看板。上方二级导航同步日期、题材、个股和宽基 ETF 代码。盘面雷达保留多概念筛选、板块对比与历史档案，综合看板仍依赖其行情适配器。题材共振雷达按原站名单定位。国家队异动为 ETF 放量观察工具，无法识别交易者。原站的历史记录受浏览器本地存档限制，缺少对应日期时标注实际显示日期。通过工作台切换可使用同源联动，单独打开原站以原站自身功能为准。
+首页「回看盘面」默认打开综合看板。上方二级导航同步日期、题材、个股和宽基 ETF 代码。盘面雷达保留多概念筛选、板块对比与历史档案，综合看板仍依赖其行情适配器。题材共振雷达按原站名单定位。国家队异动为 ETF 放量观察工具，无法识别交易者。ETF 分时来自云端日档，缺少所选日期时标注实际展示日期。通过工作台切换可使用同源联动，单独打开原站以原站自身功能为准。
 
 [盘中采集](.github/workflows/monitor-tape.yml)在北京时间工作日 09:13、12:43 申请启动，交易时段每分钟尝试采集一次非 ST 触板股封单和开板状态。首次采集、约每 15 分钟及结束时将已验证的分钟写入独立的 intraday-data 分支，路径为 tape/YYYY-MM-DD.json。浏览器同时保留本机打开期间观察到的最近一日封单。调度延迟、上游缺数或网络中断可能留下空档，不回填未观测到的分钟。该机制不保存逐笔委托。收盘补档同时保存晋级率、板块 5 分钟曲线与当日可核实的 ETF 异动。
 

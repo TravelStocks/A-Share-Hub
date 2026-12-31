@@ -37,7 +37,9 @@ test('only route date and valid selections are forwarded',()=>{
 });
 test('each app receives only its supported parameters',()=>{
   const url=(key,c=ctx)=>bridge.target(site,key,c);
-  assert.equal(url('etf').href,site);
+  assert.equal(url('etf').searchParams.get('date'),ctx.day);
+  assert.equal(url('etf').searchParams.get('fund'),ctx.fund);
+  assert.equal(url('etf').searchParams.get('stock'),ctx.stock);
   assert.equal(url('radar').search,'?date=2026-12-25');
   assert.equal(url('resonance').search,'?date=2026-12-25&view=market');
   assert.equal(url('resonance',{}).href,site);

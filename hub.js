@@ -153,7 +153,7 @@
   // Keep the board's selected day bookmarkable in the surrounding workspace.
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
-        !['monitor:visible','monitor:context','monitor:date','masters:date','dragon:context'].includes(e.data?.type)) return;
+        !['monitor:visible','monitor:context','monitor:date','masters:date','dragon:context','etf:context'].includes(e.data?.type)) return;
     const board = e.data.type.split(':')[0];
     if (location.hash.slice(1).split(/[/?]/)[0] !== board) return;
     if(e.data.type==='monitor:visible'){
@@ -161,7 +161,7 @@
       links(board,context);
       return;
     }
-    if (board==='monitor'||board==='dragon')return updateContext(board,e.data);
+    if (board==='monitor'||board==='dragon'||board==='etf')return updateContext(board,e.data);
     const day = isDay(e.data.day) ? e.data.day : '';
     const strategy = board==='masters' && ['bibabu','laiqu'].includes(e.data.strategy) ? e.data.strategy : '';
     active = board + day + strategy;
@@ -272,6 +272,7 @@
     workspace.hidden = direct.hidden = standalone;
     researchLink(key,who);
     document.body.classList.toggle('inside',!standalone);
+    document.body.classList.toggle('etf-workspace',key==='etf');
     if (standalone) {
       if (query.value) { query.value = ''; filter(); }
       if (!initial) {
@@ -312,7 +313,7 @@
       }
       clearTimeout(timeout);
       problem.hidden = loading.hidden = true;
-      if(incoming&&key!=='monitor'&&key!=='dragon'){
+      if(incoming&&key!=='monitor'&&key!=='dragon'&&key!=='etf'){
         detach?.();
         if(url.origin!==location.origin){
           links(key,context,'跨站预览仅支持原站链接');

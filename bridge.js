@@ -35,7 +35,9 @@
   function target(href,key,context) {
     const url=new URL(href);
     const {day,...values}=clean(context);
-    if(day && key!=='etf')url.searchParams.set('date',day);
+    if(day)url.searchParams.set('date',day);
+    if(key==='etf'&&values.fund)url.searchParams.set('fund',values.fund);
+    if(key==='etf'&&values.stock)url.searchParams.set('stock',values.stock);
     if(key==='dragon'&&values.mode)url.searchParams.set('mode',values.mode);
     if(key==='dragon'&&values.stock)url.searchParams.set('stock',values.stock);
     if(key==='dragon'&&values.report)url.searchParams.set('report',values.report);
