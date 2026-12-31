@@ -34,7 +34,8 @@ test('领涨与跟随 · 人物入口、文件与公开导出清单',()=>{
   assert.ok(app.includes(tag+'Study')&&app.includes('paths/'+tag+'/?id='))
  }
  assert.match(nav,/领涨与跟随/)
- assert.match(nav,/app\.js\?v=kinship35/)
+ const version=nav.match(/src="\.\/app\.js\?v=([a-z]+)(\d+)"/)
+ assert.ok(version && Number(version[2])>=35 && app.includes(version[1]+'Study'))
  const page=read(path.join(root,'index.html'))
  const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
  assert.ok(ids.length>0);assert.equal(ids.length,new Set(ids).size)

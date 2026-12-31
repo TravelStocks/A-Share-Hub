@@ -1,0 +1,868 @@
+{
+  "version": 2,
+  "actions": [
+    {
+      "code": "001386",
+      "cashForReference": 0.1,
+      "priorClose": 14.43,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            1443,
+            1587,
+            1299
+          ],
+          "after": [
+            1433,
+            1576,
+            1290
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            1425,
+            1568,
+            1283
+          ],
+          "after": [
+            1435,
+            1579,
+            1292
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "002042",
+      "cashForReference": 0.0587999,
+      "priorClose": 3.99,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            399,
+            439,
+            359
+          ],
+          "after": [
+            393,
+            432,
+            354
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            393,
+            432,
+            354
+          ],
+          "after": [
+            399,
+            439,
+            359
+          ],
+          "hit": true,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "002749",
+      "cashForReference": 0.15,
+      "priorClose": 9.06,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            906,
+            997,
+            815
+          ],
+          "after": [
+            891,
+            980,
+            802
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            890,
+            979,
+            801
+          ],
+          "after": [
+            905,
+            996,
+            815
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "003036",
+      "cashForReference": 0.028,
+      "priorClose": 24.51,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            2451,
+            2696,
+            2206
+          ],
+          "after": [
+            2448,
+            2693,
+            2203
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            2469,
+            2716,
+            2222
+          ],
+          "after": [
+            2472,
+            2719,
+            2225
+          ],
+          "hit": true,
+          "sealed": true
+        }
+      ]
+    },
+    {
+      "code": "300357",
+      "cashForReference": 0.25,
+      "priorClose": 22.81,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            2281,
+            2737,
+            1825
+          ],
+          "after": [
+            2256,
+            2707,
+            1805
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            2182,
+            2618,
+            1746
+          ],
+          "after": [
+            2206,
+            2647,
+            1765
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "301449",
+      "cashForReference": 0.15,
+      "priorClose": 28.51,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            2851,
+            3421,
+            2281
+          ],
+          "after": [
+            2836,
+            3403,
+            2269
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            2779,
+            3335,
+            2223
+          ],
+          "after": [
+            2794,
+            3353,
+            2235
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "601618",
+      "cashForReference": 0.055,
+      "priorClose": 2.51,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            251,
+            276,
+            226
+          ],
+          "after": [
+            246,
+            271,
+            221
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            243,
+            267,
+            219
+          ],
+          "after": [
+            248,
+            273,
+            223
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "603886",
+      "cashForReference": 0.34,
+      "priorClose": 11.35,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            1135,
+            1249,
+            1022
+          ],
+          "after": [
+            1101,
+            1211,
+            991
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            1060,
+            1166,
+            954
+          ],
+          "after": [
+            1093,
+            1202,
+            984
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    },
+    {
+      "code": "688370",
+      "cashForReference": 0.15,
+      "priorClose": 20.35,
+      "changes": [
+        {
+          "date": "2026-11-26",
+          "before": [
+            2035,
+            2442,
+            1628
+          ],
+          "after": [
+            2020,
+            2424,
+            1616
+          ],
+          "hit": false,
+          "sealed": false
+        },
+        {
+          "date": "2026-11-27",
+          "before": [
+            1996,
+            2395,
+            1597
+          ],
+          "after": [
+            2011,
+            2413,
+            1609
+          ],
+          "hit": false,
+          "sealed": false
+        }
+      ]
+    }
+  ],
+  "replacement": [
+    {
+      "date": "2024-01-10",
+      "code": "600278",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 20,
+      "overlap": 47,
+      "sameVolume": 32,
+      "sameOHLC": 40,
+      "fingerprint": "1715e8d6615f3db93a562f9b9665c8747aed05162a3a3a1f0129a6097bd2a531"
+    },
+    {
+      "date": "2024-02-05",
+      "code": "600084",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 47,
+      "overlap": 47,
+      "sameVolume": 35,
+      "sameOHLC": 42,
+      "fingerprint": "b8948820aec8f9b4b4e1b39ac30c33b8c08b20676754181e7b7013344a9db0bc"
+    },
+    {
+      "date": "2024-02-05",
+      "code": "603073",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 47,
+      "overlap": 47,
+      "sameVolume": 31,
+      "sameOHLC": 35,
+      "fingerprint": "a63568fa0b7912e0e44c9f15a40419bef415742c771f21828bec157ee28a99e9"
+    },
+    {
+      "date": "2024-02-05",
+      "code": "603677",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 47,
+      "overlap": 47,
+      "sameVolume": 26,
+      "sameOHLC": 37,
+      "fingerprint": "e9a419b011158de3205bb286384cff83b45e5226b41b68e715347c86a427abd1"
+    },
+    {
+      "date": "2024-03-11",
+      "code": "002686",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 7,
+      "overlap": 47,
+      "sameVolume": 19,
+      "sameOHLC": 36,
+      "fingerprint": "ca9d46391be6bb23004b3d92b8d6deadda8b7140045da14879905136b4813232"
+    },
+    {
+      "date": "2024-03-11",
+      "code": "003007",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 42,
+      "overlap": 47,
+      "sameVolume": 20,
+      "sameOHLC": 25,
+      "fingerprint": "c2e7ae47f8ff7568344b6a551b72b29322fe30f342dfe0e9d1ba76b5743f1155"
+    },
+    {
+      "date": "2024-03-11",
+      "code": "300719",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 38,
+      "overlap": 47,
+      "sameVolume": 16,
+      "sameOHLC": 30,
+      "fingerprint": "638542527e49b381d0aa1d7fdca869a6804077efbbcf469746087e6e5405adc4"
+    },
+    {
+      "date": "2024-03-11",
+      "code": "301220",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 11,
+      "overlap": 47,
+      "sameVolume": 38,
+      "sameOHLC": 39,
+      "fingerprint": "71c333e0366406887989865d32434b21ef9abacce1cf671689132948336d055a"
+    },
+    {
+      "date": "2024-04-10",
+      "code": "000413",
+      "source": "supplement",
+      "missing": 24,
+      "unusable": 24,
+      "earliest": 0,
+      "overlap": 24,
+      "sameVolume": 23,
+      "sameOHLC": 21,
+      "fingerprint": "ee3b21d0060801e0c5ee3dbf13b0b6c086a160a5c7845f6df495f1e5127794f5"
+    },
+    {
+      "date": "2024-04-17",
+      "code": "603028",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 47,
+      "overlap": 47,
+      "sameVolume": 31,
+      "sameOHLC": 40,
+      "fingerprint": "172ac6b7546bffc7d4ee7bfb18e299358cfcfc2dc23c1f1aed4cbac1f9e7174c"
+    },
+    {
+      "date": "2024-05-13",
+      "code": "605507",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 7,
+      "sameOHLC": 10,
+      "fingerprint": "f305ef4ce416fe521f60274c80682e91baeed716342ea472d6cf6c50ed1e83e2"
+    },
+    {
+      "date": "2024-05-20",
+      "code": "600297",
+      "source": "supplement",
+      "missing": 46,
+      "unusable": 46,
+      "earliest": 0,
+      "overlap": 2,
+      "sameVolume": 0,
+      "sameOHLC": 2,
+      "fingerprint": "c9ae0643e2e50f31d77ab0598de192523404f37372d44be2c26c5e94869a782f"
+    },
+    {
+      "date": "2024-06-06",
+      "code": "000153",
+      "source": "daily",
+      "missing": 3,
+      "unusable": 3,
+      "earliest": 34,
+      "overlap": 45,
+      "sameVolume": 28,
+      "sameOHLC": 35,
+      "fingerprint": "883abf61c8d70d56f8fc4149a149f42d4922ac3a6ad8760e3fec920bea7ddf0f"
+    },
+    {
+      "date": "2024-06-06",
+      "code": "000955",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 17,
+      "overlap": 47,
+      "sameVolume": 31,
+      "sameOHLC": 39,
+      "fingerprint": "4044b45b9c8ab2b52159449a9492589031422cf25b92b9b1d9f14f11e95bc8b0"
+    },
+    {
+      "date": "2024-06-06",
+      "code": "001211",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 2,
+      "overlap": 47,
+      "sameVolume": 38,
+      "sameOHLC": 41,
+      "fingerprint": "e357b11e49baf134a0940972bfaa76451170e26f935e9e8bdf368cc5ad085fbe"
+    },
+    {
+      "date": "2024-06-06",
+      "code": "300217",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 16,
+      "overlap": 47,
+      "sameVolume": 26,
+      "sameOHLC": 36,
+      "fingerprint": "f610fa1e2b171d625d15d0f5a05f3676a14774a499e9bca4c5eb89745bfcc98f"
+    },
+    {
+      "date": "2024-06-06",
+      "code": "600883",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 23,
+      "overlap": 47,
+      "sameVolume": 37,
+      "sameOHLC": 38,
+      "fingerprint": "ea9d7105d8b3517ac261c2ee26b17df00be6a79756f241e855b75cbca0c2b5ea"
+    },
+    {
+      "date": "2024-06-21",
+      "code": "603587",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 38,
+      "overlap": 47,
+      "sameVolume": 37,
+      "sameOHLC": 42,
+      "fingerprint": "d1b967c16bb74c8e28bd9f376994414970dec77f77c5d4f05b5963d1533b60a9"
+    },
+    {
+      "date": "2024-07-25",
+      "code": "600173",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 34,
+      "overlap": 47,
+      "sameVolume": 35,
+      "sameOHLC": 42,
+      "fingerprint": "7804b7e1e358cde7554e423527ba18bbf32acb964ac078783c45d2a1de256907"
+    },
+    {
+      "date": "2024-08-27",
+      "code": "301468",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 38,
+      "overlap": 47,
+      "sameVolume": 42,
+      "sameOHLC": 46,
+      "fingerprint": "b7d09ed3d7fdf7fed7077653e5c8cc7725cbda6a9acf2c97e51292a7dbcf98ff"
+    },
+    {
+      "date": "2024-09-19",
+      "code": "600530",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 19,
+      "overlap": 47,
+      "sameVolume": 34,
+      "sameOHLC": 41,
+      "fingerprint": "45f2690e5d33f6e53d62fb2d0979d0d9007b38ca80c4327efc8ae8042243f1eb"
+    },
+    {
+      "date": "2024-09-23",
+      "code": "605086",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 28,
+      "overlap": 47,
+      "sameVolume": 18,
+      "sameOHLC": 46,
+      "fingerprint": "eec6a0091328478a8de870ceb2959dd3939d633b45ea7c62803905930b57fcb0"
+    },
+    {
+      "date": "2024-10-09",
+      "code": "605198",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 47,
+      "overlap": 47,
+      "sameVolume": 40,
+      "sameOHLC": 42,
+      "fingerprint": "58b21c1cdb224cb31dd220291177a3f2572f32ab02d71055909ab58117cecb92"
+    },
+    {
+      "date": "2024-10-14",
+      "code": "603130",
+      "source": "daily",
+      "missing": 16,
+      "unusable": 16,
+      "earliest": 32,
+      "overlap": 32,
+      "sameVolume": 28,
+      "sameOHLC": 29,
+      "fingerprint": "3179693982195ef38b8b53f9ea58006a6e9faaf54e0ef776449c3878338b84fc"
+    },
+    {
+      "date": "2024-10-23",
+      "code": "600252",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 12,
+      "sameOHLC": 14,
+      "fingerprint": "a5e6fd19391fae2426111f2fef3da1072b154e40e35fbdec984432d980b1cf18"
+    },
+    {
+      "date": "2024-10-23",
+      "code": "688589",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 7,
+      "sameOHLC": 9,
+      "fingerprint": "ed62f4741c5466febedf2efacf3d34e23cf1f7330f1e992a02dbea6242ea0ed7"
+    },
+    {
+      "date": "2024-11-14",
+      "code": "002163",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 9,
+      "sameOHLC": 12,
+      "fingerprint": "8f43dec54bc8fdffc8d8044f82f4f5e22b1998c59850b9ccbe76ffd2af12c327"
+    },
+    {
+      "date": "2024-11-14",
+      "code": "603081",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 8,
+      "sameOHLC": 13,
+      "fingerprint": "f8ebd560e05a5414323bf98919cbf96dfa215767bc2229756fb1b840352def79"
+    },
+    {
+      "date": "2024-11-14",
+      "code": "603439",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 10,
+      "sameOHLC": 12,
+      "fingerprint": "ab1360e9c6a496f23de4c073b52beb7be7282043dc7335a6cda25b25034ccded"
+    },
+    {
+      "date": "2025-02-20",
+      "code": "300280",
+      "source": "supplement",
+      "missing": 41,
+      "unusable": 41,
+      "earliest": 0,
+      "overlap": 7,
+      "sameVolume": 0,
+      "sameOHLC": 3,
+      "fingerprint": "fd0b7fdf55d60d841640190d2daa5e223ef82ef74adf2942d0bf9e1dde12aa33"
+    },
+    {
+      "date": "2025-03-27",
+      "code": "603755",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 16,
+      "overlap": 47,
+      "sameVolume": 43,
+      "sameOHLC": 44,
+      "fingerprint": "a24664950422147ef02d714a058a5f482cdc93028805273d1e59a72e39347194"
+    },
+    {
+      "date": "2025-07-10",
+      "code": "688211",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 26,
+      "overlap": 47,
+      "sameVolume": 41,
+      "sameOHLC": 45,
+      "fingerprint": "77ab34862e35af4831526c701d776f198aa38813e46e972694b5a673397371be"
+    },
+    {
+      "date": "2025-08-11",
+      "code": "300585",
+      "source": "daily",
+      "missing": 0,
+      "unusable": 48,
+      "earliest": 0,
+      "overlap": 0,
+      "sameVolume": 0,
+      "sameOHLC": 0,
+      "fingerprint": "5d7c77660736cbfae059316fe88c3f2ed067c5b6152adec5b85c799f9c36d7b7"
+    },
+    {
+      "date": "2025-08-27",
+      "code": "300516",
+      "source": "daily",
+      "missing": 16,
+      "unusable": 16,
+      "earliest": 32,
+      "overlap": 32,
+      "sameVolume": 29,
+      "sameOHLC": 30,
+      "fingerprint": "23863416b8cbfb63623f487e9c2486199f31a9a4e9773f824f29e88f953d4364"
+    },
+    {
+      "date": "2025-08-27",
+      "code": "600232",
+      "source": "daily",
+      "missing": 16,
+      "unusable": 16,
+      "earliest": 32,
+      "overlap": 32,
+      "sameVolume": 27,
+      "sameOHLC": 30,
+      "fingerprint": "8cce7a717e04ab9600216562f82e7f26a33d697bcc241ed0bb8b30ef34ecebd6"
+    },
+    {
+      "date": "2025-11-13",
+      "code": "002285",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 14,
+      "sameOHLC": 15,
+      "fingerprint": "80dd6c203049c011377760e1bb21bb25d7e81d1a2ad6eb1aee0dd2da91400e4d"
+    },
+    {
+      "date": "2025-11-13",
+      "code": "601339",
+      "source": "daily",
+      "missing": 32,
+      "unusable": 32,
+      "earliest": 16,
+      "overlap": 16,
+      "sameVolume": 12,
+      "sameOHLC": 14,
+      "fingerprint": "942e8c983d1081ba98473587a8e7517f49ec0aea0a81bde9c3b0b510b3407997"
+    },
+    {
+      "date": "2025-12-15",
+      "code": "301299",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 31,
+      "overlap": 47,
+      "sameVolume": 46,
+      "sameOHLC": 45,
+      "fingerprint": "fc733474ff6c292ab795f3152fa67dce61060dc4a4b54f75627ffa4a393890b9"
+    },
+    {
+      "date": "2026-02-12",
+      "code": "605286",
+      "source": "daily",
+      "missing": 1,
+      "unusable": 1,
+      "earliest": 26,
+      "overlap": 47,
+      "sameVolume": 27,
+      "sameOHLC": 23,
+      "fingerprint": "6509ead791870f3eb493eef349e1528448b6360716e401a6aea3e9720ed3c29c"
+    }
+  ],
+  "screen": {
+    "scope": 3600877,
+    "incomplete": 29332,
+    "supported": 27048,
+    "allStamps": 27046,
+    "rawGood": 255,
+    "allPositive": 235,
+    "inLimits": 235,
+    "sameOHLC": 234,
+    "sameShares": 230,
+    "sameAmount": 39,
+    "sameCache": 39
+  },
+  "checksums": {
+    "2024": "bf85565669ec38f69746686e431ece49c42e5ba772b810fbad201d7bf6593692",
+    "2025": "df2fbc38524dfc1c53b218467fb7b95a1f13a6b6040d7c5acae63f90c690e840",
+    "2026": "a27260cef51c8412621d196edcd9d4641da8c28209f8ac04a8a68e13efc5909e",
+    "daily": "2cb5bdafc18f7c690e1fdb1bcfcf4d342a6dbc73d5c42df64dd21e2ad5f4a363"
+  },
+  "archiveSessions": 548,
+  "sources": {
+    "backup": "https://huggingface.co/datasets/dddok/a-share-data-20261214/tree/cb030929d004a22e03b3045c8f2f959f0a143759/A股分钟数据/5m_price_zip",
+    "daily": "https://huggingface.co/datasets/qinglengfengbao/ashare-market-base/tree/9000debd4042a5438a97e1b3a323156407213b55/base",
+    "supplement": "https://www.baostock.com/",
+    "cashEx": "https://stock.10jqka.com.cn/20261125/c682177293.shtml",
+    "diluted601618": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111900671_c.pdf#page=3",
+    "diluted002042": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12712649&stockid=002042"
+  },
+  "changedDays": [
+    "2024-01-10",
+    "2024-02-05",
+    "2024-03-11",
+    "2024-04-10",
+    "2024-04-17",
+    "2024-05-13",
+    "2024-05-20",
+    "2024-06-06",
+    "2024-06-21",
+    "2024-07-25",
+    "2024-08-27",
+    "2024-09-19",
+    "2024-09-23",
+    "2024-10-09",
+    "2024-10-14",
+    "2024-10-23",
+    "2024-11-14",
+    "2025-02-20",
+    "2025-03-27",
+    "2025-07-10",
+    "2025-08-11",
+    "2025-08-27",
+    "2025-11-13",
+    "2025-12-15",
+    "2026-02-12",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "copyMode": "c"
+}

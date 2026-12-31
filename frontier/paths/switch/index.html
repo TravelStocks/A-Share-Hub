@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';connect-src 'self';form-action 'none'">
+<title>留股换股与空仓 · 高手策略研究</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="./switch.css">
+<script defer src="./switch.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap flex"><a class="brand" href="../../../#masters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18m7-20v22m7-19v17M2 7h6v10H2zM9 5h6v7H9zm7 5h6v7h-6z"/></svg>TravelStocks</a><a class="back" href="../../">← 三套策略回测</a></div></header>
+<main class="wrap">
+<div class="heading flex"><div><small>高手策略研究　/　第 36 轮</small><h1>买原股、换强股，还是空仓？</h1>
+<p>沪深 A 股 · 2024-01-02 至 2026-12-25 · 723 个交易日 · 历史模拟</p></div>
+<nav><a href="#playbook">策略卡</a><a href="#day">逐日交割</a><a href="#lens">同刻换股</a><a href="#across">跨期验证</a><a href="#risk">风险检验</a><a href="#files">下载</a></nav></div>
+<div id="wait" class="panel loading" role="status">正在读取模拟账户…</div>
+<div id="book" hidden>
+<div id="people" aria-label="选择研究对象"></div>
+<section id="overview" class="panel">
+<div class="flex"><div><h2 id="title"></h2><p id="caption"></p></div><label>查看方案 <select id="mode"></select></label></div>
+<div class="shortcuts" id="quick"></div><div id="stats" class="tiles"></div>
+<div class="flex keys"><div id="keys"></div><small>起始资金各 10 万元 · 周末权益（万元）</small></div>
+<div id="curve"></div>
+<div class="flex bar"><label>第 <b id="wn"></b> 周 <input id="week" aria-label="周序号" type="range" min="0" max="155" value="155"></label><span id="value"></span></div>
+<div class="strip" id="ledger"></div><div class="note" id="contrast"></div><p class="extraLinks"><a class="linkish" href="#example">核对持仓案例 →</a>　<a class="linkish" href="#lens">同刻换股试验 →</a>　<a class="linkish" href="#clean">检查行情修订 →</a></p></section>
+
+<section class="panel" id="playbook">
+<div class="flex"><h2 id="planHeading">交易策略卡</h2><label>回测季度 <select id="planQuarter"></select></label></div>
+<p id="planNote"></p><dl id="rules"></dl>
+<div class="flex"><a href="#compare" class="linkish">对比十种买点 →</a><a href="#day" class="linkish" id="ruleDay">核对当日交易 →</a><a href="./evidence.md" class="linkish">查看人物资料 ↗</a></div>
+</section>
+<section class="panel" id="across">
+<div class="flex"><h2>前 104 周选出的方案，后 52 周还赚钱吗？</h2><a class="linkish" href="#study">逐项验证 →</a></div>
+<p>前 104 周按周均收益选定交易条件，从第 105 周另起 10 万元。逐季综合则在每季开始前用已有数据重选，持续管理同一账户。</p>
+<div class="scroll" id="checkpoint"></div>
+<div id="conclusion" class="note"></div><details open><summary>前段达标的方案后来表现如何？</summary><p id="survival"></p><div class="scroll" id="passed"></div></details></section>
+<section class="panel" id="lens">
+<div class="flex"><h2>同一信号，换一只股票会怎样？</h2><small id="selectedName"></small></div>
+<p id="pairIntro"></p><div id="choiceBars"></div><div class="scroll" id="switches"></div><div id="switchNote" class="note"></div>
+<details open><summary>区分换股与重新筛选的贡献</summary>
+<div class="flex"><p id="intervalLabel"></p><label>每段周数 <select id="block"><option value="0">2 周</option><option value="1" selected>4 周</option><option value="2">8 周</option><option value="3">13 周</option></select></label></div>
+<div class="scroll" id="band"></div><small>同时检验三套风格、十种触发、三种固定换股规则、两类基准，共 180 项。逐季与事后选参不在这组区间内。未覆盖此前轮次的所有比较。</small></details>
+</section>
+<section class="panel" id="compare"><div class="flex"><h2>十种入场方式</h2><label>保持其余条件一致 <select id="fixed"></select></label></div>
+<p id="fixedText"></p><div id="seven" class="scroll"></div><div class="note" id="fixedRead"></div></section>
+<section id="day" class="panel">
+<h2>逐日选股与交割</h2><p id="detail" role="status"></p><div id="timeline" hidden><div class="flex heading2"><div class="buttons"><button id="prev" aria-label="上一交易日">←</button><select id="date" aria-label="交易日"></select><button id="next" aria-label="下一交易日">→</button><button id="signal">下次信号</button><button id="entry">下次开仓</button><button id="swap">下次换股</button><button id="refused">下次封板拒单</button></div></div>
+<p id="messageDay" role="status"></p>
+<div id="fact"></div>
+<div id="currentChart"></div><div class="note" id="reality"></div><div class="scroll" id="noms"></div>
+<div class="flex heading2"><h3>连续账户 · 模拟交割</h3><small id="cash"></small></div>
+<div class="scroll" id="trades"></div>
+<details><summary>持仓和卖出判断</summary><div class="scroll" id="holds"></div><div class="scroll" id="reviews"></div></details>
+<details open><summary>理念、模式和执行条件</summary><div class="guide" id="guide"></div></details></div>
+</section>
+<section class="panel" id="duration"><h2>最长多久没回到前高？</h2>
+<div id="durationFacts" class="tiles"></div><div class="scroll" id="roles"></div><p id="under" class="note"></p>
+</section>
+<section class="panel" id="clean"><h2>补齐行情后，模型会改选吗？</h2>
+<p>使用备用分时整日替换 39 个股票日，并校正九只股票的除息日。交易参数保持不变，按季重建信号、训练并复算。下表比较有抽样上限与使用窗口内全部合格记录的结果。</p>
+<div id="retrained" class="scroll"></div><p id="cleanNote" class="note"></p>
+<a class="linkish" href="./coverage.md">查看修订范围与仍然缺失的行情 ↗</a></section>
+<section class="panel" id="example">
+<h2>四川长虹与常山北明，哪只买得到？</h2>
+<p>2026 年 12 月 3 日 09:35，四川长虹收在 8.00 元，前一周末选出的联动股中，常山北明涨幅最高。若此时发出委托，两只股票的下一根走势不同。</p>
+<div id="examples" class="scroll"></div><p class="note">已有持仓截图中，常山北明在前一日已经出现。四川长虹截图成本也低于模型的下一根开盘价。这个例子只检验当时的成交条件，无法推定本人买入时点。</p>
+<a class="linkish" href="./evidence.md">查看三人的取舍依据和时间戳 ↗</a></section>
+<section class="panel" id="study">
+<h2>十种入场条件的跨期表现</h2>
+<p>每位研究对象各搜索 1,296,000 个配置。要求周均净收益至少 1.8%，周均回撤不深于 −3%。前段至少平仓 48 笔，锁定交易参数后另起 10 万元模拟账户。预测模型仍按季度用此前资料更新。</p>
+<div id="paths" class="scroll"></div><div id="holdNote" class="note"></div>
+<details><summary>全 156 周事后最高值</summary><div id="full" class="scroll"></div><p>至少 72 笔平仓，周均回撤满足目标。看过整段历史后才选出最优配置，交易路径存在重复。</p></details></section>
+<section id="risk" class="panel">
+<div class="flex"><h2>收益有多依赖少数交易？</h2><small id="riskLabel"></small></div>
+<div class="scroll" id="omit"></div>
+<p id="lost" class="note"></p><div id="winners" class="buttons"></div>
+<details><summary>每 52 周的收益来源</summary><div id="parts" class="scroll"></div><p>沿用连续账户，跨段持仓不清零。前三股占比按期间周贡献为正的股票合计计算。上方移除测试按平仓净利占开仓前权益的比例排名，两者分母不同。</p></details>
+<div class="flex heading2"><h3>模拟成交变化</h3><label>成交假设 <select id="scene"></select></label></div>
+<div id="scenario" class="tiles"></div>
+<details><summary>对照全部 15 种成交情况</summary><div id="scenarios" class="scroll"></div></details>
+</section>
+<section class="panel" id="accountBook">
+<div class="flex"><h2>64 个模拟账户</h2><label>筛选范围 <select id="scope"></select></label></div>
+<p id="bounds"></p><div class="scroll tall" id="accounts"></div>
+<details><summary>本方案各期参数</summary><div id="plan" class="scroll"></div></details>
+</section>
+<section class="panel" id="files"><h2>数据和复算</h2><p>网页提供 10 张表，可逐日查看信号和交割。完整精度与全部特征见本轮复核包。</p><div id="downloads"></div><small id="message" role="status"></small>
+<div class="buttons"><a class="linkish" href="./method.md">方法和限制 ↗</a><a class="linkish" href="./evidence.md">人物资料 ↗</a><a class="linkish" href="../kinship/">上轮领涨与跟随 ↗</a><a class="linkish" href="./coverage.md">行情核对 ↗</a><a class="linkish" href="./whole.json">全量训练 ↗</a><a class="linkish" href="./verify.json">信号复核 ↗</a><a class="linkish" href="./audit.json">账本复核 ↗</a></div></section>
+<p class="foot">仅供研究。由公开材料衍生的模拟策略无法代表本人实盘。沪深五分钟数据有缺口，未含北交所。周均回撤不限制单周和全程最大损失。原交易信号保持不变。</p>
+</div></main></body></html>

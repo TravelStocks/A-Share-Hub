@@ -117,6 +117,8 @@
     if (approachStudy) approachStudy.href = './paths/approach/?id=' + who;
     const kinshipStudy = $('#kinshipStudy');
     if (kinshipStudy) kinshipStudy.href = './paths/kinship/?id=' + who;
+    const switchStudy = $('#switchStudy');
+    if (switchStudy) switchStudy.href = './paths/switch/?id=' + who;
     document.title = model.name + ' · 高手策略回测 · TravelStocks';
     $('#people').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id===who)));
     $('#model').textContent = model.name + ' · ' + model.subtitle;
